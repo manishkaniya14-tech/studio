@@ -9,14 +9,26 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+  } from "@/components/ui/alert-dialog"
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { adminRequests, type ServiceRequest } from "@/lib/data";
+import { Trash2 } from "lucide-react";
 
 export default function ServiceRequestsTable() {
   const [requests, setRequests] = React.useState<ServiceRequest[]>([]);
 
   React.useEffect(() => {
-    // Sort requests: senior citizens first, then by date
     const sortedRequests = [...adminRequests].sort((a, b) => {
       if (a.isSenior && !b.isSenior) return -1;
       if (!a.isSenior && b.isSenior) return 1;
@@ -24,6 +36,10 @@ export default function ServiceRequestsTable() {
     });
     setRequests(sortedRequests);
   }, []);
+
+  const handleRemove = (requestId: string) => {
+    setRequests(requests.filter((request) => request.id !== requestId));
+  };
   
   const getStatusVariant = (status: ServiceRequest['status']) => {
     switch (status) {
@@ -46,6 +62,7 @@ export default function ServiceRequestsTable() {
           <TableHead>Service</TableHead>
           <TableHead>Date</TableHead>
           <TableHead>Status</TableHead>
+          <TableHead className="text-right">Actions</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -64,6 +81,30 @@ export default function ServiceRequestsTable() {
             <TableCell>{request.date}</TableCell>
             <TableCell>
               <Badge variant={getStatusVariant(request.status)}>{request.status}</Badge>
+            </TableCell>
+            <TableCell className="text-right">
+                <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                            <Trash2 className="h-4 w-4 text-destructive"/>
+                            <span className="sr-only">Remove</span>
+                        </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                        <AlertDialogHeader>
+                        <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            This action cannot be undone. This will permanently remove the service request for {request.citizenName}.
+                        </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => handleRemove(request.id)} className="bg-destructive hover:bg-destructive/90">
+                            Remove
+                        </AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
             </TableCell>
           </TableRow>
         ))}
