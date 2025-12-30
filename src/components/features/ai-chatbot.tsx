@@ -1,17 +1,19 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Bot, Send, LoaderCircle, User, Languages } from "lucide-react";
+import { Bot, Send, LoaderCircle, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
 import { answerFaq } from "@/ai/flows/answer-faqs-with-ai";
+import { textToSpeech } from "@/ai/flows/text-to-speech";
 import { cn } from "@/lib/utils";
 
 type Message = {
   role: "user" | "ai";
   content: string;
+  audioUrl?: string;
 };
 
 export default function AiChatbot() {
@@ -20,6 +22,7 @@ export default function AiChatbot() {
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   const handleSend = async () => {
@@ -31,11 +34,22 @@ export default function AiChatbot() {
     setIsLoading(true);
 
     try {
-      const response = await answerFaq(input);
-      const aiMessage: Message = { role: "ai", content: response.answer };
+      const faqResponse = await answerFaq(input);
+      const aiText = faqResponse.answer;
+      
+      const ttsResponse = await textToSpeech(aiText);
+      const audioUrl = ttsResponse.audio;
+
+      const aiMessage: Message = { role: "ai", content: aiText, audioUrl };
       setMessages((prev) => [...prev, aiMessage]);
+
+      if (audioRef.current && audioUrl) {
+          audioRef.current.src = audioUrl;
+          audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
+      }
+
     } catch (error) {
-      console.error("Error answering FAQ:", error);
+      console.error("Error with AI Assistant:", error);
       const errorMessage: Message = { role: "ai", content: "I'm sorry, I encountered an error. Please try again." };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
@@ -127,6 +141,7 @@ export default function AiChatbot() {
             <Send className="h-4 w-4" />
           </Button>
         </div>
+        <audio ref={audioRef} className="hidden" />
       </SheetContent>
     </Sheet>
   );
