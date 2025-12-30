@@ -4,13 +4,17 @@ import { schemes } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import { Separator } from "@/components/ui/separator";
 import { useLanguage } from "@/context/language-context";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export default function SchemeDetailPage({ params }: { params: { id: string } }) {
   const { translations } = useLanguage();
   const scheme = schemes.find((s) => s.id === params.id);
+  const router = useRouter();
 
   if (!scheme) {
     notFound();
@@ -51,6 +55,14 @@ export default function SchemeDetailPage({ params }: { params: { id: string } })
           <div className="space-y-2">
             <h3 className="text-xl font-semibold font-headline">{translations.applicationprocess}</h3>
             <p className="text-foreground/90">{scheme.applicationProcess}</p>
+          </div>
+          <Separator />
+          <div className="pt-4">
+             <Link href={`/home/schemes/${scheme.id}/apply`} passHref>
+                <Button size="lg">
+                    {translations.applynow} <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+            </Link>
           </div>
         </CardContent>
       </Card>
