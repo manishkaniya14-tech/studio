@@ -17,7 +17,7 @@ export default function LoginForm() {
     // Simulate API call
     setTimeout(() => {
       setIsLoading(false);
-      router.push('/dashboard');
+      router.push('/');
     }, 1500);
   };
 

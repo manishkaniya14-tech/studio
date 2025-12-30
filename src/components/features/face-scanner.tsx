@@ -48,7 +48,7 @@ export default function FaceScanner() {
     setTimeout(() => {
       // Simulate successful scan
       setIsScanning(false);
-      router.push('/dashboard');
+      router.push('/');
     }, 2000);
   };
 

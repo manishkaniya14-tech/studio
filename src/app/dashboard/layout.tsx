@@ -4,7 +4,7 @@ import AiChatbot from "@/components/features/ai-chatbot";
 import VoiceCommand from "@/components/features/voice-command";
 import { SidebarProvider } from "@/components/ui/sidebar";
 
-export default function DashboardLayout({
+export default function HomeLayout({
   children,
 }: {
   children: React.ReactNode;

@@ -40,8 +40,8 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
 
   const getTitle = () => {
     if (pageTitle) return pageTitle;
-    const currentLink = navLinks.find(link => pathname.startsWith(link.href) && link.href !== '/dashboard');
-    if (pathname === '/dashboard') return 'Dashboard';
+    const currentLink = navLinks.find(link => pathname.startsWith(link.href) && link.href !== '/');
+    if (pathname === '/') return 'Home';
     if(currentLink) return currentLink.label;
     
     // Fallback for dynamic routes

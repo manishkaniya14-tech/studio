@@ -79,12 +79,11 @@ export default function VoiceCommand() {
         if (result.action === 'navigate') {
           // Simple navigation mapping
           const targetMap: { [key: string]: string } = {
-            'dashboard': '/dashboard',
-            'loans': '/dashboard/loans',
-            'payments': '/dashboard/payments',
-            'schemes': '/dashboard/schemes',
-            'support': '/dashboard/support',
             'home': '/',
+            'loans': '/loans',
+            'payments': '/payments',
+            'schemes': '/schemes',
+            'support': '/support',
           };
           const path = targetMap[result.target.toLowerCase()];
           if (path) {

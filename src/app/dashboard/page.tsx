@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
 import { navLinks } from "@/lib/data";
 import Link from "next/link";
 
-export default function DashboardPage() {
-  const quickAccessLinks = navLinks.filter(link => link.href !== '/dashboard');
+export default function HomePage() {
+  const quickAccessLinks = navLinks.filter(link => link.href !== '/');
 
   return (
     <div className="container mx-auto">

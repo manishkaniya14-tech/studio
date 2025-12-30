@@ -11,9 +11,8 @@ import {
 } from "@/components/ui/sidebar"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { navLinks } from "@/lib/data"
-import { LogOut, ChevronsLeft, ChevronsRight } from "lucide-react"
+import { LogOut } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
-import { Button } from "../ui/button"
 
 export function AppSidebar() {
   const pathname = usePathname();
@@ -33,7 +32,7 @@ export function AppSidebar() {
             <SidebarMenuItem key={link.href}>
               <SidebarMenuButton
                 onClick={() => router.push(link.href)}
-                isActive={pathname === link.href || (link.href !== '/dashboard' && pathname.startsWith(link.href))}
+                isActive={pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))}
                 tooltip={{ children: link.label }}
               >
                 <link.icon />
@@ -56,7 +55,7 @@ export function AppSidebar() {
           </div>
           <SidebarMenu>
               <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => router.push('/')} tooltip={{ children: "Logout"}}>
+              <SidebarMenuButton onClick={() => router.push('/login')} tooltip={{ children: "Logout"}}>
                   <LogOut />
                   <span>Logout</span>
               </SidebarMenuButton>

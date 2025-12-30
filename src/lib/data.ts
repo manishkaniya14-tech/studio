@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { LayoutDashboard, HandCoins, Landmark, Files, LifeBuoy, Car, Home, User } from 'lucide-react';
+import { LayoutDashboard, HandCoins, Landmark, Files, LifeBuoy, Car, Home as HomeIcon, User } from 'lucide-react';
 
 export type NavLink = {
   href: string;
@@ -9,27 +9,27 @@ export type NavLink = {
 
 export const navLinks: NavLink[] = [
   {
-    href: '/dashboard',
-    label: 'Dashboard',
-    icon: LayoutDashboard,
+    href: '/',
+    label: 'Home',
+    icon: HomeIcon,
   },
   {
-    href: '/dashboard/loans',
+    href: '/loans',
     label: 'Apply for Loans',
     icon: HandCoins,
   },
   {
-    href: '/dashboard/payments',
+    href: '/payments',
     label: 'Digital Payments',
     icon: Landmark,
   },
   {
-    href: '/dashboard/schemes',
+    href: '/schemes',
     label: 'Government Schemes',
     icon: Files,
   },
   {
-    href: '/dashboard/support',
+    href: '/support',
     label: 'Help & Support',
     icon: LifeBuoy,
   },
@@ -95,7 +95,7 @@ export const loanTypes: LoanType[] = [
     id: 'home',
     title: 'Home Loan',
     description: 'Get the keys to your dream home with our competitive rates.',
-    icon: Home,
+    icon: HomeIcon,
     imageId: 'home-loan',
   },
   {
