@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -19,7 +17,7 @@ import type { Language } from "@/context/language-context";
 
 export function Header({ pageTitle }: { pageTitle?: string }) {
   const pathname = usePathname();
-  const { language, setLanguage, translations, languageMap } = useLanguage();
+  const { setLanguage, translations, languageMap } = useLanguage();
   const { toast } = useToast();
 
   const handleLanguageChange = (lang: Language) => {
@@ -33,8 +31,8 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
 
   const getTitle = () => {
     if (pageTitle) return pageTitle;
-    const currentLink = navLinks.find(link => pathname.startsWith(link.href) && link.href !== '/');
-    if (pathname === '/') return translations.home;
+    const currentLink = navLinks.find(link => pathname.startsWith(link.href) && link.href !== '/home' && link.href !== '/');
+    if (pathname === '/home' || pathname === '/') return translations.home;
     if(currentLink) return translations[currentLink.label.toLowerCase().replace(/ /g, '') as keyof typeof translations];
     
     // Fallback for dynamic routes
@@ -52,7 +50,7 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon">
             <Languages className="h-5 w-5" />
-            <span className="sr-only">Change Language</span>
+            <span className="sr-only">{translations.changelanguage}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">

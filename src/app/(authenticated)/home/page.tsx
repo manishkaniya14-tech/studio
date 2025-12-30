@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
 
 export default function HomePage() {
-  const quickAccessLinks = navLinks.filter(link => link.href !== '/home');
+  const quickAccessLinks = navLinks.filter(link => link.href !== '/home' && link.href !== '/');
   const { translations } = useLanguage();
 
   return (
@@ -18,7 +18,7 @@ export default function HomePage() {
         <p className="text-muted-foreground">{translations.howcanweassist}</p>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {quickAccessLinks.map((link) => (
           <Card key={link.href} className="hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 group">
             <CardHeader className="flex flex-row items-center justify-between pb-2">

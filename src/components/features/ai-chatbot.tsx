@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { answerFaq } from "@/ai/flows/answer-faqs-with-ai";
 import { textToSpeech } from "@/ai/flows/text-to-speech";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/context/language-context";
 
 type Message = {
   role: "user" | "ai";
@@ -17,8 +18,9 @@ type Message = {
 };
 
 export default function AiChatbot() {
+  const { translations } = useLanguage();
   const [messages, setMessages] = useState<Message[]>([
-    { role: "ai", content: "Hello! I am AI Sahayak. How can I help you today?" },
+    { role: "ai", content: translations.aichatbotwelcome },
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -50,7 +52,7 @@ export default function AiChatbot() {
 
     } catch (error) {
       console.error("Error with AI Assistant:", error);
-      const errorMessage: Message = { role: "ai", content: "I'm sorry, I encountered an error. Please try again." };
+      const errorMessage: Message = { role: "ai", content: translations.aichatboterror };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
@@ -82,7 +84,7 @@ export default function AiChatbot() {
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2 font-headline">
             <Bot className="text-primary" />
-            AI Support Assistant
+            {translations.aichatbotheader}
           </SheetTitle>
         </SheetHeader>
         <ScrollArea className="flex-1 my-4 pr-4" ref={scrollAreaRef}>
@@ -134,7 +136,7 @@ export default function AiChatbot() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyPress={(e) => e.key === "Enter" && handleSend()}
-            placeholder="Ask a question..."
+            placeholder={translations.aichatbotplaceholder}
             disabled={isLoading}
           />
           <Button onClick={handleSend} disabled={isLoading} size="icon">

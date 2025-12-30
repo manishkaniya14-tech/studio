@@ -19,7 +19,7 @@ import type { Language } from "@/context/language-context";
 
 export default function VoiceCommand() {
   const [isListening, setIsListening] = useState(false);
-  const { language, setLanguage, languageMap } = useLanguage();
+  const { language, setLanguage, languageMap, translations } = useLanguage();
   const router = useRouter();
   const { toast } = useToast();
   
@@ -45,7 +45,7 @@ export default function VoiceCommand() {
     recognition.lang = language;
     recognition.onstart = () => {
       setIsListening(true);
-      toast({ title: "Listening...", description: "Please speak your command." });
+      toast({ title: translations.listening, description: translations.speakcommand });
     };
 
     recognition.onend = () => {
@@ -64,41 +64,41 @@ export default function VoiceCommand() {
 
     recognition.onresult = async (event) => {
       const voiceCommand = event.results[0][0].transcript;
-      toast({ title: "Processing...", description: `Heard: "${voiceCommand}"` });
+      toast({ title: translations.processing, description: `${translations.heard}: "${voiceCommand}"` });
       
       try {
         const result = await navigateAndInput({ voiceCommand, language });
-        toast({ title: "Action Confirmed!", description: result.confirmationPrompt });
+        toast({ title: translations.actionconfirmed, description: result.confirmationPrompt });
 
         if (result.action === 'navigate') {
           // Simple navigation mapping
           const targetMap: { [key: string]: string } = {
             'home': '/home',
-            'loans': '/loans',
-            'payments': '/payments',
-            'schemes': '/schemes',
-            'support': '/support',
+            'loans': '/home/loans',
+            'payments': '/home/payments',
+            'schemes': '/home/schemes',
+            'support': '/home/support',
           };
           const path = targetMap[result.target.toLowerCase()];
           if (path) {
             router.push(path);
           } else {
-             toast({ title: "Navigation Failed", description: `Could not find page: ${result.target}`, variant: "destructive" });
+             toast({ title: translations.navigationfailed, description: `${translations.couldnotfindpage}: ${result.target}`, variant: "destructive" });
           }
         } else if (result.action === 'input') {
           // Input is complex to handle globally, so we'll just show the result for now.
-           toast({ title: "Input Received", description: `Target: ${result.target}, Data: ${result.data}` });
+           toast({ title: translations.inputreceived, description: `${translations.target}: ${result.target}, ${translations.data}: ${result.data}` });
         }
       } catch (error) {
-        console.error("AI flow error:", error);
-        toast({ title: "AI Error", description: "Could not process your command.", variant: "destructive" });
+        console.error(translations.aiflowerror, error);
+        toast({ title: "AI Error", description: translations.couldnotprocess, variant: "destructive" });
       }
     };
-  }, [recognition, language, router, toast]);
+  }, [recognition, language, router, toast, translations]);
 
   const toggleListening = () => {
     if (!recognition) {
-        toast({ title: "Not Supported", description: "Voice commands are not supported on this browser.", variant: "destructive" });
+        toast({ title: translations.notsupported, description: translations.voicenotsupported, variant: "destructive" });
         return;
     };
     if (isListening) {
@@ -108,18 +108,26 @@ export default function VoiceCommand() {
     }
   };
 
+  const handleLanguageChange = (lang: Language) => {
+    setLanguage(lang);
+    toast({
+      title: "Language Changed",
+      description: `Language set to ${languageMap[lang]}.`,
+    });
+  };
+
   return (
     <div className="fixed bottom-4 right-20 flex items-center gap-2">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="secondary" size="icon" className="h-14 w-14 rounded-full shadow-lg">
             <Languages className="h-6 w-6" />
-            <span className="sr-only">Change Language</span>
+            <span className="sr-only">{translations.changelanguage}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           {Object.entries(languageMap).map(([code, name]) => (
-            <DropdownMenuItem key={code} onSelect={() => setLanguage(code as Language)}>
+            <DropdownMenuItem key={code} onSelect={() => handleLanguageChange(code as Language)}>
               {name}
             </DropdownMenuItem>
           ))}
@@ -136,7 +144,7 @@ export default function VoiceCommand() {
         disabled={!recognition}
       >
         {isListening ? <MicOff className="h-7 w-7" /> : <Mic className="h-7 w-7" />}
-        <span className="sr-only">{isListening ? 'Stop Listening' : 'Start Voice Command'}</span>
+        <span className="sr-only">{isListening ? translations.stoplistening : translations.startvoicecommand}</span>
       </Button>
     </div>
   );

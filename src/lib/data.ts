@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { LayoutDashboard, HandCoins, Landmark, Files, LifeBuoy, Car, Home as HomeIcon, User } from 'lucide-react';
+import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User } from 'lucide-react';
 
 export type NavLink = {
   href: string;
@@ -9,27 +9,27 @@ export type NavLink = {
 
 export const navLinks: NavLink[] = [
   {
-    href: '/',
+    href: '/home',
     label: 'Home',
     icon: HomeIcon,
   },
   {
-    href: '/loans',
+    href: '/home/loans',
     label: 'Apply for Loans',
     icon: HandCoins,
   },
   {
-    href: '/payments',
+    href: '/home/payments',
     label: 'Digital Payments',
     icon: Landmark,
   },
   {
-    href: '/schemes',
+    href: '/home/schemes',
     label: 'Government Schemes',
     icon: Files,
   },
   {
-    href: '/support',
+    href: '/home/support',
     label: 'Help & Support',
     icon: LifeBuoy,
   },
