@@ -1,0 +1,51 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { schemes } from "@/lib/data";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+
+export default function SchemesPage() {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-2xl font-bold font-headline">Government Schemes for Senior Citizens</h2>
+        <p className="text-muted-foreground">
+          Explore schemes designed to support your well-being.
+        </p>
+      </div>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {schemes.map((scheme) => {
+          const image = PlaceHolderImages.find((img) => img.id === scheme.imageId);
+          return (
+            <Card key={scheme.id} className="flex flex-col">
+              {image && (
+                <div className="relative h-48 w-full">
+                  <Image
+                    src={image.imageUrl}
+                    alt={image.description}
+                    fill
+                    className="object-cover rounded-t-lg"
+                    data-ai-hint={image.imageHint}
+                  />
+                </div>
+              )}
+              <CardHeader>
+                <CardTitle className="font-headline">{scheme.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-1 flex flex-col">
+                <CardDescription className="flex-1">{scheme.description}</CardDescription>
+                <Link href={`/dashboard/schemes/${scheme.id}`} passHref className="mt-4">
+                  <Button variant="secondary" className="w-full">
+                    Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

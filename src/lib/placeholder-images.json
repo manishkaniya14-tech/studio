@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "landing-hero",
+      "description": "Abstract gradient for landing page hero section",
+      "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhYnN0cmFjdCUyMGdyYWRpZW50fGVufDB8fHx8MTc2NzA1NDY3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract gradient"
+    },
+    {
+      "id": "personal-loan",
+      "description": "Icon-like image for personal loan",
+      "imageUrl": "https://images.unsplash.com/photo-1724781189475-a332f44de593?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwZXJzb24lMjBtb25leXxlbnwwfHx8fDE3NjcwNzY2Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person money"
+    },
+    {
+      "id": "home-loan",
+      "description": "Icon-like image for home loan",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1564767609342-620cb19b2357?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxob3VzZSUyMGtleXxlbnwwfHx8fDE3NjcwNzY2Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "house key"
+    },
+    {
+      "id": "vehicle-loan",
+      "description": "Icon-like image for vehicle loan",
+      "imageUrl": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FyfGVufDB8fHx8MTc2NzAyNDIyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car"
+    },
+    {
+      "id": "scheme-pension",
+      "description": "Image for a pension scheme",
+      "imageUrl": "https://images.unsplash.com/photo-1514415008039-efa173293080?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbGRlcmx5JTIwY291cGxlfGVufDB8fHx8MTc2Njk3Nzk1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "elderly couple"
+    },
+    {
+      "id": "scheme-health",
+      "description": "Image for a health insurance scheme",
+      "imageUrl": "https://images.unsplash.com/photo-1738254816878-b8110a993dbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxoZWFsdGglMjBkb2N1bWVudHxlbnwwfHx8fDE3NjcwNzY2Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "health document"
+    },
+    {
+      "id": "scheme-legal",
+      "description": "Image for legal aid services",
+      "imageUrl": "https://images.unsplash.com/photo-1600891255128-5fc94b311c69?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsZWdhbCUyMGJvb2t8ZW58MHx8fHwxNzY3MDc2NjI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "legal book"
+    },
+    {
+      "id": "face-scan-placeholder",
+      "description": "Placeholder for face scanning UI",
+      "imageUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXJzb24lMjBmYWNlfGVufDB8fHx8MTc2NzAxOTExMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person face"
+    }
+  ]
 }
