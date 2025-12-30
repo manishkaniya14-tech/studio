@@ -13,10 +13,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { navLinks } from "@/lib/data"
 import { LogOut } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
+import { useLanguage } from "@/context/language-context"
 
 export function AppSidebar() {
   const pathname = usePathname();
   const router = useRouter();
+  const { translations } = useLanguage();
 
   return (
     <Sidebar>
@@ -32,11 +34,11 @@ export function AppSidebar() {
             <SidebarMenuItem key={link.href}>
               <SidebarMenuButton
                 onClick={() => router.push(link.href)}
-                isActive={pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))}
-                tooltip={{ children: link.label }}
+                isActive={pathname === link.href || (link.href !== '/home' && pathname.startsWith(link.href))}
+                tooltip={{ children: translations[link.label.toLowerCase().replace(/ /g, '') as keyof typeof translations] }}
               >
                 <link.icon />
-                <span>{link.label}</span>
+                <span>{translations[link.label.toLowerCase().replace(/ /g, '') as keyof typeof translations]}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}

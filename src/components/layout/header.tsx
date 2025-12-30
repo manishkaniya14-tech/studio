@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -12,21 +13,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Languages } from "lucide-react";
-import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-
-type Language = "en" | "hi" | "kn" | "tlu";
-
-const languageMap: Record<Language, string> = {
-    en: 'English',
-    hi: 'हिंदी',
-    kn: 'ಕನ್ನಡ',
-    tlu: 'ತುಳು'
-}
+import { useLanguage } from "@/context/language-context";
+import type { Language } from "@/context/language-context";
 
 export function Header({ pageTitle }: { pageTitle?: string }) {
   const pathname = usePathname();
-  const [language, setLanguage] = useState<Language>("en");
+  const { language, setLanguage, translations, languageMap } = useLanguage();
   const { toast } = useToast();
 
   const handleLanguageChange = (lang: Language) => {
@@ -41,12 +34,12 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
   const getTitle = () => {
     if (pageTitle) return pageTitle;
     const currentLink = navLinks.find(link => pathname.startsWith(link.href) && link.href !== '/');
-    if (pathname === '/') return 'Home';
-    if(currentLink) return currentLink.label;
+    if (pathname === '/') return translations.home;
+    if(currentLink) return translations[currentLink.label.toLowerCase().replace(/ /g, '') as keyof typeof translations];
     
     // Fallback for dynamic routes
-    if (pathname.includes('/loans/')) return 'Loan Application';
-    if (pathname.includes('/schemes/')) return 'Scheme Details';
+    if (pathname.includes('/loans/')) return translations.loanapplication;
+    if (pathname.includes('/schemes/')) return translations.schemedetails;
 
     return 'AI Seva';
   };

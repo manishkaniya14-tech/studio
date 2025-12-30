@@ -12,7 +12,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const NavigateAndInputInputSchema = z.object({
-  language: z.enum(['en', 'hi', 'kn', 'tlu']).describe('The language of the voice command (en, hi, kn, tlu).'),
+  language: z.enum(['en', 'hi', 'kn']).describe('The language of the voice command (en, hi, kn).'),
   voiceCommand: z.string().describe('The voice command to process.'),
 });
 export type NavigateAndInputInput = z.infer<typeof NavigateAndInputInputSchema>;
@@ -35,7 +35,7 @@ const prompt = ai.definePrompt({
   output: {schema: NavigateAndInputOutputSchema},
   prompt: `You are a multilingual voice assistant that helps users navigate a web application using voice commands.
 
-The user will provide a voice command in one of the following languages: English (en), Hindi (hi), Kannada (kn), or Tulu (tlu).
+The user will provide a voice command in one of the following languages: English (en), Hindi (hi), or Kannada (kn).
 
 You must determine the user's intent and extract the necessary information to perform the action.
 

@@ -13,19 +13,13 @@ import {
 import { navigateAndInput } from "@/ai/flows/voice-navigation-and-input";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/context/language-context";
+import type { Language } from "@/context/language-context";
 
-type Language = "en" | "hi" | "kn" | "tlu";
-
-const languageMap: Record<Language, string> = {
-    en: 'English',
-    hi: 'हिंदी',
-    kn: 'ಕನ್ನಡ',
-    tlu: 'ತುಳು'
-}
 
 export default function VoiceCommand() {
   const [isListening, setIsListening] = useState(false);
-  const [language, setLanguage] = useState<Language>("en");
+  const { language, setLanguage, languageMap } = useLanguage();
   const router = useRouter();
   const { toast } = useToast();
   
@@ -79,7 +73,7 @@ export default function VoiceCommand() {
         if (result.action === 'navigate') {
           // Simple navigation mapping
           const targetMap: { [key: string]: string } = {
-            'home': '/',
+            'home': '/home',
             'loans': '/loans',
             'payments': '/payments',
             'schemes': '/schemes',
