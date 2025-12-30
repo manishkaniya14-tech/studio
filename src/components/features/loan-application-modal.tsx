@@ -1,6 +1,5 @@
 "use client";
 
-import { useParams, useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -15,11 +14,18 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { loanTypes } from "@/lib/data";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
+import { loanTypes, LoanType } from "@/lib/data";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name is required."),
@@ -29,12 +35,15 @@ const formSchema = z.object({
   documents: z.any().optional(),
 });
 
-export default function LoanApplicationPage() {
-  const router = useRouter();
-  const params = useParams();
+interface LoanApplicationModalProps {
+  loanType: LoanType | undefined;
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function LoanApplicationModal({ loanType, isOpen, onClose }: LoanApplicationModalProps) {
   const { toast } = useToast();
   const { translations } = useLanguage();
-  const loanType = loanTypes.find(lt => lt.id === params.type);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -52,31 +61,29 @@ export default function LoanApplicationPage() {
       title: "Application Submitted!",
       description: `Your application for a ${loanType?.title} has been received.`,
     });
-    router.push("/home/loans");
+    form.reset();
+    onClose();
   }
 
   if (!loanType) {
-    return <div>Loan type not found.</div>;
+    return null;
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <Button variant="ghost" size="sm" onClick={() => router.back()} className="w-fit mb-4">
-            <ArrowLeft className="mr-2 h-4 w-4"/> {translations.backtoloans}
-        </Button>
-        <div className="flex items-center gap-4">
-            <loanType.icon className="w-8 h-8 text-primary"/>
-            <div>
-                <CardTitle className="text-2xl font-headline">{translations.applyfor} {loanType.title}</CardTitle>
-                <CardDescription>{translations.loanformdescription}</CardDescription>
-            </div>
-        </div>
-      </CardHeader>
-      <CardContent>
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="sm:max-w-[625px]">
+        <DialogHeader>
+          <div className="flex items-center gap-4">
+              <loanType.icon className="w-8 h-8 text-primary"/>
+              <div>
+                  <DialogTitle className="text-2xl font-headline">{translations.applyfor} {loanType.title}</DialogTitle>
+                  <DialogDescription>{translations.loanformdescription}</DialogDescription>
+              </div>
+          </div>
+        </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            <div className="grid md:grid-cols-2 gap-8">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pt-4">
+            <div className="grid md:grid-cols-2 gap-6">
               <FormField
                 control={form.control}
                 name="fullName"
@@ -143,10 +150,15 @@ export default function LoanApplicationPage() {
                 )}
               />
             </div>
-            <Button type="submit" size="lg">{translations.submitapplication}</Button>
+            <DialogFooter>
+                <DialogClose asChild>
+                    <Button type="button" variant="secondary">Cancel</Button>
+                </DialogClose>
+                <Button type="submit">{translations.submitapplication}</Button>
+            </DialogFooter>
           </form>
         </Form>
-      </CardContent>
-    </Card>
+      </DialogContent>
+    </Dialog>
   );
 }
