@@ -55,7 +55,7 @@ export default function Home() {
           <div className="container px-4 md:px-6 z-10">
             <div className="max-w-3xl mx-auto">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground font-headline tracking-tight">
-                SevaSahayak
+                AI Sahayak
               </h1>
               <p className="mt-4 text-lg md:text-xl text-primary-foreground/90">
                 AI Sahayak makes banking and government services accessible for everyone, especially our senior citizens.
