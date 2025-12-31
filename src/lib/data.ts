@@ -14,6 +14,11 @@ export const navLinks: NavLink[] = [
     icon: HomeIcon,
   },
   {
+    href: '/home/profile',
+    label: 'Profile',
+    icon: User,
+  },
+  {
     href: '/home/loans',
     label: 'Apply for Loans',
     icon: HandCoins,
