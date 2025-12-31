@@ -23,8 +23,8 @@ export default function HomePage() {
       icon: Landmark,
     },
     {
-      href: "/home/support",
-      title: "helpsupport",
+      href: "/home/loans",
+      title: "applyforloans",
       description: "helpsupportdescription",
       icon: HelpCircle,
     },

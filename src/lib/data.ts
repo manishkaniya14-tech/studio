@@ -28,11 +28,6 @@ export const navLinks: NavLink[] = [
     label: 'Government Schemes',
     icon: Files,
   },
-  {
-    href: '/home/support',
-    label: 'Help & Support',
-    icon: LifeBuoy,
-  },
 ];
 
 export type Scheme = {
