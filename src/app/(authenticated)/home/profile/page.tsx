@@ -1,9 +1,8 @@
-
 "use client";
 
 import { useLanguage } from "@/context/language-context";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { User } from "lucide-react";
 
 export default function ProfilePage() {
@@ -25,6 +24,7 @@ export default function ProfilePage() {
                     <AvatarFallback><User className="w-12 h-12"/></AvatarFallback>
                 </Avatar>
                 <CardTitle className="text-3xl font-headline">{user.name}</CardTitle>
+                <CardDescription>{translations.profiledescription}</CardDescription>
             </CardHeader>
             <CardContent className="text-center space-y-4">
                <div className="text-lg">
