@@ -1,36 +1,66 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
-import { navLinks } from "@/lib/data";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowRight, Briefcase, HelpCircle, Landmark, Mic } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
 
 export default function HomePage() {
-  const quickAccessLinks = navLinks.filter(link => link.href !== '/home' && link.href !== '/');
-  const { translations } = useLanguage();
+  const { translations, language } = useLanguage();
+
+  const services = [
+    {
+      href: "/home/schemes",
+      title: "services",
+      description: "servicesdescription",
+      icon: Briefcase,
+    },
+    {
+      href: "/home/payments",
+      title: "payments",
+      description: "paymentsdescription",
+      icon: Landmark,
+    },
+    {
+      href: "/home/support",
+      title: "helpsupport",
+      description: "helpsupportdescription",
+      icon: HelpCircle,
+    },
+  ];
 
   return (
-    <div className="container mx-auto">
-      <div className="space-y-2 mb-8">
-        <h1 className="text-3xl font-bold font-headline">{translations.welcomecitizen}</h1>
-        <p className="text-muted-foreground">{translations.howcanweassist}</p>
+    <div className="container mx-auto flex flex-col items-center text-center">
+      <div className="space-y-4 my-12">
+        <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">
+          {translations.welcome}
+        </h1>
+        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+          {translations.welcomedescription}
+        </p>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {quickAccessLinks.map((link) => (
-          <Card key={link.href} className="hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 group">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-lg font-medium font-headline">{translations[link.label.toLowerCase().replace(/ /g, '') as keyof typeof translations]}</CardTitle>
-              <link.icon className="w-6 h-6 text-muted-foreground" />
+      <div className="my-8 flex flex-col items-center gap-2">
+        <Button size="icon" className="h-20 w-20 rounded-full bg-accent hover:bg-accent/90">
+            <Mic className="h-10 w-10"/>
+        </Button>
+        <p className="text-sm text-muted-foreground">{translations.clickmic}</p>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 w-full mt-12">
+        {services.map((service) => (
+          <Card key={service.href} className="text-left hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 group">
+            <CardHeader>
+              <div className="flex items-center gap-4">
+                <service.icon className="w-8 h-8 text-primary" />
+                <CardTitle className="text-xl font-medium font-headline">{translations[service.title as keyof typeof translations]}</CardTitle>
+              </div>
             </CardHeader>
             <CardContent>
-              <Link href={link.href} passHref>
-                <Button variant="outline" className="w-full">
-                  {translations[`goto${link.label.toLowerCase().replace(/ /g, '')}` as keyof typeof translations]} <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
+              <CardDescription>
+                {translations[service.description as keyof typeof translations]}
+              </CardDescription>
             </CardContent>
           </Card>
         ))}

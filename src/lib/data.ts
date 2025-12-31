@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User } from 'lucide-react';
+import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User, Briefcase, HelpCircle } from 'lucide-react';
 
 export type NavLink = {
   href: string;

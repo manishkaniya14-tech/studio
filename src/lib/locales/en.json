@@ -73,5 +73,13 @@
     "startvoicecommand": "Start Voice Command",
     "changelanguage": "Change Language",
     "languagechanged": "Language Changed",
-    "languageset": "Language set to"
+    "languageset": "Language set to",
+    "welcome": "Welcome to AI Sahayak",
+    "welcomedescription": "Your trusted digital assistant for banking and government services, designed for ease and accessibility.",
+    "clickmic": "Click the mic to navigate by voice",
+    "services": "Services",
+    "payments": "Payments",
+    "servicesdescription": "Explore various banking and government",
+    "paymentsdescription": "Pay your utility bills, pension fees, and other",
+    "helpsupportdescription": "Get assistance and find answers to your"
 }
