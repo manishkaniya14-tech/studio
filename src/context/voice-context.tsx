@@ -1,3 +1,4 @@
+
 "use client";
 
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
@@ -14,6 +15,9 @@ interface VoiceContextType {
 
 const VoiceContext = createContext<VoiceContextType | undefined>(undefined);
 
+// A state to ensure we only try to restart listening when the user intended it to be on.
+let listeningShouldBeOn = false;
+
 export function VoiceProvider({ children }: { children: ReactNode }) {
   const [isListening, setIsListening] = useState(false);
   const { language, translations } = useLanguage();
@@ -26,7 +30,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognitionInstance = new SpeechRecognition();
-      recognitionInstance.continuous = false;
+      // Keep listening even after a command is recognized
+      recognitionInstance.continuous = true; 
       recognitionInstance.interimResults = false;
       setRecognition(recognitionInstance);
     } else {
@@ -44,21 +49,40 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     };
 
     recognition.onend = () => {
-      setIsListening(false);
+      // If the user intended to be listening, restart it.
+      if (listeningShouldBeOn) {
+        recognition.start();
+      } else {
+        setIsListening(false);
+      }
     };
 
     recognition.onerror = (event) => {
       console.error("Speech recognition error", event.error);
-      toast({
-        title: "Voice Error",
-        description: `Error: ${event.error}. Please try again.`,
-        variant: "destructive",
-      });
+      // Avoid restarting on error
+      listeningShouldBeOn = false; 
+      if (event.error !== 'no-speech') {
+        toast({
+            title: "Voice Error",
+            description: `Error: ${event.error}. Please try again.`,
+            variant: "destructive",
+        });
+      }
       setIsListening(false);
     };
 
     recognition.onresult = async (event) => {
-      const voiceCommand = event.results[0][0].transcript;
+        // Process all results, not just the first one
+        let finalTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+            if (event.results[i].isFinal) {
+                finalTranscript += event.results[i][0].transcript;
+            }
+        }
+        
+        if (finalTranscript.trim() === '') return;
+        
+      const voiceCommand = finalTranscript.trim();
       toast({ title: translations.processing, description: `${translations.heard}: "${voiceCommand}"` });
       
       try {
@@ -95,8 +119,10 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
         return;
     };
     if (isListening) {
+      listeningShouldBeOn = false;
       recognition.stop();
     } else {
+      listeningShouldBeOn = true;
       recognition.start();
     }
   }, [recognition, isListening, toast, translations]);
