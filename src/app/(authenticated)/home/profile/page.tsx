@@ -9,7 +9,7 @@ export default function ProfilePage() {
   const { translations } = useLanguage();
 
   const user = {
-    name: "Citizen",
+    name: "Profile",
     email: "citizen@seva.gov",
     age: 65,
     avatar: "https://picsum.photos/seed/avatar/40/40",
