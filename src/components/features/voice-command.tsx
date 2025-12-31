@@ -15,98 +15,12 @@ import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/language-context";
 import type { Language } from "@/context/language-context";
+import { useVoice } from "@/context/voice-context";
 
 
 export default function VoiceCommand() {
-  const [isListening, setIsListening] = useState(false);
   const { language, setLanguage, languageMap, translations } = useLanguage();
-  const router = useRouter();
-  const { toast } = useToast();
-  
-  // SpeechRecognition is browser-specific
-  const [recognition, setRecognition] = useState<SpeechRecognition | null>(null);
-
-  useEffect(() => {
-    // This code runs only on the client
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRecognition) {
-      const recognitionInstance = new SpeechRecognition();
-      recognitionInstance.continuous = false;
-      recognitionInstance.interimResults = false;
-      setRecognition(recognitionInstance);
-    } else {
-      console.warn("Speech Recognition not supported by this browser.");
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!recognition) return;
-
-    recognition.lang = language;
-    recognition.onstart = () => {
-      setIsListening(true);
-      toast({ title: translations.listening, description: translations.speakcommand });
-    };
-
-    recognition.onend = () => {
-      setIsListening(false);
-    };
-
-    recognition.onerror = (event) => {
-      console.error("Speech recognition error", event.error);
-      toast({
-        title: "Voice Error",
-        description: `Error: ${event.error}. Please try again.`,
-        variant: "destructive",
-      });
-      setIsListening(false);
-    };
-
-    recognition.onresult = async (event) => {
-      const voiceCommand = event.results[0][0].transcript;
-      toast({ title: translations.processing, description: `${translations.heard}: "${voiceCommand}"` });
-      
-      try {
-        const result = await navigateAndInput({ voiceCommand, language });
-        toast({ title: translations.actionconfirmed, description: result.confirmationPrompt });
-
-        if (result.action === 'navigate') {
-          // Simple navigation mapping
-          const targetMap: { [key: string]: string } = {
-            'home': '/home',
-            'loans': '/home/loans',
-            'payments': '/home/payments',
-            'schemes': '/home/schemes',
-            'support': '/home/support',
-          };
-          const path = targetMap[result.target.toLowerCase()];
-          if (path) {
-            router.push(path);
-          } else {
-             toast({ title: translations.navigationfailed, description: `${translations.couldnotfindpage}: ${result.target}`, variant: "destructive" });
-          }
-        } else if (result.action === 'input') {
-          // Input is complex to handle globally, so we'll just show the result for now.
-           toast({ title: translations.inputreceived, description: `${translations.target}: ${result.target}, ${translations.data}: ${result.data}` });
-        }
-      } catch (error) {
-        console.error(translations.aiflowerror, error);
-        toast({ title: "AI Error", description: translations.couldnotprocess, variant: "destructive" });
-      }
-    };
-  }, [recognition, language, router, toast, translations]);
-
-  const toggleListening = () => {
-    if (!recognition) {
-        toast({ title: translations.notsupported, description: translations.voicenotsupported, variant: "destructive" });
-        return;
-    };
-    if (isListening) {
-      recognition.stop();
-    } else {
-      recognition.start();
-    }
-  };
+  const { isListening, toggleListening, recognition } = useVoice();
 
   const handleLanguageChange = (lang: Language) => {
     setLanguage(lang);

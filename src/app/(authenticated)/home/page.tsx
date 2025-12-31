@@ -5,9 +5,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ArrowRight, Briefcase, HelpCircle, Landmark, Mic } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
+import { useVoice } from "@/context/voice-context";
 
 export default function HomePage() {
   const { translations, language } = useLanguage();
+  const { toggleListening } = useVoice();
 
   const services = [
     {
@@ -42,7 +44,7 @@ export default function HomePage() {
       </div>
 
       <div className="my-8 flex flex-col items-center gap-2">
-        <Button size="icon" className="h-20 w-20 rounded-full bg-accent hover:bg-accent/90">
+        <Button size="icon" className="h-20 w-20 rounded-full bg-accent hover:bg-accent/90" onClick={toggleListening}>
             <Mic className="h-10 w-10"/>
         </Button>
         <p className="text-sm text-muted-foreground">{translations.clickmic}</p>

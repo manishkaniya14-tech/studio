@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 import { LanguageProvider } from '@/context/language-context';
+import { VoiceProvider } from '@/context/voice-context';
 
 export const metadata: Metadata = {
   title: 'AI Seva',
@@ -22,8 +23,10 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <LanguageProvider>
-          {children}
-          <Toaster />
+          <VoiceProvider>
+            {children}
+            <Toaster />
+          </VoiceProvider>
         </LanguageProvider>
       </body>
     </html>

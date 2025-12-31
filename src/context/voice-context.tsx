@@ -1,0 +1,124 @@
+"use client";
+
+import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
+import { useRouter } from "next/navigation";
+import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/context/language-context";
+import { navigateAndInput } from "@/ai/flows/voice-navigation-and-input";
+
+interface VoiceContextType {
+  isListening: boolean;
+  recognition: SpeechRecognition | null;
+  toggleListening: () => void;
+}
+
+const VoiceContext = createContext<VoiceContextType | undefined>(undefined);
+
+export function VoiceProvider({ children }: { children: ReactNode }) {
+  const [isListening, setIsListening] = useState(false);
+  const { language, translations } = useLanguage();
+  const router = useRouter();
+  const { toast } = useToast();
+  
+  const [recognition, setRecognition] = useState<SpeechRecognition | null>(null);
+
+  useEffect(() => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognitionInstance = new SpeechRecognition();
+      recognitionInstance.continuous = false;
+      recognitionInstance.interimResults = false;
+      setRecognition(recognitionInstance);
+    } else {
+      console.warn("Speech Recognition not supported by this browser.");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!recognition) return;
+
+    recognition.lang = language;
+    recognition.onstart = () => {
+      setIsListening(true);
+      toast({ title: translations.listening, description: translations.speakcommand });
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
+    recognition.onerror = (event) => {
+      console.error("Speech recognition error", event.error);
+      toast({
+        title: "Voice Error",
+        description: `Error: ${event.error}. Please try again.`,
+        variant: "destructive",
+      });
+      setIsListening(false);
+    };
+
+    recognition.onresult = async (event) => {
+      const voiceCommand = event.results[0][0].transcript;
+      toast({ title: translations.processing, description: `${translations.heard}: "${voiceCommand}"` });
+      
+      try {
+        const result = await navigateAndInput({ voiceCommand, language });
+        toast({ title: translations.actionconfirmed, description: result.confirmationPrompt });
+
+        if (result.action === 'navigate') {
+          const targetMap: { [key: string]: string } = {
+            'home': '/home',
+            'loans': '/home/loans',
+            'payments': '/home/payments',
+            'schemes': '/home/schemes',
+            'support': '/home/support',
+          };
+          const path = targetMap[result.target.toLowerCase()];
+          if (path) {
+            router.push(path);
+          } else {
+             toast({ title: translations.navigationfailed, description: `${translations.couldnotfindpage}: ${result.target}`, variant: "destructive" });
+          }
+        } else if (result.action === 'input') {
+           toast({ title: translations.inputreceived, description: `${translations.target}: ${result.target}, ${translations.data}: ${result.data}` });
+        }
+      } catch (error) {
+        console.error(translations.aiflowerror, error);
+        toast({ title: "AI Error", description: translations.couldnotprocess, variant: "destructive" });
+      }
+    };
+  }, [recognition, language, router, toast, translations]);
+
+  const toggleListening = useCallback(() => {
+    if (!recognition) {
+        toast({ title: translations.notsupported, description: translations.voicenotsupported, variant: "destructive" });
+        return;
+    };
+    if (isListening) {
+      recognition.stop();
+    } else {
+      recognition.start();
+    }
+  }, [recognition, isListening, toast, translations]);
+
+
+  const value = {
+    isListening,
+    recognition,
+    toggleListening,
+  };
+
+  return (
+    <VoiceContext.Provider value={value}>
+      {children}
+    </VoiceContext.Provider>
+  );
+}
+
+export function useVoice() {
+  const context = useContext(VoiceContext);
+  if (context === undefined) {
+    throw new Error('useVoice must be used within a VoiceProvider');
+  }
+  return context;
+}
