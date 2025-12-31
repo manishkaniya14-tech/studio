@@ -24,7 +24,7 @@ export default function ProfilePage() {
                     <AvatarFallback><User className="w-12 h-12"/></AvatarFallback>
                 </Avatar>
                 <CardTitle className="text-3xl font-headline">{user.name}</CardTitle>
-                <CardDescription>{translations.profiledescription}</CardDescription>
+                <CardDescription>{user.email}</CardDescription>
             </CardHeader>
             <CardContent className="text-center space-y-4">
                <div className="text-lg">
