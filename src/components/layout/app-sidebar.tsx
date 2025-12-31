@@ -44,7 +44,7 @@ export function AppSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter className="border-t border-sidebar-border pt-2">
+      <SidebarFooter className="border-t border-sidebar-border pt-2 mt-auto">
           <div className="flex items-center gap-2 p-2">
               <Avatar className="h-9 w-9">
                   <AvatarImage src="https://picsum.photos/seed/avatar/40/40" alt="User Avatar" />
