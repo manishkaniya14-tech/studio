@@ -14,6 +14,8 @@ import { navLinks } from "@/lib/data"
 import { LogOut } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
 import { useLanguage } from "@/context/language-context"
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 export function AppSidebar() {
   const pathname = usePathname();
@@ -45,16 +47,21 @@ export function AppSidebar() {
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter className="border-t border-sidebar-border pt-2 mt-auto">
-          <div className="flex items-center gap-2 p-2">
-              <Avatar className="h-9 w-9">
-                  <AvatarImage src="https://picsum.photos/seed/avatar/40/40" alt="User Avatar" />
-                  <AvatarFallback>U</AvatarFallback>
-              </Avatar>
-              <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-                  <span className="text-sm font-medium">Citizen</span>
-                  <span className="text-xs text-sidebar-foreground/70">citizen@seva.gov</span>
-              </div>
-          </div>
+          <Link href="/home/profile" passHref>
+            <div className={cn(
+                "flex items-center gap-2 p-2 rounded-md hover:bg-sidebar-accent cursor-pointer",
+                pathname === "/home/profile" && "bg-sidebar-accent"
+                )}>
+                <Avatar className="h-9 w-9">
+                    <AvatarImage src="https://picsum.photos/seed/avatar/40/40" alt="User Avatar" />
+                    <AvatarFallback>U</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col group-data-[collapsible=icon]:hidden">
+                    <span className="text-sm font-medium">Citizen</span>
+                    <span className="text-xs text-sidebar-foreground/70">citizen@seva.gov</span>
+                </div>
+            </div>
+          </Link>
           <SidebarMenu>
               <SidebarMenuItem>
               <SidebarMenuButton onClick={() => router.push('/login')} tooltip={{ children: "Logout"}}>
