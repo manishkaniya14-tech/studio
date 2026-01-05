@@ -5,7 +5,7 @@ import { LanguageProvider } from '@/context/language-context';
 import { VoiceProvider } from '@/context/voice-context';
 
 export const metadata: Metadata = {
-  title: 'AI Seva',
+  title: 'Namma Seva',
   description: 'Digital assistant for banking and government services.',
 };
 

@@ -27,7 +27,7 @@ export function AppSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2">
            <div className="w-8 h-8 bg-primary rounded-full" />
-          <span className="text-lg font-semibold font-headline">AI Seva</span>
+          <span className="text-lg font-semibold font-headline">Namma Seva</span>
         </div>
       </SidebarHeader>
       <SidebarContent>

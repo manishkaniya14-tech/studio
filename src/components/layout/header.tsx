@@ -40,7 +40,7 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
     if (pathname.includes('/loans/')) return translations.loanapplication;
     if (pathname.includes('/schemes/')) return translations.schemedetails;
 
-    return 'AI Seva';
+    return 'Namma Seva';
   };
 
   return (

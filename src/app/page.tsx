@@ -29,7 +29,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="p-4 flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-primary font-headline">AI Seva</h1>
+        <h1 className="text-2xl font-bold text-primary font-headline">Namma Seva</h1>
         <nav className="flex gap-4 items-center">
           <Link href="/admin/login" passHref>
             <Button variant="ghost" size="sm">Admin</Button>
@@ -52,10 +52,10 @@ export default function Home() {
           <div className="container px-4 md:px-6 z-10">
             <div className="max-w-3xl mx-auto">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-yellow-300 font-headline tracking-tight">
-                AI Sahayak
+                Namma Sahayak
               </h1>
               <p className="mt-4 text-lg md:text-xl text-primary-foreground/90">
-                AI Sahayak makes banking and government services accessible for everyone, especially our senior citizens.
+                Namma Sahayak makes banking and government services accessible for everyone, especially our senior citizens.
               </p>
               <Link href="/login" passHref>
                 <Button size="lg" className="mt-8 bg-accent hover:bg-accent/90 text-accent-foreground">
@@ -87,7 +87,7 @@ export default function Home() {
         </section>
       </main>
       <footer className="p-6 text-center text-muted-foreground text-sm">
-        <p>&copy; {new Date().getFullYear()} AI Seva. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Namma Seva. All rights reserved.</p>
       </footer>
     </div>
   );
