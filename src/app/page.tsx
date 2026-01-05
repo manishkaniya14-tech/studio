@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { ArrowRight, Bot, Fingerprint, HandCoins } from "lucide-react";
+import { Bot, Fingerprint, HandCoins } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -62,7 +62,7 @@ export default function Home() {
               </p>
               <Link href="/login" passHref>
                 <Button size="lg" className="mt-8 bg-accent hover:bg-accent/90 text-accent-foreground">
-                  Get Started <ArrowRight className="ml-2" />
+                  Login
                 </Button>
               </Link>
             </div>
