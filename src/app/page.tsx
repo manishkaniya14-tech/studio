@@ -31,6 +31,9 @@ export default function Home() {
       <header className="p-4 flex justify-between items-center">
         <h1 className="text-2xl font-bold text-primary font-headline">AI Seva</h1>
         <nav className="flex gap-4 items-center">
+           <Link href="/login" passHref>
+            <Button variant="outline">Login</Button>
+          </Link>
           <Link href="/admin/login" passHref>
             <Button variant="ghost" size="sm">Admin</Button>
           </Link>
