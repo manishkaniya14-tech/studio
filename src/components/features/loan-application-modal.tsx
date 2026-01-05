@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -32,7 +33,9 @@ const formSchema = z.object({
   age: z.coerce.number().min(18, "You must be at least 18 years old.").max(100),
   loanAmount: z.coerce.number().min(1000, "Loan amount must be at least 1,000."),
   panNumber: z.string().regex(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, "Invalid PAN number format."),
-  documents: z.any().optional(),
+  panCard: z.any().optional(),
+  aadharCard: z.any().optional(),
+  incomeProof: z.any().optional(),
 });
 
 interface LoanApplicationModalProps {
@@ -136,14 +139,42 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
                   </FormItem>
                 )}
               />
-              <FormField
+            </div>
+            <div className="space-y-6">
+                 <FormField
                 control={form.control}
-                name="documents"
+                name="panCard"
                 render={({ field }) => (
-                  <FormItem className="md:col-span-2">
-                    <FormLabel>Upload Documents</FormLabel>
+                  <FormItem>
+                    <FormLabel>PAN Card</FormLabel>
                     <FormControl>
-                      <Input type="file" {...form.register('documents')} />
+                      <Input type="file" {...form.register('panCard')} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+                 <FormField
+                control={form.control}
+                name="aadharCard"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Aadhar Card</FormLabel>
+                    <FormControl>
+                      <Input type="file" {...form.register('aadharCard')} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+                 <FormField
+                control={form.control}
+                name="incomeProof"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Proof of Income (e.g. Bank Statement)</FormLabel>
+                    <FormControl>
+                      <Input type="file" {...form.register('incomeProof')} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
@@ -25,7 +26,8 @@ const formSchema = z.object({
   fullName: z.string().min(2, "Full name is required."),
   age: z.coerce.number().min(18, "You must be at least 18 years old.").max(120),
   aadharNumber: z.string().regex(/^\d{12}$/, "Invalid Aadhar number format."),
-  documents: z.any().optional(),
+  aadharCard: z.any().optional(),
+  residenceProof: z.any().optional(),
 });
 
 export default function SchemeApplicationPage() {
@@ -111,14 +113,29 @@ export default function SchemeApplicationPage() {
                   </FormItem>
                 )}
               />
-               <FormField
+            </div>
+             <div className="grid md:grid-cols-2 gap-8">
+                <FormField
                 control={form.control}
-                name="documents"
+                name="aadharCard"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Upload Documents</FormLabel>
+                    <FormLabel>Upload Aadhar Card</FormLabel>
                     <FormControl>
-                       <Input type="file" {...form.register('documents')} />
+                       <Input type="file" {...form.register('aadharCard')} />
+                    </FormControl>
+                     <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="residenceProof"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Upload Proof of Residence</FormLabel>
+                    <FormControl>
+                       <Input type="file" {...form.register('residenceProof')} />
                     </FormControl>
                      <FormMessage />
                   </FormItem>
