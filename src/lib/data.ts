@@ -28,6 +28,11 @@ export const navLinks: NavLink[] = [
     label: 'Government Schemes',
     icon: Files,
   },
+  {
+    href: '/home/profile/service-request',
+    label: 'Help & Support',
+    icon: HelpCircle,
+  },
 ];
 
 export type Scheme = {
@@ -119,4 +124,5 @@ export const adminRequests: ServiceRequest[] = [
   { id: 'REQ005', citizenName: 'Ramesh Gupta', isSenior: true, service: 'Health Insurance Claim', date: '2024-07-22', status: 'Pending' },
   { id: 'REQ006', citizenName: 'Meera Desai', isSenior: false, service: 'Personal Loan', date: '2024-07-20', status: 'Approved' },
   { id: 'REQ007', citizenName: 'Lakshmi Rao', isSenior: true, service: 'Home Loan', date: '2024-07-22', status: 'Pending' },
+  { id: 'REQ008', citizenName: 'Citizen', isSenior: true, service: 'General Inquiry', date: '2024-07-23', status: 'Pending' },
 ];

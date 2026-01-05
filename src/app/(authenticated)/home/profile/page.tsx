@@ -6,8 +6,9 @@ import { useLanguage } from "@/context/language-context";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { User, Edit } from "lucide-react";
+import { User, Edit, HelpCircle } from "lucide-react";
 import Link from "next/link";
+import { Separator } from "@/components/ui/separator";
 
 export default function ProfilePage() {
   const { translations } = useLanguage();
@@ -37,14 +38,23 @@ export default function ProfilePage() {
               <p className="font-semibold">{translations.age}</p>
               <p className="text-muted-foreground">{user.age}</p>
           </div>
+           <Separator className="my-6"/>
+            <div className="space-y-4">
+                <h3 className="text-xl font-semibold text-center font-headline">Actions</h3>
+                <div className="flex justify-center gap-4">
+                     <Link href="/home/profile/edit" passHref>
+                        <Button variant="outline">
+                            <Edit className="mr-2 h-4 w-4" /> Edit Profile
+                        </Button>
+                    </Link>
+                     <Link href="/home/profile/service-request" passHref>
+                        <Button>
+                            <HelpCircle className="mr-2 h-4 w-4" /> Create Service Request
+                        </Button>
+                    </Link>
+                </div>
+            </div>
         </CardContent>
-        <CardFooter className="flex justify-center">
-            <Link href="/home/profile/edit" passHref>
-                <Button>
-                    <Edit className="mr-2 h-4 w-4" /> Edit Profile
-                </Button>
-            </Link>
-        </CardFooter>
       </Card>
     </div>
   );
