@@ -2,8 +2,9 @@
 
 import { useLanguage } from "@/context/language-context";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { User } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { User, Edit } from "lucide-react";
 
 export default function ProfilePage() {
   const { translations } = useLanguage();
@@ -32,6 +33,11 @@ export default function ProfilePage() {
                     <p className="text-muted-foreground">{user.age}</p>
                 </div>
             </CardContent>
+            <CardFooter className="flex justify-center">
+                <Button>
+                    <Edit className="mr-2 h-4 w-4" /> Edit Profile
+                </Button>
+            </CardFooter>
         </Card>
     </div>
   );
