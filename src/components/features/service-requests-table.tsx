@@ -29,11 +29,7 @@ export default function ServiceRequestsTable() {
   const [requests, setRequests] = React.useState<ServiceRequest[]>([]);
 
   React.useEffect(() => {
-    const sortedRequests = [...adminRequests].sort((a, b) => {
-      if (a.isSenior && !b.isSenior) return -1;
-      if (!a.isSenior && b.isSenior) return 1;
-      return new Date(b.date).getTime() - new Date(a.date).getTime();
-    });
+    const sortedRequests = [...adminRequests].sort((a, b) => b.age - a.age);
     setRequests(sortedRequests);
   }, []);
 
@@ -51,6 +47,15 @@ export default function ServiceRequestsTable() {
         return 'destructive';
     }
   }
+  
+  const getPriorityBadge = (rank: number) => {
+    if (rank <= 3) {
+      return <Badge variant="destructive">#{rank}</Badge>;
+    } else if (rank <= 6) {
+      return <Badge variant="secondary">#{rank}</Badge>;
+    }
+    return <Badge variant="outline">#{rank}</Badge>;
+  };
 
   return (
     <Table>
@@ -58,7 +63,8 @@ export default function ServiceRequestsTable() {
         <TableRow>
           <TableHead>Request ID</TableHead>
           <TableHead>Citizen Name</TableHead>
-          <TableHead>Priority</TableHead>
+          <TableHead>Age</TableHead>
+          <TableHead>Priority Rank</TableHead>
           <TableHead>Service</TableHead>
           <TableHead>Date</TableHead>
           <TableHead>Status</TableHead>
@@ -66,16 +72,13 @@ export default function ServiceRequestsTable() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {requests.map((request) => (
-          <TableRow key={request.id} className={request.isSenior ? 'bg-primary/5' : ''}>
+        {requests.map((request, index) => (
+          <TableRow key={request.id}>
             <TableCell className="font-medium">{request.id}</TableCell>
             <TableCell>{request.citizenName}</TableCell>
+            <TableCell>{request.age}</TableCell>
             <TableCell>
-              {request.isSenior ? (
-                <Badge variant="destructive">High</Badge>
-              ) : (
-                <Badge variant="outline">Normal</Badge>
-              )}
+              {getPriorityBadge(index + 1)}
             </TableCell>
             <TableCell>{request.service}</TableCell>
             <TableCell>{request.date}</TableCell>

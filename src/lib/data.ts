@@ -110,19 +110,19 @@ export const loanTypes: LoanType[] = [
 export type ServiceRequest = {
   id: string;
   citizenName: string;
-  isSenior: boolean;
+  age: number;
   service: string;
   date: string;
   status: 'Pending' | 'Approved' | 'Rejected';
 };
 
 export const adminRequests: ServiceRequest[] = [
-  { id: 'REQ001', citizenName: 'Aarav Sharma', isSenior: true, service: 'Home Loan', date: '2024-07-20', status: 'Pending' },
-  { id: 'REQ002', citizenName: 'Priya Patel', isSenior: false, service: 'Personal Loan', date: '2024-07-19', status: 'Approved' },
-  { id: 'REQ003', citizenName: 'Suresh Kumar', isSenior: true, service: 'Pension Scheme Application', date: '2024-07-21', status: 'Pending' },
-  { id: 'REQ004', citizenName: 'Anika Singh', isSenior: false, service: 'Vehicle Loan', date: '2024-07-18', status: 'Rejected' },
-  { id: 'REQ005', citizenName: 'Ramesh Gupta', isSenior: true, service: 'Health Insurance Claim', date: '2024-07-22', status: 'Pending' },
-  { id: 'REQ006', citizenName: 'Meera Desai', isSenior: false, service: 'Personal Loan', date: '2024-07-20', status: 'Approved' },
-  { id: 'REQ007', citizenName: 'Lakshmi Rao', isSenior: true, service: 'Home Loan', date: '2024-07-22', status: 'Pending' },
-  { id: 'REQ008', citizenName: 'Citizen', isSenior: true, service: 'General Inquiry', date: '2024-07-23', status: 'Pending' },
+  { id: 'REQ001', citizenName: 'Aarav Sharma', age: 72, service: 'Home Loan', date: '2024-07-20', status: 'Pending' },
+  { id: 'REQ002', citizenName: 'Priya Patel', age: 34, service: 'Personal Loan', date: '2024-07-19', status: 'Approved' },
+  { id: 'REQ003', citizenName: 'Suresh Kumar', age: 81, service: 'Pension Scheme Application', date: '2024-07-21', status: 'Pending' },
+  { id: 'REQ004', citizenName: 'Anika Singh', age: 28, service: 'Vehicle Loan', date: '2024-07-18', status: 'Rejected' },
+  { id: 'REQ005', citizenName: 'Ramesh Gupta', age: 68, service: 'Health Insurance Claim', date: '2024-07-22', status: 'Pending' },
+  { id: 'REQ006', citizenName: 'Meera Desai', age: 45, service: 'Personal Loan', date: '2024-07-20', status: 'Approved' },
+  { id: 'REQ007', citizenName: 'Lakshmi Rao', age: 75, service: 'Home Loan', date: '2024-07-22', status: 'Pending' },
+  { id: 'REQ008', citizenName: 'Citizen', age: 65, service: 'General Inquiry', date: '2024-07-23', status: 'Pending' },
 ];
