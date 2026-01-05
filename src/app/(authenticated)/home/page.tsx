@@ -18,17 +18,17 @@ export default function HomePage() {
             <p className="text-muted-foreground">{translations.howcanweassist}</p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {quickAccessLinks.map((link) => (
-            <Card key={link.href} className="hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 group">
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-lg font-medium font-headline">{translations[link.label.toLowerCase().replace(/ /g, '') as keyof typeof translations]}</CardTitle>
-                <link.icon className="w-6 h-6 text-muted-foreground" />
+            <Card key={link.href} className="hover:shadow-lg hover:-translate-y-1 transition-transform duration-300 group p-4">
+                <CardHeader className="flex flex-row items-center justify-between pb-4">
+                <CardTitle className="text-xl font-bold font-headline">{translations[link.label.toLowerCase().replace(/ /g, '') as keyof typeof translations]}</CardTitle>
+                <link.icon className="w-8 h-8 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                 <Link href={link.href} passHref>
-                    <Button variant="outline" className="w-full">
-                    {translations[`goto${link.label.toLowerCase().replace(/ /g, '')}` as keyof typeof translations] || `Go to ${link.label}`} <ArrowRight className="ml-2 h-4 w-4" />
+                    <Button variant="outline" className="w-full text-base py-6">
+                    {translations[`goto${link.label.toLowerCase().replace(/ /g, '')}` as keyof typeof translations] || `Go to ${link.label}`} <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
                 </Link>
                 </CardContent>
