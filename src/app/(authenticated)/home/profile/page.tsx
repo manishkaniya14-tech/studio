@@ -6,12 +6,14 @@ import { useLanguage } from "@/context/language-context";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { User, Edit, HelpCircle } from "lucide-react";
+import { User, Edit, HelpCircle, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
+import { useRouter } from "next/navigation";
 
 export default function ProfilePage() {
   const { translations } = useLanguage();
+  const router = useRouter();
 
   // This would typically come from a user context or API and be managed globally
   const [user, setUser] = useState({
@@ -24,6 +26,9 @@ export default function ProfilePage() {
 
   return (
     <div className="max-w-2xl mx-auto">
+       <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
+            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
+        </Button>
       <Card>
         <CardHeader className="text-center">
           <Avatar className="h-24 w-24 mx-auto mb-4">

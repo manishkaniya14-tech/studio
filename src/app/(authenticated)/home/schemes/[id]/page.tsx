@@ -8,7 +8,7 @@ import { notFound, useRouter } from "next/navigation";
 import { Separator } from "@/components/ui/separator";
 import { useLanguage } from "@/context/language-context";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export default function SchemeDetailPage({ params }: { params: { id: string } }) {
@@ -24,6 +24,9 @@ export default function SchemeDetailPage({ params }: { params: { id: string } })
 
   return (
     <div className="max-w-4xl mx-auto">
+        <Button variant="ghost" onClick={() => router.push('/home/schemes')} className="mb-4">
+            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Schemes
+        </Button>
       <Card>
         <CardHeader>
           {image && (
