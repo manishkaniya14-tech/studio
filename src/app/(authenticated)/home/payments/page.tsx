@@ -22,6 +22,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function PaymentsPage() {
   const router = useRouter();
@@ -54,9 +55,11 @@ export default function PaymentsPage() {
 
   return (
     <>
-        <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
-            <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
-        </Button>
+        <Link href="/home" passHref>
+            <Button variant="ghost" className="mb-4">
+                <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
+            </Button>
+        </Link>
         <Card className="max-w-2xl mx-auto">
         <CardHeader>
             <CardTitle className="text-2xl font-headline">{translations.digitalpaymentspage}</CardTitle>

@@ -11,6 +11,7 @@ import Image from "next/image";
 import { useLanguage } from "@/context/language-context";
 import LoanApplicationModal from "@/components/features/loan-application-modal";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function LoansPage() {
   const router = useRouter();
@@ -31,9 +32,11 @@ export default function LoansPage() {
   return (
     <>
       <div className="space-y-6">
-         <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
-            <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
-        </Button>
+         <Link href="/home" passHref>
+            <Button variant="ghost" className="mb-4">
+                <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
+            </Button>
+         </Link>
         <div>
           <h2 className="text-2xl font-bold font-headline">{translations.loanportal}</h2>
           <p className="text-muted-foreground">{translations.loanportaldescription}</p>

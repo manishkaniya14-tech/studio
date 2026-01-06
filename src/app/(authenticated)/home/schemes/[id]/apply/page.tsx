@@ -21,6 +21,7 @@ import { schemes } from "@/lib/data";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
+import Link from "next/link";
 
 export default function SchemeApplicationPage() {
   const router = useRouter();
@@ -62,9 +63,11 @@ export default function SchemeApplicationPage() {
   return (
     <Card>
       <CardHeader>
-        <Button variant="ghost" size="sm" onClick={() => router.back()} className="w-fit mb-4">
-            <ArrowLeft className="mr-2 h-4 w-4"/> {translations.backtoschemedetails}
-        </Button>
+        <Link href={`/home/schemes/${params.id}`} passHref>
+            <Button variant="ghost" size="sm" className="w-fit mb-4">
+                <ArrowLeft className="mr-2 h-4 w-4"/> {translations.backtoschemedetails}
+            </Button>
+        </Link>
         <div>
             <CardTitle className="text-2xl font-headline">{translations.applyforscheme} {scheme.title}</CardTitle>
             <CardDescription>{translations.applyforschemedesc}</CardDescription>

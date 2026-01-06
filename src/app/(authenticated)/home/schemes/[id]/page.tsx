@@ -25,9 +25,11 @@ export default function SchemeDetailPage({ params }: { params: { id: string } })
 
   return (
     <div className="max-w-4xl mx-auto">
-        <Button variant="ghost" onClick={() => router.push('/home/schemes')} className="mb-4">
-            <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtoschemes}
-        </Button>
+        <Link href="/home/schemes" passHref>
+            <Button variant="ghost" className="mb-4">
+                <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtoschemes}
+            </Button>
+        </Link>
       <Card>
         <CardHeader>
           {image && (
