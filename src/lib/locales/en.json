@@ -96,5 +96,8 @@
     "ifsccode": "IFSC Code",
     "phonenumber": "Phone Number",
     "busytimes": "Hourly Busy Times",
-    "getdirections": "Get Directions"
+    "getdirections": "Get Directions",
+    "facelogin": "Login with Face ID",
+    "backtoemaillogin": "Back to Email Login",
+    "verifying": "Verifying..."
 }

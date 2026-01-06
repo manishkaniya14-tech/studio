@@ -96,5 +96,8 @@
     "ifsccode": "IFSC कोड",
     "phonenumber": "फ़ोन नंबर",
     "busytimes": "घंटे के अनुसार व्यस्त समय",
-    "getdirections": "दिशा - निर्देश प्राप्त करें"
+    "getdirections": "दिशा - निर्देश प्राप्त करें",
+    "facelogin": "फेस आईडी से लॉगिन करें",
+    "backtoemaillogin": "ईमेल लॉगिन पर वापस जाएं",
+    "verifying": "सत्यापित हो रहा है..."
 }

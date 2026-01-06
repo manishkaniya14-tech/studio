@@ -1,9 +1,10 @@
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import LoginForm from "@/components/features/login-form";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 
 export default function LoginPage() {
   return (
@@ -16,6 +17,19 @@ export default function LoginPage() {
         <CardContent>
           <LoginForm />
         </CardContent>
+        <CardFooter className="flex flex-col gap-4">
+            <div className="relative w-full flex items-center">
+                <Separator className="flex-1"/>
+                <span className="px-2 text-xs text-muted-foreground">OR</span>
+                <Separator className="flex-1"/>
+            </div>
+            <Link href="/login/camera" passHref className="w-full">
+                <Button variant="outline" className="w-full">
+                    <Camera className="mr-2 h-4 w-4"/>
+                    Login with Face ID
+                </Button>
+            </Link>
+        </CardFooter>
       </Card>
     </main>
   );

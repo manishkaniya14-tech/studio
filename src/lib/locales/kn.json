@@ -96,5 +96,8 @@
     "ifsccode": "IFSC ಕೋಡ್",
     "phonenumber": "ದೂರವಾಣಿ ಸಂಖ್ಯೆ",
     "busytimes": "ಗಂಟೆಯ загруಕ ಸಮಯ",
-    "getdirections": "ಮಾರ್ಗಗಳನ್ನು ಪಡೆ"
+    "getdirections": "ಮಾರ್ಗಗಳನ್ನು ಪಡೆ",
+    "facelogin": "ಫೇಸ್ ಐಡಿಯೊಂದಿಗೆ ಲಾಗಿನ್ ಮಾಡಿ",
+    "backtoemaillogin": "ಇಮೇಲ್ ಲಾಗಿನ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+    "verifying": "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ..."
 }
