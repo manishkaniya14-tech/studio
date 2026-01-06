@@ -37,9 +37,7 @@ export default function HomePage() {
     }, []);
 
     useEffect(() => {
-        const welcomeMessagePlayed = sessionStorage.getItem('welcomeMessagePlayed');
-
-        if (!welcomeMessagePlayed && 'speechSynthesis' in window) {
+        if ('speechSynthesis' in window) {
             const message = new SpeechSynthesisUtterance(translations.welcomevoice);
             const langMap = {
                 en: 'en-US',
@@ -53,8 +51,6 @@ export default function HomePage() {
             setTimeout(() => {
                 window.speechSynthesis.speak(message);
             }, 100);
-
-            sessionStorage.setItem('welcomeMessagePlayed', 'true');
         }
     }, [language, translations.welcomevoice]);
     
