@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
 import { Table, TableBody, TableCell, TableHeader, TableHead, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 type Activity = {
   id: string;
@@ -62,29 +63,37 @@ export default function HomePage() {
                     <CardTitle className="font-headline">Quick Actions</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-                        {quickAccessLinks.map((link) => (
-                        <Link href={link.href} key={link.href} passHref>
-                           <div className="p-4 border rounded-lg hover:shadow-md hover:bg-card transition-all h-full flex flex-col items-center text-center">
-                                <div className="p-3 bg-primary/10 rounded-full mb-3">
-                                    <link.icon className="w-7 h-7 text-primary" />
-                                </div>
-                                <h3 className="font-semibold text-md mb-1">{translations[link.labelKey]}</h3>
-                                <p className="text-sm text-muted-foreground flex-grow">
-                                    {
-                                        {
-                                            '/home/schemes': 'Explore government initiatives',
-                                            '/home/loans': 'Apply for various loans',
-                                            '/home/payments': 'Pay bills and transfer funds',
-                                            '/home/branches': 'Find our physical locations',
-                                            '/home/profile/service-request': 'Request assistance'
-                                        }[link.href]
-                                    }
-                                </p>
-                            </div>
-                        </Link>
-                        ))}
-                    </div>
+                    <TooltipProvider>
+                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                            {quickAccessLinks.map((link) => (
+                                <Tooltip key={link.href}>
+                                    <TooltipTrigger asChild>
+                                        <Link href={link.href} passHref>
+                                            <div className="p-4 border rounded-lg hover:shadow-md hover:bg-card transition-all h-full flex flex-col items-center text-center">
+                                                <div className="p-3 bg-primary/10 rounded-full mb-3">
+                                                    <link.icon className="w-7 h-7 text-primary" />
+                                                </div>
+                                                <h3 className="font-semibold text-md mb-1">{translations[link.labelKey]}</h3>
+                                            </div>
+                                        </Link>
+                                    </TooltipTrigger>
+                                    <TooltipContent>
+                                        <p>
+                                            {
+                                                {
+                                                    '/home/schemes': 'Explore government initiatives',
+                                                    '/home/loans': 'Apply for various loans',
+                                                    '/home/payments': 'Pay bills and transfer funds',
+                                                    '/home/branches': 'Find our physical locations',
+                                                    '/home/profile/service-request': 'Request assistance'
+                                                }[link.href]
+                                            }
+                                        </p>
+                                    </TooltipContent>
+                                </Tooltip>
+                            ))}
+                        </div>
+                    </TooltipProvider>
                 </CardContent>
             </Card>
 
