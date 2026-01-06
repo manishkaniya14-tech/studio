@@ -20,7 +20,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Send } from "lucide-react";
 import { useEffect, useState } from "react";
-import { branches } from "@/lib/data";
+import { branches, addServiceRequest } from "@/lib/data";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -28,13 +28,14 @@ import { cn } from "@/lib/utils";
 import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { useLanguage } from "@/context/language-context";
+import Link from "next/link";
 
 
 export default function AppointmentBookingPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { translations } = useLanguage();
-  const [user, setUser] = useState({ name: "Citizen", email: ""});
+  const [user, setUser] = useState({ name: "Citizen", email: "", age: 65});
 
 
   const appointmentSchema = z.object({
@@ -54,7 +55,7 @@ export default function AppointmentBookingPage() {
   useEffect(() => {
     const storedEmail = localStorage.getItem('userEmail');
     if (storedEmail) {
-      setUser({ name: storedEmail.split('@')[0] || "Citizen", email: storedEmail });
+      setUser({ name: storedEmail.split('@')[0] || "Citizen", email: storedEmail, age: 65 });
     }
   }, []);
 
@@ -78,6 +79,11 @@ export default function AppointmentBookingPage() {
 
 
   const onSubmit = (data: AppointmentFormValues) => {
+    addServiceRequest({
+        citizenName: data.name,
+        age: user.age, // Assuming a fixed age for now
+        service: `Appointment: ${data.reason.substring(0, 20)}...`,
+    });
     console.log("Appointment Booking data:", data);
     toast({
       title: translations.appointmentbooked,
@@ -88,9 +94,11 @@ export default function AppointmentBookingPage() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
-        <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
-      </Button>
+      <Link href="/home" passHref>
+        <Button variant="ghost" className="mb-4">
+            <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
+        </Button>
+      </Link>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <Card>

@@ -176,7 +176,7 @@ export type ServiceRequest = {
   status: 'Pending' | 'Approved' | 'Rejected';
 };
 
-export const adminRequests: ServiceRequest[] = [
+export let adminRequests: ServiceRequest[] = [
   { id: 'REQ001', citizenName: 'Aarav Sharma', age: 72, service: 'Home Loan', date: '2024-07-20', status: 'Pending' },
   { id: 'REQ002', citizenName: 'Priya Patel', age: 34, service: 'Personal Loan', date: '2024-07-19', status: 'Approved' },
   { id: 'REQ003', citizenName: 'Suresh Kumar', age: 81, service: 'Pension Scheme Application', date: '2024-07-21', status: 'Pending' },
@@ -186,6 +186,25 @@ export const adminRequests: ServiceRequest[] = [
   { id: 'REQ007', citizenName: 'Lakshmi Rao', age: 75, service: 'Home Loan', date: '2024-07-22', status: 'Pending' },
   { id: 'REQ008', citizenName: 'Citizen', age: 65, service: 'General Inquiry', date: '2024-07-23', status: 'Pending' },
 ];
+
+export type AddServiceRequest = {
+    citizenName: string;
+    age: number;
+    service: string;
+};
+
+export function addServiceRequest(request: AddServiceRequest) {
+    const newRequest: ServiceRequest = {
+        id: `REQ${(adminRequests.length + 1).toString().padStart(3, '0')}`,
+        citizenName: request.citizenName,
+        age: request.age,
+        service: request.service,
+        date: new Date().toLocaleDateString('en-CA'), // YYYY-MM-DD for sorting
+        status: 'Pending',
+    };
+    adminRequests.push(newRequest);
+}
+
 
 export type Feedback = {
   id: string;
