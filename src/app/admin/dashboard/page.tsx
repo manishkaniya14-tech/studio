@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import ServiceRequestsTable from "@/components/features/service-requests-table";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { LogOut, Building } from "lucide-react";
+import { LogOut, Building, ArrowLeft } from "lucide-react";
 import FeedbackTable from "@/components/features/feedback-table";
 import { useLanguage } from "@/context/language-context";
 
@@ -16,6 +16,12 @@ export default function AdminDashboardPage() {
       <header className="bg-background border-b p-4 flex justify-between items-center">
         <h1 className="text-xl font-bold font-headline">{translations.admindashboard}</h1>
         <div className="flex items-center gap-4">
+          <Link href="/" passHref>
+            <Button variant="ghost">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              {translations.backtohome_admin}
+            </Button>
+          </Link>
           <Link href="/admin/dashboard/branches">
               <Button variant="outline">
                   <Building className="mr-2 h-4 w-4"/>
