@@ -1,8 +1,10 @@
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import ServiceRequestsTable from "@/components/features/service-requests-table";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { LogOut } from "lucide-react";
+import FeedbackTable from "@/components/features/feedback-table";
 
 export default function AdminDashboardPage() {
   return (
@@ -16,7 +18,7 @@ export default function AdminDashboardPage() {
             </Button>
         </Link>
       </header>
-      <main className="p-4 sm:p-6">
+      <main className="p-4 sm:p-6 space-y-6">
         <Card>
           <CardHeader>
             <CardTitle>Service Requests</CardTitle>
@@ -26,6 +28,17 @@ export default function AdminDashboardPage() {
           </CardHeader>
           <CardContent>
             <ServiceRequestsTable />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>User Feedback</CardTitle>
+            <CardDescription>
+              Review feedback submitted by users.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <FeedbackTable />
           </CardContent>
         </Card>
       </main>

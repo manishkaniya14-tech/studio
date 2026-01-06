@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from 'lucide-react';
 import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User, Briefcase, HelpCircle } from 'lucide-react';
 
@@ -144,3 +145,28 @@ export const adminRequests: ServiceRequest[] = [
   { id: 'REQ007', citizenName: 'Lakshmi Rao', age: 75, service: 'Home Loan', date: '2024-07-22', status: 'Pending' },
   { id: 'REQ008', citizenName: 'Citizen', age: 65, service: 'General Inquiry', date: '2024-07-23', status: 'Pending' },
 ];
+
+export type Feedback = {
+  id: string;
+  citizenName: string;
+  email: string;
+  feedback: string;
+  date: string;
+};
+
+// In a real app, this would be a database table.
+export const feedbackSubmissions: Feedback[] = [
+    { id: 'FDBK001', citizenName: 'Citizen', email: 'citizen@seva.gov', feedback: 'The app is very user-friendly! I especially like the simple navigation and large fonts.', date: new Date().toLocaleDateString() },
+    { id: 'FDBK002', citizenName: 'Another User', email: 'user@example.com', feedback: 'It would be great if there was a way to track the status of my loan application directly in the app.', date: new Date().toLocaleDateString() },
+];
+
+export function addFeedback(feedback: { feedback: string }) {
+    const newFeedback: Feedback = {
+        id: `FDBK${(feedbackSubmissions.length + 1).toString().padStart(3, '0')}`,
+        citizenName: 'Citizen', // In a real app, this would come from the logged-in user
+        email: 'citizen@seva.gov',
+        feedback: feedback.feedback,
+        date: new Date().toLocaleDateString(),
+    };
+    feedbackSubmissions.push(newFeedback);
+}

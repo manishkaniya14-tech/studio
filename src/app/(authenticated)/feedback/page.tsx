@@ -19,6 +19,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Send } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
+import { addFeedback } from "@/lib/data";
 
 const feedbackSchema = z.object({
   feedback: z.string().min(10, "Feedback must be at least 10 characters long."),
@@ -39,10 +40,10 @@ export default function FeedbackPage() {
   });
 
   const onSubmit = (data: FeedbackFormValues) => {
-    console.log("Feedback data:", data);
+    addFeedback(data);
     toast({
       title: "Feedback Submitted",
-      description: "Thank you for your feedback!",
+      description: "Thank you for your feedback! It has been sent to the admin.",
     });
     router.push('/home');
   };
