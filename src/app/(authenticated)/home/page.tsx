@@ -46,7 +46,7 @@ export default function HomePage() {
     }
 
     const quickActions = navLinks.filter(link => 
-        ['/home/loans', '/home/payments', '/home/schemes', '/home/branches', '/home/profile/service-request', '/home/profile'].includes(link.href)
+        ['/home/loans', '/home/payments', '/home/schemes', '/home/branches', '/home/profile/service-request'].includes(link.href)
     );
 
     return (
@@ -91,6 +91,7 @@ export default function HomePage() {
                             {recentActivities.map((activity) => (
                                 <TableRow key={activity.id}>
                                     <TableCell className="font-medium">{activity.description}</TableCell>
+
                                     <TableCell>{activity.date}</TableCell>
                                     <TableCell className="text-right">
                                         <Badge variant={getStatusVariant(activity.status)}>{activity.status}</Badge>
