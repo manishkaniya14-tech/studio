@@ -46,7 +46,7 @@ export default function HomePage() {
     }
 
     const quickActions = navLinks.filter(link => 
-        ['/home/loans', '/home/payments', '/home/schemes', '/home/branches', '/home/profile/service-request', '/home/profile'].includes(link.href)
+        ['/home/loans', '/home/payments', '/home/schemes', '/home/branches', '/home/profile/service-request'].includes(link.href)
     );
 
     return (
