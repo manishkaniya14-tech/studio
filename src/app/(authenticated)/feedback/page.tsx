@@ -21,6 +21,7 @@ import { ArrowLeft, Send } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { addFeedback } from "@/lib/data";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function FeedbackPage() {
   const router = useRouter();
@@ -60,9 +61,11 @@ export default function FeedbackPage() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
-        <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
-      </Button>
+        <Link href="/home" passHref>
+            <Button variant="ghost" className="mb-4">
+                <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
+            </Button>
+      </Link>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <Card>
