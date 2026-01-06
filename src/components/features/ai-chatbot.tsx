@@ -139,6 +139,7 @@ export default function AiChatbot() {
     <Sheet>
       <SheetTrigger asChild>
         <Button
+          id="ai-chatbot-trigger"
           variant="default"
           size="icon"
           className="fixed bottom-4 right-4 h-14 w-14 rounded-full shadow-lg bg-accent hover:bg-accent/90"

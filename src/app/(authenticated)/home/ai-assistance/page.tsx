@@ -10,7 +10,7 @@ import { useLanguage } from "@/context/language-context";
 // This is a simple trick to trigger the Sheet from another component
 // since we can't directly control its state from here.
 const openChatbot = () => {
-  const trigger = document.querySelector('button[aria-label="Open Support Chat"]') as HTMLButtonElement | null;
+  const trigger = document.getElementById('ai-chatbot-trigger') as HTMLButtonElement | null;
   trigger?.click();
 }
 
