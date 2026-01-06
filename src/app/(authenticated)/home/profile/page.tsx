@@ -24,8 +24,16 @@ export default function ProfilePage() {
 
   useEffect(() => {
     const storedEmail = localStorage.getItem('userEmail');
+    const storedAvatar = localStorage.getItem('userAvatar');
     if (storedEmail) {
-      setUser(prevUser => ({ ...prevUser, email: storedEmail, name: storedEmail.split('@')[0] || "Citizen" }));
+      setUser(prevUser => ({ 
+        ...prevUser, 
+        email: storedEmail, 
+        name: storedEmail.split('@')[0] || "Citizen",
+        avatar: storedAvatar || prevUser.avatar 
+      }));
+    } else if(storedAvatar) {
+        setUser(prevUser => ({ ...prevUser, avatar: storedAvatar }));
     }
   }, []);
 

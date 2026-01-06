@@ -25,17 +25,23 @@ export function AppSidebar() {
   const { translations } = useLanguage();
   const [userEmail, setUserEmail] = useState("");
   const [userName, setUserName] = useState("Citizen");
+  const [avatar, setAvatar] = useState("https://picsum.photos/seed/avatar/40/40");
 
   useEffect(() => {
     const storedEmail = localStorage.getItem('userEmail');
+    const storedAvatar = localStorage.getItem('userAvatar');
     if (storedEmail) {
       setUserEmail(storedEmail);
       setUserName(storedEmail.split('@')[0] || "Citizen");
     }
-  }, []);
+    if (storedAvatar) {
+      setAvatar(storedAvatar);
+    }
+  }, [pathname]); // Rerun on navigation to update avatar if changed
 
   const handleLogout = () => {
     localStorage.removeItem('userEmail');
+    localStorage.removeItem('userAvatar'); // Also clear avatar on logout
     router.push('/');
   }
 
@@ -70,7 +76,7 @@ export function AppSidebar() {
                 pathname.includes("/home/profile") && "bg-sidebar-accent"
                 )}>
                 <Avatar className="h-9 w-9">
-                    <AvatarImage src="https://picsum.photos/seed/avatar/40/40" alt="User Avatar" />
+                    <AvatarImage src={avatar} alt="User Avatar" />
                     <AvatarFallback>{userName.charAt(0).toUpperCase()}</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col group-data-[collapsible=icon]:hidden">

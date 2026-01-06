@@ -34,32 +34,41 @@ export default function ProfileEditPage() {
     name: "Citizen",
     email: "",
     age: 65,
-    avatar: "https://picsum.photos/seed/avatar/100/100",
   });
-  const [avatarPreview, setAvatarPreview] = useState(initialUser.avatar);
+  const [avatarPreview, setAvatarPreview] = useState("https://picsum.photos/seed/avatar/100/100");
 
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
-    values: initialUser, // Use values to make the form reactive to state changes
+    values: initialUser,
   });
   
   useEffect(() => {
     const storedEmail = localStorage.getItem('userEmail');
-    if (storedEmail) {
-      const name = storedEmail.split('@')[0] || "Citizen";
-      const user = { ...initialUser, email: storedEmail, name };
-      setInitialUser(user);
-      form.reset(user); // Reset the form with new default values
+    const storedAvatar = localStorage.getItem('userAvatar');
+    const name = storedEmail ? storedEmail.split('@')[0] || "Citizen" : "Citizen";
+    
+    const user = {
+      name,
+      email: storedEmail || "",
+      age: 65, // Or load from storage if you save it
+    };
+
+    setInitialUser(user);
+    form.reset(user);
+    if (storedAvatar) {
+      setAvatarPreview(storedAvatar);
     }
   }, [form]);
 
 
   const onSubmit = (data: ProfileFormValues) => {
-    // In a real app, you would send this data to your server
     console.log("Updated profile data:", data);
     if(data.email) {
         localStorage.setItem('userEmail', data.email);
     }
+    // The avatarPreview state holds the data URL of the new image.
+    localStorage.setItem('userAvatar', avatarPreview);
+
     toast({
       title: "Profile Updated",
       description: "Your profile information has been saved.",
@@ -70,9 +79,13 @@ export default function ProfileEditPage() {
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
-      const newAvatarUrl = URL.createObjectURL(file);
-      setAvatarPreview(newAvatarUrl);
-      form.setValue('avatar', e.target.files);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const newAvatarUrl = reader.result as string;
+        setAvatarPreview(newAvatarUrl);
+        form.setValue('avatar', file); // Store file object for form data
+      };
+      reader.readAsDataURL(file);
     }
   };
 
