@@ -58,24 +58,20 @@ export default function HomePage() {
                 <p className="text-lg text-muted-foreground">{translations.howcanweassist}</p>
             </div>
 
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline">Quick Actions</CardTitle>
-                    <CardDescription>Quickly access common services.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                        {quickActions.map((action) => (
-                            <Link href={action.href} key={action.href} passHref>
-                                <div className="flex flex-col items-center justify-center p-4 border rounded-lg hover:bg-accent hover:text-accent-foreground transition-colors h-full text-center">
-                                    <action.icon className="w-8 h-8 mb-2 text-primary" />
-                                    <span className="text-sm font-medium">{translations[action.labelKey]}</span>
-                                </div>
-                            </Link>
-                        ))}
-                    </div>
-                </CardContent>
-            </Card>
+            <div className="space-y-4">
+                <h2 className="text-2xl font-bold font-headline">Quick Actions</h2>
+                <p className="text-muted-foreground">Quickly access common services.</p>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                    {quickActions.map((action) => (
+                        <Link href={action.href} key={action.href} passHref>
+                            <div className="flex flex-col items-center justify-center p-4 border rounded-lg bg-card hover:bg-accent hover:text-accent-foreground transition-colors h-full text-center">
+                                <action.icon className="w-8 h-8 mb-2 text-primary" />
+                                <span className="text-sm font-medium">{translations[action.labelKey]}</span>
+                            </div>
+                        </Link>
+                    ))}
+                </div>
+            </div>
 
              <Card>
                 <CardHeader>
