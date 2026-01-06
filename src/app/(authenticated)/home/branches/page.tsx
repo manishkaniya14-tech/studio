@@ -1,15 +1,23 @@
 
 "use client";
 
+import * as React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { branches, Branch } from "@/lib/data";
-import { Building, Phone, MapPin, Hash } from "lucide-react";
+import { Building, Phone, MapPin, Hash, Search } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import BranchBusyChart from "@/components/features/branch-busy-chart";
 import { Separator } from "@/components/ui/separator";
+import { Input } from "@/components/ui/input";
 
 export default function BranchesPage() {
     const { translations } = useLanguage();
+    const [searchQuery, setSearchQuery] = React.useState("");
+
+    const filteredBranches = branches.filter(branch =>
+        branch.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        branch.address.toLowerCase().includes(searchQuery.toLowerCase())
+    );
 
     return (
         <div className="space-y-6">
@@ -17,8 +25,20 @@ export default function BranchesPage() {
                 <h2 className="text-2xl font-bold font-headline">{translations.branches}</h2>
                 <p className="text-muted-foreground">{translations.branchesdescription}</p>
             </div>
+
+            <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                    type="search"
+                    placeholder="Search for a branch by name or address..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-10"
+                />
+            </div>
+
             <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
-                {branches.map((branch) => (
+                {filteredBranches.map((branch) => (
                     <Card key={branch.id}>
                         <CardHeader>
                             <div className="flex items-start gap-4">
@@ -54,6 +74,9 @@ export default function BranchesPage() {
                         </CardContent>
                     </Card>
                 ))}
+                 {filteredBranches.length === 0 && (
+                    <p className="text-muted-foreground col-span-full text-center">No branches found for your search.</p>
+                )}
             </div>
         </div>
     );
