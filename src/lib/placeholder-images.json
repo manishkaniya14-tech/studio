@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "landing-hero",
-      "description": "Beautiful landscape with a tree and a lake",
-      "imageUrl": "https://images.pexels.com/photos/268533/pexels-photo-268533.jpeg",
-      "imageHint": "landscape tree"
+      "description": "Abstract technology background with connecting lines and nodes",
+      "imageUrl": "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg",
+      "imageHint": "technology services"
     },
     {
       "id": "personal-loan",
