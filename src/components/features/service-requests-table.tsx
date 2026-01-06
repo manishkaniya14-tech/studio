@@ -32,9 +32,11 @@ export default function ServiceRequestsTable() {
   const [requests, setRequests] = React.useState<ServiceRequest[]>([]);
 
   React.useEffect(() => {
-    // Sort all requests by age, descending, to show senior citizens first.
-    const sortedRequests = [...adminRequests].sort((a, b) => b.age - a.age);
-    setRequests(sortedRequests);
+    // Filter for appointments or general service requests, then sort by age.
+    const filteredAndSortedRequests = [...adminRequests]
+        .filter(request => request.service.startsWith('Appointment:') || request.service.length > 20) // Heuristic to identify service requests vs loan/scheme applications
+        .sort((a, b) => b.age - a.age);
+    setRequests(filteredAndSortedRequests);
   }, []);
 
   const handleRemove = (requestId: string) => {
@@ -115,6 +117,13 @@ export default function ServiceRequestsTable() {
             </TableCell>
           </TableRow>
         ))}
+         {requests.length === 0 && (
+            <TableRow>
+                <TableCell colSpan={8} className="text-center text-muted-foreground">
+                    No service requests or appointments found.
+                </TableCell>
+            </TableRow>
+        )}
       </TableBody>
     </Table>
   );

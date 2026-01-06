@@ -21,12 +21,13 @@ import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Send } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/language-context";
+import { addServiceRequest } from "@/lib/data";
 
 export default function ServiceRequestPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { translations } = useLanguage();
-  const [user, setUser] = useState({ name: "Citizen", email: ""});
+  const [user, setUser] = useState({ name: "Citizen", email: "", age: 65 });
 
   const serviceRequestSchema = z.object({
     name: z.string(),
@@ -40,7 +41,7 @@ export default function ServiceRequestPage() {
   useEffect(() => {
     const storedEmail = localStorage.getItem('userEmail');
     if (storedEmail) {
-      setUser({ name: storedEmail.split('@')[0] || "Citizen", email: storedEmail });
+      setUser({ name: storedEmail.split('@')[0] || "Citizen", email: storedEmail, age: 65 });
     }
   }, []);
 
@@ -64,8 +65,11 @@ export default function ServiceRequestPage() {
   }, [user, form]);
 
   const onSubmit = (data: ServiceRequestFormValues) => {
-    // In a real app, you would send this data to your server
-    console.log("Service Request data:", data);
+    addServiceRequest({
+        citizenName: data.name,
+        age: user.age,
+        service: data.description,
+    });
     toast({
       title: translations.servicerequestsubmitted,
       description: translations.servicerequestsubmitteddesc,
