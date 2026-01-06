@@ -1,3 +1,4 @@
+
 "use client";
 
 import { schemes } from "@/lib/data";
@@ -25,7 +26,7 @@ export default function SchemeDetailPage({ params }: { params: { id: string } })
   return (
     <div className="max-w-4xl mx-auto">
         <Button variant="ghost" onClick={() => router.push('/home/schemes')} className="mb-4">
-            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Schemes
+            <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtoschemes}
         </Button>
       <Card>
         <CardHeader>

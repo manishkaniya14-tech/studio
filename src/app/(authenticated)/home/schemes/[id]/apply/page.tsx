@@ -22,20 +22,20 @@ import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 
-const formSchema = z.object({
-  fullName: z.string().min(2, "Full name is required."),
-  age: z.coerce.number().min(18, "You must be at least 18 years old.").max(120),
-  aadharNumber: z.string().regex(/^\d{12}$/, "Invalid Aadhar number format."),
-  aadharCard: z.any().optional(),
-  residenceProof: z.any().optional(),
-});
-
 export default function SchemeApplicationPage() {
   const router = useRouter();
   const params = useParams();
   const { toast } = useToast();
   const { translations } = useLanguage();
   const scheme = schemes.find(s => s.id === params.id);
+
+  const formSchema = z.object({
+    fullName: z.string().min(2, "Full name is required."),
+    age: z.coerce.number().min(18, "You must be at least 18 years old.").max(120),
+    aadharNumber: z.string().regex(/^\d{12}$/, translations.validaadhar),
+    aadharCard: z.any().optional(),
+    residenceProof: z.any().optional(),
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -49,8 +49,8 @@ export default function SchemeApplicationPage() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: "Application Submitted!",
-      description: `Your application for ${scheme?.title} has been received.`,
+      title: translations.applicationsubmitted,
+      description: translations.applicationsubmitteddesc.replace('{schemeTitle}', scheme?.title || ''),
     });
     router.push("/home/schemes");
   }
@@ -63,11 +63,11 @@ export default function SchemeApplicationPage() {
     <Card>
       <CardHeader>
         <Button variant="ghost" size="sm" onClick={() => router.back()} className="w-fit mb-4">
-            <ArrowLeft className="mr-2 h-4 w-4"/> Back to Scheme Details
+            <ArrowLeft className="mr-2 h-4 w-4"/> {translations.backtoschemedetails}
         </Button>
         <div>
-            <CardTitle className="text-2xl font-headline">Apply for {scheme.title}</CardTitle>
-            <CardDescription>Please fill in your details to apply for this scheme.</CardDescription>
+            <CardTitle className="text-2xl font-headline">{translations.applyforscheme} {scheme.title}</CardTitle>
+            <CardDescription>{translations.applyforschemedesc}</CardDescription>
         </div>
       </CardHeader>
       <CardContent>
@@ -105,9 +105,9 @@ export default function SchemeApplicationPage() {
                 name="aadharNumber"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Aadhar Number</FormLabel>
+                    <FormLabel>{translations.aadharnumber}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter your 12-digit Aadhar number" {...field} />
+                      <Input placeholder={translations.aadharnumberplaceholder} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -120,7 +120,7 @@ export default function SchemeApplicationPage() {
                 name="aadharCard"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Upload Aadhar Card</FormLabel>
+                    <FormLabel>{translations.uploadaadhar}</FormLabel>
                     <FormControl>
                        <Input type="file" {...form.register('aadharCard')} />
                     </FormControl>
@@ -133,7 +133,7 @@ export default function SchemeApplicationPage() {
                 name="residenceProof"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Upload Proof of Residence</FormLabel>
+                    <FormLabel>{translations.uploadresidence}</FormLabel>
                     <FormControl>
                        <Input type="file" {...form.register('residenceProof')} />
                     </FormControl>

@@ -21,21 +21,21 @@ export default function AiAssistancePage() {
   return (
     <div className="max-w-2xl mx-auto">
       <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
-        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
+        <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
       </Button>
       <Card className="text-center">
         <CardHeader>
             <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
               <Bot className="w-12 h-12 text-primary" />
             </div>
-            <CardTitle className="text-3xl font-headline">AI Assistance</CardTitle>
+            <CardTitle className="text-3xl font-headline">{translations.aiassistance}</CardTitle>
             <CardDescription>
-                Click the button below to open the AI assistant and get help with your questions.
+                {translations.aiassistancedescription}
             </CardDescription>
         </CardHeader>
         <CardContent>
             <Button size="lg" onClick={openChatbot}>
-                <Bot className="mr-2" /> Open AI Assistant
+                <Bot className="mr-2" /> {translations.openaibutton}
             </Button>
         </CardContent>
       </Card>

@@ -27,25 +27,28 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
+import { useLanguage } from "@/context/language-context";
 
-
-const appointmentSchema = z.object({
-  name: z.string(),
-  email: z.string(),
-  mobileNumber: z.string().regex(/^\d{10}$/, "Please enter a valid 10-digit mobile number."),
-  branch: z.string({ required_error: "Please select a branch." }),
-  date: z.date({
-    required_error: "A date for the appointment is required.",
-  }),
-  reason: z.string().min(10, "Reason must be at least 10 characters long."),
-});
-
-type AppointmentFormValues = z.infer<typeof appointmentSchema>;
 
 export default function AppointmentBookingPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { translations } = useLanguage();
   const [user, setUser] = useState({ name: "Citizen", email: ""});
+
+  const appointmentSchema = z.object({
+    name: z.string(),
+    email: z.string(),
+    mobileNumber: z.string().regex(/^\d{10}$/, translations.validmobilenumber),
+    branch: z.string({ required_error: "Please select a branch." }),
+    date: z.date({
+      required_error: "A date for the appointment is required.",
+    }),
+    reason: z.string().min(10, translations.reasonminlength),
+  });
+
+  type AppointmentFormValues = z.infer<typeof appointmentSchema>;
+
 
   useEffect(() => {
     const storedEmail = localStorage.getItem('userEmail');
@@ -75,13 +78,13 @@ export default function AppointmentBookingPage() {
       date: new Date(),
       reason: ""
     });
-  }, [user, form.reset]);
+  }, [user, form]);
 
   const onSubmit = (data: AppointmentFormValues) => {
     console.log("Appointment Booking data:", data);
     toast({
-      title: "Appointment Booked",
-      description: "Your appointment has been successfully booked. You will receive a confirmation email shortly.",
+      title: translations.appointmentbooked,
+      description: translations.appointmentbookeddesc,
     });
     router.push('/home');
   };
@@ -89,15 +92,15 @@ export default function AppointmentBookingPage() {
   return (
     <div className="max-w-2xl mx-auto">
       <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
-        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
+        <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
       </Button>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <Card>
             <CardHeader>
-              <CardTitle className="text-3xl font-headline">Book an Appointment</CardTitle>
+              <CardTitle className="text-3xl font-headline">{translations.appointmentbooking}</CardTitle>
               <CardDescription>
-                Please provide the details to book an in-person appointment at a branch.
+                {translations.appointmentdescription}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -107,7 +110,7 @@ export default function AppointmentBookingPage() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Full Name</FormLabel>
+                      <FormLabel>{translations.fullname}</FormLabel>
                       <FormControl>
                         <Input {...field} disabled />
                       </FormControl>
@@ -134,9 +137,9 @@ export default function AppointmentBookingPage() {
                 name="mobileNumber"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Mobile Number</FormLabel>
+                    <FormLabel>{translations.mobilenumber}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter your 10-digit mobile number" {...field} />
+                      <Input placeholder={translations.mobilenumberplaceholder} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -148,11 +151,11 @@ export default function AppointmentBookingPage() {
                   name="branch"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Branch</FormLabel>
+                      <FormLabel>{translations.branch}</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a branch" />
+                            <SelectValue placeholder={translations.selectbranch} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -170,7 +173,7 @@ export default function AppointmentBookingPage() {
                   name="date"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Appointment Date</FormLabel>
+                      <FormLabel>{translations.appointmentdate}</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -184,7 +187,7 @@ export default function AppointmentBookingPage() {
                               {field.value ? (
                                 format(field.value, "PPP")
                               ) : (
-                                <span>Pick a date</span>
+                                <span>{translations.pickadate}</span>
                               )}
                               <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                             </Button>
@@ -212,10 +215,10 @@ export default function AppointmentBookingPage() {
                 name="reason"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Reason for Appointment</FormLabel>
+                    <FormLabel>{translations.reasonforappointment}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Please briefly describe the reason for your visit..."
+                        placeholder={translations.reasonplaceholder}
                         className="min-h-[120px]"
                         {...field}
                       />
@@ -227,7 +230,7 @@ export default function AppointmentBookingPage() {
             </CardContent>
             <CardFooter className="flex justify-end">
               <Button type="submit">
-                <Send className="mr-2 h-4 w-4" /> Book Appointment
+                <Send className="mr-2 h-4 w-4" /> {translations.bookappointment}
               </Button>
             </CardFooter>
           </Card>

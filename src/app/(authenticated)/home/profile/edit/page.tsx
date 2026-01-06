@@ -15,21 +15,21 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { User, Save, X, Camera, ArrowLeft } from "lucide-react";
 
-const profileSchema = z.object({
-  name: z.string().min(2, "Name is required."),
-  email: z.string().email("Invalid email address."),
-  age: z.coerce.number().min(18, "You must be at least 18.").max(120),
-  avatar: z.any().optional(),
-});
-
-type ProfileFormValues = z.infer<typeof profileSchema>;
-
 export default function ProfileEditPage() {
   const router = useRouter();
   const { translations } = useLanguage();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const profileSchema = z.object({
+    name: z.string().min(2, "Name is required."),
+    email: z.string().email("Invalid email address."),
+    age: z.coerce.number().min(18, "You must be at least 18.").max(120),
+    avatar: z.any().optional(),
+  });
   
+  type ProfileFormValues = z.infer<typeof profileSchema>;
+
   const [initialUser, setInitialUser] = useState({
     name: "Citizen",
     email: "",
@@ -70,8 +70,8 @@ export default function ProfileEditPage() {
     localStorage.setItem('userAvatar', avatarPreview);
 
     toast({
-      title: "Profile Updated",
-      description: "Your profile information has been saved.",
+      title: translations.profileupdated,
+      description: translations.profileupdateddesc,
     });
     router.push('/home/profile');
   };
@@ -92,7 +92,7 @@ export default function ProfileEditPage() {
   return (
     <div className="max-w-2xl mx-auto">
         <Button variant="ghost" onClick={() => router.push('/home/profile')} className="mb-4">
-            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Profile
+            <ArrowLeft className="mr-2 h-4 w-4" /> {translations.profile}
         </Button>
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>
@@ -118,10 +118,10 @@ export default function ProfileEditPage() {
                                 onClick={() => fileInputRef.current?.click()}
                                 >
                                 <Camera className="w-4 h-4"/>
-                                <span className="sr-only">Change profile picture</span>
+                                <span className="sr-only">{translations.changeprofilepic}</span>
                             </Button>
                         </div>
-                        <CardTitle className="text-3xl font-headline">Edit Profile</CardTitle>
+                        <CardTitle className="text-3xl font-headline">{translations.editprofile}</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-6">
                       <FormField
@@ -129,7 +129,7 @@ export default function ProfileEditPage() {
                           name="name"
                           render={({ field }) => (
                               <FormItem>
-                                <FormLabel>Full Name</FormLabel>
+                                <FormLabel>{translations.fullname}</FormLabel>
                                 <FormControl>
                                     <Input placeholder="Full Name" {...field} />
                                 </FormControl>
@@ -155,7 +155,7 @@ export default function ProfileEditPage() {
                             name="age"
                             render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel>Age</FormLabel>
+                                  <FormLabel>{translations.age}</FormLabel>
                                   <FormControl>
                                       <Input type="number" placeholder="Age" {...field} />
                                   </FormControl>
@@ -166,10 +166,10 @@ export default function ProfileEditPage() {
                     </CardContent>
                     <CardFooter className="flex justify-end gap-4">
                         <Button type="button" variant="ghost" onClick={() => router.push('/home/profile')}>
-                            <X className="mr-2 h-4 w-4" /> Cancel
+                            <X className="mr-2 h-4 w-4" /> {translations.cancel}
                         </Button>
                         <Button type="submit">
-                            <Save className="mr-2 h-4 w-4" /> Save Changes
+                            <Save className="mr-2 h-4 w-4" /> {translations.savechanges}
                         </Button>
                     </CardFooter>
                 </Card>

@@ -28,16 +28,6 @@ import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 import { loanTypes, LoanType } from "@/lib/data";
 
-const formSchema = z.object({
-  fullName: z.string().min(2, "Full name is required."),
-  age: z.coerce.number().min(18, "You must be at least 18 years old.").max(100),
-  loanAmount: z.coerce.number().min(1000, "Loan amount must be at least 1,000."),
-  panNumber: z.string().regex(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, "Invalid PAN number format."),
-  panCard: z.any().optional(),
-  aadharCard: z.any().optional(),
-  incomeProof: z.any().optional(),
-});
-
 interface LoanApplicationModalProps {
   loanType: LoanType | undefined;
   isOpen: boolean;
@@ -47,6 +37,16 @@ interface LoanApplicationModalProps {
 export default function LoanApplicationModal({ loanType, isOpen, onClose }: LoanApplicationModalProps) {
   const { toast } = useToast();
   const { translations } = useLanguage();
+
+  const formSchema = z.object({
+    fullName: z.string().min(2, "Full name is required."),
+    age: z.coerce.number().min(18, "You must be at least 18 years old.").max(100),
+    loanAmount: z.coerce.number().min(1000, "Loan amount must be at least 1,000."),
+    panNumber: z.string().regex(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, "Invalid PAN number format."),
+    panCard: z.any().optional(),
+    aadharCard: z.any().optional(),
+    incomeProof: z.any().optional(),
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -61,8 +61,8 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: "Application Submitted!",
-      description: `Your application for a ${loanType?.title} has been received.`,
+      title: translations.applicationsubmitted,
+      description: translations.applicationsubmitteddesc.replace('{schemeTitle}', loanType?.title || ''),
     });
     form.reset();
     onClose();
@@ -146,7 +146,7 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
                 name="panCard"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>PAN Card</FormLabel>
+                    <FormLabel>{translations.pancard}</FormLabel>
                     <FormControl>
                       <Input type="file" {...form.register('panCard')} />
                     </FormControl>
@@ -159,7 +159,7 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
                 name="aadharCard"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Aadhar Card</FormLabel>
+                    <FormLabel>{translations.aadharnumber}</FormLabel>
                     <FormControl>
                       <Input type="file" {...form.register('aadharCard')} />
                     </FormControl>
@@ -172,7 +172,7 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
                 name="incomeProof"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Proof of Income (e.g. Bank Statement)</FormLabel>
+                    <FormLabel>{translations.incomeproof}</FormLabel>
                     <FormControl>
                       <Input type="file" {...form.register('incomeProof')} />
                     </FormControl>
@@ -183,7 +183,7 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
             </div>
             <DialogFooter>
                 <DialogClose asChild>
-                    <Button type="button" variant="secondary">Cancel</Button>
+                    <Button type="button" variant="secondary">{translations.cancel}</Button>
                 </DialogClose>
                 <Button type="submit">{translations.submitapplication}</Button>
             </DialogFooter>

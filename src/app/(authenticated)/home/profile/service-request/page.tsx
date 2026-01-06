@@ -20,20 +20,22 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Send } from "lucide-react";
 import { useEffect, useState } from "react";
-
-const serviceRequestSchema = z.object({
-  name: z.string(),
-  email: z.string(),
-  mobileNumber: z.string().regex(/^\d{10}$/, "Please enter a valid 10-digit mobile number."),
-  description: z.string().min(10, "Description must be at least 10 characters long."),
-});
-
-type ServiceRequestFormValues = z.infer<typeof serviceRequestSchema>;
+import { useLanguage } from "@/context/language-context";
 
 export default function ServiceRequestPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { translations } = useLanguage();
   const [user, setUser] = useState({ name: "Citizen", email: ""});
+
+  const serviceRequestSchema = z.object({
+    name: z.string(),
+    email: z.string(),
+    mobileNumber: z.string().regex(/^\d{10}$/, translations.validmobilenumber),
+    description: z.string().min(10, translations.servicedescrequestmin),
+  });
+
+  type ServiceRequestFormValues = z.infer<typeof serviceRequestSchema>;
 
   useEffect(() => {
     const storedEmail = localStorage.getItem('userEmail');
@@ -53,15 +55,20 @@ export default function ServiceRequestPage() {
   });
 
   useEffect(() => {
-    form.reset(user);
+    form.reset({
+      name: user.name,
+      email: user.email,
+      mobileNumber: "",
+      description: ""
+    });
   }, [user, form]);
 
   const onSubmit = (data: ServiceRequestFormValues) => {
     // In a real app, you would send this data to your server
     console.log("Service Request data:", data);
     toast({
-      title: "Service Request Submitted",
-      description: "Your request has been sent to the admin dashboard for review.",
+      title: translations.servicerequestsubmitted,
+      description: translations.servicerequestsubmitteddesc,
     });
     router.push('/home');
   };
@@ -69,15 +76,15 @@ export default function ServiceRequestPage() {
   return (
     <div className="max-w-2xl mx-auto">
       <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
-        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
+        <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
       </Button>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <Card>
             <CardHeader>
-              <CardTitle className="text-3xl font-headline">Create a Service Request</CardTitle>
+              <CardTitle className="text-3xl font-headline">{translations.createservicerequest}</CardTitle>
               <CardDescription>
-                Please provide the details of the service you require. Your request will be sent to an administrator.
+                {translations.servicedescription}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -87,7 +94,7 @@ export default function ServiceRequestPage() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Full Name</FormLabel>
+                      <FormLabel>{translations.fullname}</FormLabel>
                       <FormControl>
                         <Input {...field} disabled />
                       </FormControl>
@@ -114,9 +121,9 @@ export default function ServiceRequestPage() {
                 name="mobileNumber"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Mobile Number</FormLabel>
+                    <FormLabel>{translations.mobilenumber}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter your 10-digit mobile number" {...field} />
+                      <Input placeholder={translations.mobilenumberplaceholder} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -127,10 +134,10 @@ export default function ServiceRequestPage() {
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Description of Request</FormLabel>
+                    <FormLabel>{translations.servicedescrequest}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Please describe the service you need in detail..."
+                        placeholder={translations.servicedescrequestplaceholder}
                         className="min-h-[120px]"
                         {...field}
                       />
@@ -142,7 +149,7 @@ export default function ServiceRequestPage() {
             </CardContent>
             <CardFooter className="flex justify-end">
               <Button type="submit">
-                <Send className="mr-2 h-4 w-4" /> Submit Request
+                <Send className="mr-2 h-4 w-4" /> {translations.submitrequest}
               </Button>
             </CardFooter>
           </Card>

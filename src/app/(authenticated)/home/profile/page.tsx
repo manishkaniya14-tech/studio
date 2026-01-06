@@ -41,7 +41,7 @@ export default function ProfilePage() {
   return (
     <div className="max-w-2xl mx-auto">
        <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
-            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
+            <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
         </Button>
       <Card>
         <CardHeader className="text-center">
@@ -63,12 +63,12 @@ export default function ProfilePage() {
                 <div className="flex justify-center gap-4">
                      <Link href="/home/profile/edit" passHref>
                         <Button variant="outline">
-                            <Edit className="mr-2 h-4 w-4" /> Edit Profile
+                            <Edit className="mr-2 h-4 w-4" /> {translations.editprofile}
                         </Button>
                     </Link>
                      <Link href="/home/profile/service-request" passHref>
                         <Button>
-                            <HelpCircle className="mr-2 h-4 w-4" /> Create Service Request
+                            <HelpCircle className="mr-2 h-4 w-4" /> {translations.createservicerequest}
                         </Button>
                     </Link>
                 </div>

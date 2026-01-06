@@ -22,18 +22,18 @@ import { useLanguage } from "@/context/language-context";
 import { addFeedback } from "@/lib/data";
 import { useEffect, useState } from "react";
 
-const feedbackSchema = z.object({
-  feedback: z.string().min(10, "Feedback must be at least 10 characters long."),
-});
-
-type FeedbackFormValues = z.infer<typeof feedbackSchema>;
-
 export default function FeedbackPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { translations } = useLanguage();
   const [userEmail, setUserEmail] = useState("");
 
+  const feedbackSchema = z.object({
+    feedback: z.string().min(10, translations.feedbackminlength),
+  });
+
+  type FeedbackFormValues = z.infer<typeof feedbackSchema>;
+  
   useEffect(() => {
     const storedEmail = localStorage.getItem('userEmail');
     if (storedEmail) {
@@ -52,8 +52,8 @@ export default function FeedbackPage() {
     const userName = userEmail.split('@')[0] || 'Citizen';
     addFeedback({ ...data, citizenName: userName, email: userEmail });
     toast({
-      title: "Feedback Submitted",
-      description: "Thank you for your feedback! It has been sent to the admin.",
+      title: translations.feedbacksubmitted,
+      description: translations.feedbacksubmitteddesc,
     });
     router.push('/home');
   };
@@ -61,15 +61,15 @@ export default function FeedbackPage() {
   return (
     <div className="max-w-2xl mx-auto">
       <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
-        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
+        <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
       </Button>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <Card>
             <CardHeader>
-              <CardTitle className="text-3xl font-headline">Submit Feedback</CardTitle>
+              <CardTitle className="text-3xl font-headline">{translations.submitfeedback}</CardTitle>
               <CardDescription>
-                We value your feedback. Please let us know your thoughts.
+                {translations.feedbackdescription}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -78,10 +78,10 @@ export default function FeedbackPage() {
                 name="feedback"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Your Feedback</FormLabel>
+                    <FormLabel>{translations.yourfeedback}</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Tell us what you think..."
+                        placeholder={translations.yourfeedbackplaceholder}
                         className="min-h-[150px]"
                         {...field}
                       />
@@ -93,7 +93,7 @@ export default function FeedbackPage() {
             </CardContent>
             <CardFooter className="flex justify-end">
               <Button type="submit">
-                <Send className="mr-2 h-4 w-4" /> Submit Feedback
+                <Send className="mr-2 h-4 w-4" /> {translations.submitfeedback}
               </Button>
             </CardFooter>
           </Card>

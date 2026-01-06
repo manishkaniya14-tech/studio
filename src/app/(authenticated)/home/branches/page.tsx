@@ -32,7 +32,7 @@ export default function BranchesPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
                     type="search"
-                    placeholder="Search for a branch by name or address..."
+                    placeholder={translations.searchbranchplaceholder}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-10"
@@ -83,7 +83,7 @@ export default function BranchesPage() {
                     </Card>
                 ))}
                  {filteredBranches.length === 0 && (
-                    <p className="text-muted-foreground col-span-full text-center">No branches found for your search.</p>
+                    <p className="text-muted-foreground col-span-full text-center">{translations.nobranchesfound}</p>
                 )}
             </div>
         </div>

@@ -59,8 +59,8 @@ export default function HomePage() {
             </div>
 
             <div className="space-y-4">
-                <h2 className="text-2xl font-bold font-headline">Quick Actions</h2>
-                <p className="text-muted-foreground">Quickly access common services.</p>
+                <h2 className="text-2xl font-bold font-headline">{translations.quickactions}</h2>
+                <p className="text-muted-foreground">{translations.quickactionsdesc}</p>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                     {quickActions.map((action) => (
                         <Link href={action.href} key={action.href} passHref>
@@ -75,16 +75,16 @@ export default function HomePage() {
 
              <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline">Recent Activity</CardTitle>
-                    <CardDescription>Here's a summary of your recent interactions.</CardDescription>
+                    <CardTitle className="font-headline">{translations.recentactivity}</CardTitle>
+                    <CardDescription>{translations.recentactivitydesc}</CardDescription>
                 </CardHeader>
                 <CardContent>
                    <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Description</TableHead>
-                                <TableHead>Date</TableHead>
-                                <TableHead className="text-right">Status</TableHead>
+                                <TableHead>{translations.activitydescription}</TableHead>
+                                <TableHead>{translations.activitydate}</TableHead>
+                                <TableHead className="text-right">{translations.activitystatus}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
