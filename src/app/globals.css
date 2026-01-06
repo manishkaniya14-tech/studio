@@ -98,6 +98,10 @@
     backdrop-filter: blur(2px);
     z-index: -1;
   }
+  
+  .dark .unauthenticated-background::before {
+    background-color: hsla(var(--background), 0.9);
+  }
 
   .authenticated-background {
     background-image: url('https://images.pexels.com/photos/304664/pexels-photo-304664.jpeg');
@@ -116,5 +120,9 @@
     background-color: hsla(var(--background), 0.8);
     backdrop-filter: blur(2px);
     z-index: -1;
+  }
+
+  .dark .authenticated-background::before {
+    background-color: hsla(var(--background), 0.9);
   }
 }
