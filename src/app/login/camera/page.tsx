@@ -74,7 +74,7 @@ export default function CameraLoginPage() {
               <AlertTitle>Camera Access Required</AlertTitle>
               <AlertDescription>
                 Please allow camera access in your browser settings to use this feature.
-              </Description>
+              </AlertDescription>
             </Alert>
           )}
 
