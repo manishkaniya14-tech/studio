@@ -25,14 +25,6 @@ export default function AuthenticatedLayout({
             {children}
           </main>
         </div>
-        <div className="fixed bottom-24 left-4">
-            <Link href="/feedback">
-                <Button size="lg" className="shadow-lg">
-                    <MessageSquarePlus className="mr-2"/>
-                    Submit Feedback
-                </Button>
-            </Link>
-        </div>
         <AiChatbot />
         <VoiceCommand />
         <Toaster />
