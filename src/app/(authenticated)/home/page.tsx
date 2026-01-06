@@ -36,10 +36,6 @@ export default function HomePage() {
         }
     }, []);
     
-    const quickAccessLinks = navLinks.filter(link => 
-        ['/home/schemes', '/home/loans', '/home/payments', '/home/branches', '/home/profile/service-request'].includes(link.href)
-    );
-
     const getStatusVariant = (status: Activity['status']) => {
         switch (status) {
             case 'Completed': return 'default';
@@ -59,45 +55,6 @@ export default function HomePage() {
                     <p className="text-lg text-muted-foreground">{translations.howcanweassist}</p>
                 </div>
             </div>
-
-            <Card className="mb-8">
-                <CardHeader>
-                    <CardTitle className="font-headline">Quick Actions</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <TooltipProvider>
-                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-                            {quickAccessLinks.map((link) => (
-                                <Tooltip key={link.href}>
-                                    <TooltipTrigger asChild>
-                                        <Link href={link.href} passHref>
-                                            <div className="p-4 border rounded-lg hover:shadow-md hover:bg-card transition-all h-full flex flex-col items-center text-center">
-                                                <div className="p-3 bg-primary/10 rounded-full mb-3">
-                                                    <link.icon className="w-7 h-7 text-primary" />
-                                                </div>
-                                                <h3 className="font-semibold text-md mb-1">{translations[link.labelKey]}</h3>
-                                            </div>
-                                        </Link>
-                                    </TooltipTrigger>
-                                    <TooltipContent>
-                                        <p>
-                                            {
-                                                {
-                                                    '/home/schemes': 'Explore government initiatives',
-                                                    '/home/loans': 'Apply for various loans',
-                                                    '/home/payments': 'Pay bills and transfer funds',
-                                                    '/home/branches': 'Find our physical locations',
-                                                    '/home/profile/service-request': 'Request assistance'
-                                                }[link.href]
-                                            }
-                                        </p>
-                                    </TooltipContent>
-                                </Tooltip>
-                            ))}
-                        </div>
-                    </TooltipProvider>
-                </CardContent>
-            </Card>
 
              <Card>
                 <CardHeader>
