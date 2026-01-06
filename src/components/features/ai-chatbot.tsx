@@ -32,7 +32,7 @@ export default function AiChatbot() {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
-  const processAndSend = async (text: string) => {
+  const processAndSend = useCallback(async (text: string) => {
     if (text.trim() === "") return;
 
     const userMessage: Message = { role: "user", content: text };
@@ -62,17 +62,19 @@ export default function AiChatbot() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [translations.aichatboterror]);
 
   const handleSend = () => processAndSend(input);
 
   useEffect(() => {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRecognition && !recognitionRef.current) {
-      const recognitionInstance = new SpeechRecognition();
-      recognitionInstance.continuous = false;
-      recognitionInstance.interimResults = false;
-      recognitionRef.current = recognitionInstance;
+    if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!recognitionRef.current) {
+        const recognitionInstance = new SpeechRecognition();
+        recognitionInstance.continuous = false;
+        recognitionInstance.interimResults = false;
+        recognitionRef.current = recognitionInstance;
+      }
     }
   }, []);
 
