@@ -6,6 +6,7 @@ import VoiceCommand from "@/components/features/voice-command";
 import { Button } from "@/components/ui/button";
 import { MessageSquarePlus } from "lucide-react";
 import Link from "next/link";
+import { Toaster } from "@/components/ui/toaster";
 
 export default function AuthenticatedLayout({
   children,
@@ -32,6 +33,7 @@ export default function AuthenticatedLayout({
         </div>
         <AiChatbot />
         <VoiceCommand />
+        <Toaster />
       </div>
     </SidebarProvider>
   );
