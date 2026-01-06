@@ -56,13 +56,13 @@ export default function ServiceRequestPage() {
       title: "Service Request Submitted",
       description: "Your request has been sent to the admin dashboard for review.",
     });
-    router.push('/home/profile');
+    router.push('/home');
   };
 
   return (
     <div className="max-w-2xl mx-auto">
-      <Button variant="ghost" onClick={() => router.push('/home/profile')} className="mb-4">
-        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Profile
+      <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
+        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
       </Button>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
