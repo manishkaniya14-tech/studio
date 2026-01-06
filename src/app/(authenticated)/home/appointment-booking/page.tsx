@@ -58,6 +58,15 @@ export default function AppointmentBookingPage() {
       required_error: "A date for the appointment is required.",
     }),
     reason: z.string({ required_error: "Please select a reason for the appointment." }),
+    otherReason: z.string().optional(),
+  }).refine(data => {
+    if (data.reason === 'Other') {
+      return !!data.otherReason && data.otherReason.length >= 2;
+    }
+    return true;
+  }, {
+    message: "Please specify your reason",
+    path: ["otherReason"],
   });
 
   type AppointmentFormValues = z.infer<typeof appointmentSchema>;
@@ -77,9 +86,12 @@ export default function AppointmentBookingPage() {
       email: "",
       mobileNumber: "",
       branch: "",
-      reason: ""
+      reason: "",
+      otherReason: "",
     },
   });
+
+  const watchedReason = form.watch("reason");
 
   useEffect(() => {
     if (user.name && user.email) {
@@ -90,12 +102,13 @@ export default function AppointmentBookingPage() {
 
 
   const onSubmit = (data: AppointmentFormValues) => {
+    const finalReason = data.reason === 'Other' ? data.otherReason : data.reason;
     addServiceRequest({
         citizenName: data.name,
         age: user.age, // Assuming a fixed age for now
-        service: `Appointment: ${data.reason.substring(0, 20)}...`,
+        service: `Appointment: ${finalReason?.substring(0, 20)}...`,
     });
-    console.log("Appointment Booking data:", data);
+    console.log("Appointment Booking data:", { ...data, reason: finalReason });
     toast({
       title: translations.appointmentbooked,
       description: translations.appointmentbookeddesc,
@@ -247,6 +260,21 @@ export default function AppointmentBookingPage() {
                   </FormItem>
                 )}
               />
+              {watchedReason === 'Other' && (
+                <FormField
+                  control={form.control}
+                  name="otherReason"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Other Reason</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Please specify your reason" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
             </CardContent>
             <CardFooter className="flex justify-end">
               <Button type="submit">
