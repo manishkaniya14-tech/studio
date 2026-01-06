@@ -81,6 +81,13 @@ export default function AiChatbot() {
     if (!recognition) return;
 
     recognition.lang = language;
+    
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      setInput(transcript);
+      processAndSend(transcript);
+    };
+
     recognition.onstart = () => {
       setIsListening(true);
       toast({ title: translations.listening, description: "Ask your question now..." });
@@ -102,12 +109,7 @@ export default function AiChatbot() {
       }
     };
 
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      setInput(transcript);
-      processAndSend(transcript);
-    };
-  }, [language, toast, translations]);
+  }, [language, toast, translations, processAndSend]);
 
 
   const toggleListening = useCallback(() => {
@@ -123,6 +125,13 @@ export default function AiChatbot() {
         recognition.start();
       } catch (error) {
         console.error("Could not start recognition:", error);
+         if (error instanceof DOMException && error.name === 'NotAllowedError') {
+          toast({
+            title: "Microphone Access Denied",
+            description: "Please allow microphone access in your browser settings.",
+            variant: "destructive"
+          });
+        }
       }
     }
   }, [isListening, toast, translations]);
