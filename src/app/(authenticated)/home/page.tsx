@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ArrowRight, FileText, Banknote, Landmark, Building, HelpCircle } from "lucide-react";
+import { ArrowRight, FileText, Banknote, Landmark, Building, HelpCircle, User } from "lucide-react";
 import { navLinks } from "@/lib/data";
 import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
@@ -46,7 +46,7 @@ export default function HomePage() {
     }
 
     const quickActions = navLinks.filter(link => 
-        ['/home/loans', '/home/payments', '/home/schemes', '/home/branches', '/home/profile/service-request'].includes(link.href)
+        ['/home/loans', '/home/payments', '/home/schemes', '/home/branches', '/home/profile/service-request', '/home/profile'].includes(link.href)
     );
 
     return (
@@ -61,7 +61,7 @@ export default function HomePage() {
             <div className="space-y-4">
                 <h2 className="text-2xl font-bold font-headline">Quick Actions</h2>
                 <p className="text-muted-foreground">Quickly access common services.</p>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                     {quickActions.map((action) => (
                         <Link href={action.href} key={action.href} passHref>
                             <div className="flex flex-col items-center justify-center p-4 border rounded-lg bg-card hover:bg-accent hover:text-accent-foreground transition-colors h-full text-center">

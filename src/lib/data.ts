@@ -35,6 +35,11 @@ export const navLinks: NavLink[] = [
     icon: Building,
   },
   {
+    href: '/home/profile',
+    labelKey: 'profile',
+    icon: User,
+  },
+  {
     href: '/home/profile/service-request',
     labelKey: 'servicerequest',
     icon: HelpCircle,
