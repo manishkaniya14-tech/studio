@@ -11,6 +11,8 @@ import { useLanguage } from "@/context/language-context";
 import { Table, TableBody, TableCell, TableHeader, TableHead, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 type Activity = {
   id: string;
@@ -28,6 +30,7 @@ const recentActivities: Activity[] = [
 export default function HomePage() {
     const { translations } = useLanguage();
     const [userName, setUserName] = useState("Citizen");
+    const handshakeImage = PlaceHolderImages.find((img) => img.id === "handshake-tech");
 
     useEffect(() => {
         const storedEmail = localStorage.getItem('userEmail');
@@ -51,11 +54,25 @@ export default function HomePage() {
 
     return (
         <div className="container mx-auto p-0">
-            <div className="space-y-4 mb-8">
-                <h1 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
-                    {translations.welcomecitizen.replace('Citizen', userName)}
-                </h1>
-                <p className="text-lg text-muted-foreground">{translations.howcanweassist}</p>
+            <div className="space-y-4 mb-8 flex justify-between items-center">
+                <div>
+                    <h1 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
+                        {translations.welcomecitizen.replace('Citizen', userName)}
+                    </h1>
+                    <p className="text-lg text-muted-foreground">{translations.howcanweassist}</p>
+                </div>
+                {handshakeImage && (
+                    <div className="hidden md:block">
+                        <Image
+                            src={handshakeImage.imageUrl}
+                            alt={handshakeImage.description}
+                            width={150}
+                            height={150}
+                            className="rounded-full"
+                            data-ai-hint={handshakeImage.imageHint}
+                        />
+                    </div>
+                )}
             </div>
 
             <Card className="mb-8">

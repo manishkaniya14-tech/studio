@@ -53,6 +53,12 @@
       "description": "Image for Rashtriya Vayoshri Yojana",
       "imageUrl": "https://images.unsplash.com/photo-1604176422230-5ee4a8635848?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3aGVlbGNoYWlyfGVufDB8fHx8MTc2NzE3MzMyNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wheelchair"
+    },
+    {
+      "id": "handshake-tech",
+      "description": "Abstract image of a handshake representing technology and human connection",
+      "imageUrl": "https://images.unsplash.com/photo-1520607162513-77705c6f0d4a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYW5kc2hha2UlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc2NzE3MzM4OXww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "handshake technology"
     }
   ]
 }
