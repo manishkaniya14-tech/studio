@@ -30,7 +30,7 @@ export const navLinks: NavLink[] = [
   },
   {
     href: '/home/profile/service-request',
-    label: 'Help & Support',
+    label: 'Service Request',
     icon: HelpCircle,
   },
 ];
