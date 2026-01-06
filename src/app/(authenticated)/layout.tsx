@@ -13,7 +13,7 @@ export default function AuthenticatedLayout({
         <AppSidebar />
         <div className="flex flex-col w-full">
           <Header />
-          <main className="flex-1 p-4 sm:p-6 bg-secondary/50">
+          <main className="flex-1 p-4 sm:p-6 bg-transparent">
             {children}
           </main>
         </div>

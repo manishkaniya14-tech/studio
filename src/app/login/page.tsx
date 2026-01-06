@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 
 export default function LoginPage() {
   return (
-    <main className="flex items-center justify-center min-h-screen bg-gradient-to-br from-background to-secondary">
+    <main className="flex items-center justify-center min-h-screen bg-transparent">
       <Card className="w-full max-w-md mx-4 shadow-2xl">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-headline">Welcome Back</CardTitle>

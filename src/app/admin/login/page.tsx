@@ -24,7 +24,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-background">
+    <main className="flex flex-col items-center justify-center min-h-screen bg-transparent">
        <div className="absolute top-4 left-4">
         <Link href="/" passHref>
           <Button variant="ghost">

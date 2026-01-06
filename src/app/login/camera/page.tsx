@@ -49,7 +49,7 @@ export default function CameraLoginPage() {
   };
 
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-background to-secondary">
+    <main className="flex flex-col items-center justify-center min-h-screen bg-transparent">
        <div className="absolute top-4 left-4">
         <Link href="/login" passHref>
           <Button variant="ghost">
@@ -74,7 +74,7 @@ export default function CameraLoginPage() {
               <AlertTitle>Camera Access Required</AlertTitle>
               <AlertDescription>
                 Please allow camera access in your browser settings to use this feature.
-              </AlertDescription>
+              </Description>
             </Alert>
           )}
 

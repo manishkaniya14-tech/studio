@@ -8,7 +8,7 @@ import FeedbackTable from "@/components/features/feedback-table";
 
 export default function AdminDashboardPage() {
   return (
-    <div className="min-h-screen bg-secondary/50">
+    <div className="min-h-screen bg-transparent">
       <header className="bg-background border-b p-4 flex justify-between items-center">
         <h1 className="text-xl font-bold font-headline">Admin Dashboard</h1>
         <div className="flex items-center gap-4">
