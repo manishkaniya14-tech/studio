@@ -63,8 +63,8 @@ export default function AdminBranchesPage() {
     setEditingBranchId(null);
     setEditedBranch(null);
     toast({
-        title: "Branch Updated",
-        description: `Details for ${editedBranch.name} have been saved.`,
+        title: "Branch Updated (Not Saved)",
+        description: `Details for ${editedBranch.name} have been changed. Click 'Save All Changes' to persist.`,
     });
   };
 
@@ -102,11 +102,16 @@ export default function AdminBranchesPage() {
     };
     setBranches([...branches, newBranchWithId]);
     toast({
-        title: "Branch Added",
-        description: `${newBranch.name} has been successfully added.`,
+        title: "Branch Added (Not Saved)",
+        description: `${newBranch.name} has been added. Click 'Save All Changes' to persist.`,
     });
     setNewBranch(emptyBranch); // Reset form
     setIsAddDialogOpen(false); // Close dialog
+  };
+
+  const handleSaveAllChanges = () => {
+    localStorage.setItem('updatedBranches', JSON.stringify(branches));
+    router.push('/admin/dashboard/branches/save');
   };
 
   return (
@@ -127,46 +132,52 @@ export default function AdminBranchesPage() {
                 Click "Edit" to modify branch details or add a new branch.
               </CardDescription>
             </div>
-             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-                <DialogTrigger asChild>
-                    <Button>
-                        <PlusCircle className="mr-2 h-4 w-4"/>
-                        Add New Branch
-                    </Button>
-                </DialogTrigger>
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>Add a New Branch</DialogTitle>
-                        <DialogDescription>
-                            Fill in the details below to add a new branch.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <div className="grid gap-4 py-4">
-                        <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="new-name" className="text-right">Name</Label>
-                            <Input id="new-name" value={newBranch.name} onChange={e => handleNewBranchInputChange(e, 'name')} className="col-span-3" />
+            <div className="flex gap-2">
+                <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+                    <DialogTrigger asChild>
+                        <Button>
+                            <PlusCircle className="mr-2 h-4 w-4"/>
+                            Add New Branch
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                        <DialogHeader>
+                            <DialogTitle>Add a New Branch</DialogTitle>
+                            <DialogDescription>
+                                Fill in the details below to add a new branch.
+                            </DialogDescription>
+                        </DialogHeader>
+                        <div className="grid gap-4 py-4">
+                            <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="new-name" className="text-right">Name</Label>
+                                <Input id="new-name" value={newBranch.name} onChange={e => handleNewBranchInputChange(e, 'name')} className="col-span-3" />
+                            </div>
+                            <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="new-address" className="text-right">Address</Label>
+                                <Input id="new-address" value={newBranch.address} onChange={e => handleNewBranchInputChange(e, 'address')} className="col-span-3" />
+                            </div>
+                            <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="new-ifsc" className="text-right">IFSC</Label>
+                                <Input id="new-ifsc" value={newBranch.ifsc} onChange={e => handleNewBranchInputChange(e, 'ifsc')} className="col-span-3" />
+                            </div>
+                            <div className="grid grid-cols-4 items-center gap-4">
+                                <Label htmlFor="new-phone" className="text-right">Phone</Label>
+                                <Input id="new-phone" value={newBranch.phone} onChange={e => handleNewBranchInputChange(e, 'phone')} className="col-span-3" />
+                            </div>
                         </div>
-                        <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="new-address" className="text-right">Address</Label>
-                            <Input id="new-address" value={newBranch.address} onChange={e => handleNewBranchInputChange(e, 'address')} className="col-span-3" />
-                        </div>
-                        <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="new-ifsc" className="text-right">IFSC</Label>
-                            <Input id="new-ifsc" value={newBranch.ifsc} onChange={e => handleNewBranchInputChange(e, 'ifsc')} className="col-span-3" />
-                        </div>
-                        <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="new-phone" className="text-right">Phone</Label>
-                            <Input id="new-phone" value={newBranch.phone} onChange={e => handleNewBranchInputChange(e, 'phone')} className="col-span-3" />
-                        </div>
-                    </div>
-                    <DialogFooter>
-                        <DialogClose asChild>
-                            <Button type="button" variant="secondary">Cancel</Button>
-                        </DialogClose>
-                        <Button type="button" onClick={handleAddNewBranch}>Save Branch</Button>
-                    </DialogFooter>
-                </DialogContent>
-            </Dialog>
+                        <DialogFooter>
+                            <DialogClose asChild>
+                                <Button type="button" variant="secondary">Cancel</Button>
+                            </DialogClose>
+                            <Button type="button" onClick={handleAddNewBranch}>Add Branch</Button>
+                        </DialogFooter>
+                    </DialogContent>
+                </Dialog>
+                <Button variant="default" onClick={handleSaveAllChanges}>
+                    <Save className="mr-2 h-4 w-4" />
+                    Review & Save Changes
+                </Button>
+            </div>
           </CardHeader>
           <CardContent>
             <Table>
