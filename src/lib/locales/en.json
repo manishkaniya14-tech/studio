@@ -95,5 +95,6 @@
     "branchdetails": "Branch Details",
     "ifsccode": "IFSC Code",
     "phonenumber": "Phone Number",
-    "busytimes": "Hourly Busy Times"
+    "busytimes": "Hourly Busy Times",
+    "getdirections": "Get Directions"
 }

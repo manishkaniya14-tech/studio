@@ -4,11 +4,13 @@
 import * as React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { branches, Branch } from "@/lib/data";
-import { Building, Phone, MapPin, Hash, Search } from "lucide-react";
+import { Building, Phone, MapPin, Hash, Search, Map } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import BranchBusyChart from "@/components/features/branch-busy-chart";
 import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function BranchesPage() {
     const { translations } = useLanguage();
@@ -64,6 +66,12 @@ export default function BranchesPage() {
                                     <span>{translations.phonenumber}: {branch.phone}</span>
                                 </div>
                             </div>
+                            <Link href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(branch.address)}`} target="_blank" rel="noopener noreferrer">
+                                <Button variant="outline" className="w-full">
+                                    <Map className="mr-2 h-4 w-4" />
+                                    {translations.getdirections}
+                                </Button>
+                            </Link>
                             <Separator />
                             <div>
                                 <h4 className="font-semibold mb-2 text-sm">{translations.busytimes}</h4>
