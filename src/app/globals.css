@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --background: 220 20% 98%; /* Soft Off-White */
+    --background: 210 100% 97%; /* Light Blue */
     --foreground: 220 15% 25%;
-    --card: 220 60% 96%;
+    --card: 210 100% 99%; /* Very Light Blue */
     --card-foreground: 220 15% 25%;
-    --popover: 220 60% 96%;
+    --popover: 210 100% 99%;
     --popover-foreground: 220 15% 25%;
     --primary: 220 90% 55%; /* Strong Blue */
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 20% 94%;
+    --secondary: 210 80% 94%; /* Slightly Darker Light Blue */
     --secondary-foreground: 220 15% 20%;
     --muted: 220 15% 90%;
     --muted-foreground: 220 10% 45%;
