@@ -5,16 +5,21 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { schemes } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
+import { useRouter } from "next/navigation";
 
 export default function SchemesPage() {
+  const router = useRouter();
   const { translations } = useLanguage();
 
   return (
     <div className="space-y-6">
+      <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
+            <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
+      </Button>
       <div>
         <h2 className="text-2xl font-bold font-headline">{translations.schemespage}</h2>
         <p className="text-muted-foreground">

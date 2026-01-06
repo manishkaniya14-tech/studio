@@ -20,8 +20,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
+import { ArrowLeft } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function PaymentsPage() {
+  const router = useRouter();
   const { toast } = useToast();
   const { translations } = useLanguage();
 
@@ -50,83 +53,88 @@ export default function PaymentsPage() {
   }
 
   return (
-    <Card className="max-w-2xl mx-auto">
-      <CardHeader>
-        <CardTitle className="text-2xl font-headline">{translations.digitalpaymentspage}</CardTitle>
-        <CardDescription>{translations.digitalpaymentspagedescription}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            <FormField
-              control={form.control}
-              name="category"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{translations.paymentcategory}</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+    <>
+        <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
+            <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
+        </Button>
+        <Card className="max-w-2xl mx-auto">
+        <CardHeader>
+            <CardTitle className="text-2xl font-headline">{translations.digitalpaymentspage}</CardTitle>
+            <CardDescription>{translations.digitalpaymentspagedescription}</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                <FormField
+                control={form.control}
+                name="category"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>{translations.paymentcategory}</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                        <SelectTrigger>
+                            <SelectValue placeholder={translations.selectcategory} />
+                        </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                        <SelectItem value="utility">{translations.utilitybill}</SelectItem>
+                        <SelectItem value="transfer">{translations.moneytransfer}</SelectItem>
+                        <SelectItem value="fee">{translations.servicefee}</SelectItem>
+                        <SelectItem value="other">{translations.other}</SelectItem>
+                        </SelectContent>
+                    </Select>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+                <FormField
+                control={form.control}
+                name="payee"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>{translations.recipient}</FormLabel>
                     <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder={translations.selectcategory} />
-                      </SelectTrigger>
+                        <Input placeholder={translations.recipientplaceholder} {...field} />
                     </FormControl>
-                    <SelectContent>
-                      <SelectItem value="utility">{translations.utilitybill}</SelectItem>
-                      <SelectItem value="transfer">{translations.moneytransfer}</SelectItem>
-                      <SelectItem value="fee">{translations.servicefee}</SelectItem>
-                      <SelectItem value="other">{translations.other}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="payee"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{translations.recipient}</FormLabel>
-                  <FormControl>
-                    <Input placeholder={translations.recipientplaceholder} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="amount"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{translations.amountinr}</FormLabel>
-                  <FormControl>
-                    <Input type="number" placeholder={translations.amountplaceholder} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="notes"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{translations.notesoptional}</FormLabel>
-                  <FormControl>
-                    <Input placeholder={translations.notesplaceholder} {...field} />
-                  </FormControl>
-                  <FormDescription>{translations.notesdescription}</FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" size="lg" className="bg-accent hover:bg-accent/90">
-              {translations.proceedtopay}
-            </Button>
-          </form>
-        </Form>
-      </CardContent>
-    </Card>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+                <FormField
+                control={form.control}
+                name="amount"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>{translations.amountinr}</FormLabel>
+                    <FormControl>
+                        <Input type="number" placeholder={translations.amountplaceholder} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+                <FormField
+                control={form.control}
+                name="notes"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>{translations.notesoptional}</FormLabel>
+                    <FormControl>
+                        <Input placeholder={translations.notesplaceholder} {...field} />
+                    </FormControl>
+                    <FormDescription>{translations.notesdescription}</FormDescription>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+                <Button type="submit" size="lg" className="bg-accent hover:bg-accent/90">
+                {translations.proceedtopay}
+                </Button>
+            </form>
+            </Form>
+        </CardContent>
+        </Card>
+    </>
   );
 }

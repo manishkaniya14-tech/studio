@@ -4,15 +4,17 @@
 import * as React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { branches, Branch } from "@/lib/data";
-import { Building, Phone, MapPin, Hash, Search, Map } from "lucide-react";
+import { Building, Phone, MapPin, Hash, Search, Map, ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import BranchBusyChart from "@/components/features/branch-busy-chart";
 import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 export default function BranchesPage() {
+    const router = useRouter();
     const { translations } = useLanguage();
     const [searchQuery, setSearchQuery] = React.useState("");
 
@@ -23,6 +25,9 @@ export default function BranchesPage() {
 
     return (
         <div className="space-y-6">
+            <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
+                <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
+            </Button>
             <div>
                 <h2 className="text-2xl font-bold font-headline">{translations.branches}</h2>
                 <p className="text-muted-foreground">{translations.branchesdescription}</p>

@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { loanTypes, type LoanType } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/context/language-context";
 import LoanApplicationModal from "@/components/features/loan-application-modal";
+import { useRouter } from "next/navigation";
 
 export default function LoansPage() {
+  const router = useRouter();
   const { translations } = useLanguage();
   const [selectedLoan, setSelectedLoan] = useState<LoanType | undefined>(undefined);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -29,6 +31,9 @@ export default function LoansPage() {
   return (
     <>
       <div className="space-y-6">
+         <Button variant="ghost" onClick={() => router.push('/home')} className="mb-4">
+            <ArrowLeft className="mr-2 h-4 w-4" /> {translations.backtohome}
+        </Button>
         <div>
           <h2 className="text-2xl font-bold font-headline">{translations.loanportal}</h2>
           <p className="text-muted-foreground">{translations.loanportaldescription}</p>
