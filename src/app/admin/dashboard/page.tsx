@@ -18,7 +18,7 @@ export default function AdminDashboardPage() {
                   Manage Branches
               </Button>
           </Link>
-          <Link href="/admin/login">
+          <Link href="/">
               <Button variant="ghost">
                   <LogOut className="mr-2 h-4 w-4"/>
                   Logout

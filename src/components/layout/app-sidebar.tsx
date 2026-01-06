@@ -1,3 +1,4 @@
+
 "use client"
 
 import {
@@ -64,7 +65,7 @@ export function AppSidebar() {
           </Link>
           <SidebarMenu>
               <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => router.push('/login')} tooltip={{ children: "Logout"}}>
+              <SidebarMenuButton onClick={() => router.push('/')} tooltip={{ children: "Logout"}}>
                   <LogOut />
                   <span>{translations.logout}</span>
               </SidebarMenuButton>
