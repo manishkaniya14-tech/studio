@@ -84,10 +84,10 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
     return null;
   }
   
-  const currentLoanType = loanTypes.find(l => translations[l.id as keyof typeof translations] === loanType.title);
-  const isAgricultureLoan = currentLoanType?.id === 'agriculture';
-  const isEducationLoan = currentLoanType?.id === 'education';
-  const isBusinessLoan = currentLoanType?.id === 'business';
+  const isAgricultureLoan = loanType?.id === 'agriculture';
+  const isEducationLoan = loanType?.id === 'education';
+  const isBusinessLoan = loanType?.id === 'business';
+  const translatedTitle = translations[loanType.id as keyof typeof translations] || loanType.title;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -96,7 +96,7 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
           <div className="flex items-center gap-4">
               <loanType.icon className="w-8 h-8 text-primary"/>
               <div>
-                  <DialogTitle className="text-2xl font-headline">{translations.applyfor} {loanType.title}</DialogTitle>
+                  <DialogTitle className="text-2xl font-headline">{translations.applyfor} {translatedTitle}</DialogTitle>
                   <DialogDescription>{translations.loanformdescription}</DialogDescription>
               </div>
           </div>

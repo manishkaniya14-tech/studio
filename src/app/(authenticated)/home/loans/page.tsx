@@ -68,7 +68,7 @@ export default function LoansPage() {
                   <CardDescription className="pt-2">{translatedDescription}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button className="w-full" onClick={() => handleApplyClick({ ...loan, title: translatedTitle })}>
+                  <Button className="w-full" onClick={() => handleApplyClick(loan)}>
                     {translations.applynow} <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </CardContent>
