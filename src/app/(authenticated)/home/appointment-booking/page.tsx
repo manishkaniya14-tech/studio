@@ -34,8 +34,8 @@ export default function AppointmentBookingPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { translations } = useLanguage();
-  const [userName, setUserName] = useState("Citizen");
-  const [userEmail, setUserEmail] = useState("");
+  const [user, setUser] = useState({ name: "Citizen", email: ""});
+
 
   const appointmentSchema = z.object({
     name: z.string().min(2, translations.fullnameerror),
@@ -54,9 +54,7 @@ export default function AppointmentBookingPage() {
   useEffect(() => {
     const storedEmail = localStorage.getItem('userEmail');
     if (storedEmail) {
-      const name = storedEmail.split('@')[0] || "Citizen";
-      setUserName(name);
-      setUserEmail(storedEmail);
+      setUser({ name: storedEmail.split('@')[0] || "Citizen", email: storedEmail });
     }
   }, []);
 
@@ -67,17 +65,16 @@ export default function AppointmentBookingPage() {
       email: "",
       mobileNumber: "",
       branch: "",
-      date: new Date(),
       reason: ""
     },
   });
 
   useEffect(() => {
-    if (userName && userEmail) {
-      form.setValue('name', userName);
-      form.setValue('email', userEmail);
+    if (user.name && user.email) {
+      form.setValue('name', user.name);
+      form.setValue('email', user.email);
     }
-  }, [userName, userEmail, form.setValue]);
+  }, [user, form.setValue]);
 
 
   const onSubmit = (data: AppointmentFormValues) => {
