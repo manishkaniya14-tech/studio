@@ -9,6 +9,7 @@
     "servicerequest": "Service Request",
     "loanapplication": "Loan Application",
     "schemedetails": "Scheme Details",
+    "branches": "Branches",
     "welcomecitizen": "Welcome, Citizen!",
     "howcanweassist": "How can Namma Seva assist you today?",
     "gotohome": "Go to Home",
@@ -18,6 +19,7 @@
     "gotogovernmentschemes": "Go to Government Schemes",
     "gotohelpsupport": "Go to Help & Support",
     "gotoservicerequest": "Go to Service Request",
+    "gotobranches": "Go to Branches",
     "logout": "Logout",
     "loanportal": "Loan Application Portal",
     "loanportaldescription": "Choose a loan type to start your application.",
@@ -88,5 +90,9 @@
     "paymentsdescription": "Pay your utility bills, pension fees, and other",
     "helpsupportdescription": "Get assistance and find answers to your",
     "profiledescription": "View and manage your profile information.",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "branchesdescription": "Find nearby Namma Seva bank branches.",
+    "branchdetails": "Branch Details",
+    "ifsccode": "IFSC Code",
+    "phonenumber": "Phone Number"
 }

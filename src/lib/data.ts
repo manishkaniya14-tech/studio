@@ -1,6 +1,6 @@
 
 import type { LucideIcon } from 'lucide-react';
-import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User, Briefcase, HelpCircle } from 'lucide-react';
+import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User, Briefcase, HelpCircle, Building } from 'lucide-react';
 
 export type NavLink = {
   href: string;
@@ -28,6 +28,11 @@ export const navLinks: NavLink[] = [
     href: '/home/schemes',
     labelKey: 'governmentschemes',
     icon: Files,
+  },
+  {
+    href: '/home/branches',
+    labelKey: 'branches',
+    icon: Building,
   },
   {
     href: '/home/profile/service-request',
@@ -170,3 +175,42 @@ export function addFeedback(feedback: { feedback: string }) {
     };
     feedbackSubmissions.push(newFeedback);
 }
+
+export type Branch = {
+  id: string;
+  name: string;
+  address: string;
+  ifsc: string;
+  phone: string;
+};
+
+export const branches: Branch[] = [
+  {
+    id: 'branch-1',
+    name: 'Namma Seva - Koramangala',
+    address: '123, 1st Main, 5th Block, Koramangala, Bengaluru, Karnataka 560095',
+    ifsc: 'NAMM0000001',
+    phone: '080-12345678',
+  },
+  {
+    id: 'branch-2',
+    name: 'Namma Seva - Indiranagar',
+    address: '456, 12th Main, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560038',
+    ifsc: 'NAMM0000002',
+    phone: '080-87654321',
+  },
+  {
+    id: 'branch-3',
+    name: 'Namma Seva - Jayanagar',
+    address: '789, 11th Main, 4th Block, Jayanagar, Bengaluru, Karnataka 560011',
+    ifsc: 'NAMM0000003',
+    phone: '080-11223344',
+  },
+    {
+    id: 'branch-4',
+    name: 'Namma Seva - Malleshwaram',
+    address: '101, Sampige Road, Malleshwaram, Bengaluru, Karnataka 560003',
+    ifsc: 'NAMM0000004',
+    phone: '080-55667788',
+  },
+];

@@ -9,6 +9,7 @@
     "servicerequest": "सेवा अनुरोध",
     "loanapplication": "ऋण आवेदन",
     "schemedetails": "योजना विवरण",
+    "branches": "शाखाएं",
     "welcomecitizen": "आपका स्वागत है, नागरिक!",
     "howcanweassist": "नम्मा सेवा आज आपकी कैसे सहायता कर सकती है?",
     "gotohome": "होम पर जाएं",
@@ -18,6 +19,7 @@
     "gotogovernmentschemes": "सरकारी योजनाओं पर जाएं",
     "gotohelpsupport": "सहायता और समर्थन पर जाएं",
     "gotoservicerequest": "सेवा अनुरोध पर जाएं",
+    "gotobranches": "शाखाओं पर जाएं",
     "logout": "लॉग आउट",
     "loanportal": "ऋण आवेदन पोर्टल",
     "loanportaldescription": "अपना आवेदन शुरू करने के लिए एक ऋण प्रकार चुनें।",
@@ -88,5 +90,9 @@
     "paymentsdescription": "अपने उपयोगिता बिल, पेंशन शुल्क और अन्य का भुगतान करें",
     "helpsupportdescription": "सहायता प्राप्त करें और अपने सवालों के जवाब पाएं",
     "profiledescription": "अपनी प्रोफ़ाइल जानकारी देखें और प्रबंधित करें।",
-    "feedback": "प्रतिक्रिया"
+    "feedback": "प्रतिक्रिया",
+    "branchesdescription": "आस-पास की नम्मा सेवा बैंक शाखाएं खोजें।",
+    "branchdetails": "शाखा विवरण",
+    "ifsccode": "IFSC कोड",
+    "phonenumber": "फ़ोन नंबर"
 }
