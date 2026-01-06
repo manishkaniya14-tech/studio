@@ -1,7 +1,8 @@
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Bot, Fingerprint, HandCoins } from "lucide-react";
+import { Bot, Fingerprint, HandCoins, User, Shield } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -30,11 +31,6 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background">
       <header className="p-4 flex justify-between items-center">
         <h1 className="text-2xl font-bold text-primary font-headline">Namma Seva</h1>
-        <nav className="flex gap-4 items-center">
-          <Link href="/admin/login" passHref>
-            <Button variant="ghost" size="sm">Admin</Button>
-          </Link>
-        </nav>
       </header>
       <main className="flex-1">
         <section className="relative w-full py-20 md:py-32 lg:py-40 flex items-center justify-center text-center">
@@ -57,11 +53,20 @@ export default function Home() {
               <p className="mt-4 text-lg md:text-xl text-primary-foreground/90">
                 Namma Sahayak makes banking and government services accessible for everyone, especially our senior citizens.
               </p>
-              <Link href="/login" passHref>
-                <Button size="lg" className="mt-8 bg-accent hover:bg-accent/90 text-accent-foreground">
-                  Login
-                </Button>
-              </Link>
+              <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+                 <Link href="/login" passHref>
+                    <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground w-full sm:w-auto">
+                        <User className="mr-2"/>
+                        Citizen Login
+                    </Button>
+                </Link>
+                <Link href="/admin/login" passHref>
+                    <Button size="lg" variant="secondary" className="w-full sm:w-auto">
+                        <Shield className="mr-2"/>
+                        Admin Login
+                    </Button>
+                </Link>
+              </div>
             </div>
           </div>
         </section>
