@@ -80,6 +80,25 @@
     @apply text-foreground bg-background;
   }
 
+  .unauthenticated-background {
+    background-image: url('https://images.pexels.com/photos/268533/pexels-photo-268533.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  .unauthenticated-background::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: hsla(var(--background), 0.8);
+    backdrop-filter: blur(2px);
+    z-index: -1;
+  }
+
   .authenticated-background {
     background-image: url('https://images.pexels.com/photos/4253265/pexels-photo-4253265.jpeg');
     background-size: cover;

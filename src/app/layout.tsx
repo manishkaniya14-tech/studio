@@ -3,6 +3,7 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 import { LanguageProvider } from '@/context/language-context';
 import { VoiceProvider } from '@/context/voice-context';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Namma Seva',
@@ -21,7 +22,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased">
+      <body className={cn("font-body antialiased", "unauthenticated-background")}>
         <LanguageProvider>
           <VoiceProvider>
             {children}
