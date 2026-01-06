@@ -19,8 +19,6 @@ type Message = {
   audioUrl?: string;
 };
 
-let listeningShouldBeOn = false;
-
 export default function AiChatbot() {
   const { language, translations } = useLanguage();
   const [messages, setMessages] = useState<Message[]>([
@@ -70,13 +68,11 @@ export default function AiChatbot() {
 
   useEffect(() => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRecognition) {
+    if (SpeechRecognition && !recognitionRef.current) {
       const recognitionInstance = new SpeechRecognition();
       recognitionInstance.continuous = false;
       recognitionInstance.interimResults = false;
       recognitionRef.current = recognitionInstance;
-    } else {
-      console.warn("Speech Recognition not supported by this browser.");
     }
   }, []);
 
@@ -96,7 +92,8 @@ export default function AiChatbot() {
 
     recognition.onerror = (event) => {
       console.error("Speech recognition error", event.error);
-      if (event.error !== 'no-speech') {
+      setIsListening(false);
+      if (event.error !== 'no-speech' && event.error !== 'aborted') {
         toast({
             title: "Voice Error",
             description: `Error: ${event.error}.`,
@@ -110,7 +107,7 @@ export default function AiChatbot() {
       setInput(transcript);
       processAndSend(transcript);
     };
-  }, [language, toast, translations, recognitionRef.current]);
+  }, [language, toast, translations]);
 
 
   const toggleListening = useCallback(() => {
@@ -122,7 +119,11 @@ export default function AiChatbot() {
     if (isListening) {
       recognition.stop();
     } else {
-      recognition.start();
+      try {
+        recognition.start();
+      } catch (error) {
+        console.error("Could not start recognition:", error);
+      }
     }
   }, [isListening, toast, translations]);
   
