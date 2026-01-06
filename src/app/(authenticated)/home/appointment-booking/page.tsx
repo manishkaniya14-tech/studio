@@ -78,7 +78,7 @@ export default function AppointmentBookingPage() {
       date: new Date(),
       reason: ""
     });
-  }, [user, form]);
+  }, [user, form.reset]);
 
   const onSubmit = (data: AppointmentFormValues) => {
     console.log("Appointment Booking data:", data);
