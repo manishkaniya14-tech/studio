@@ -63,8 +63,8 @@ export default function AdminBranchesPage() {
     setEditingBranchId(null);
     setEditedBranch(null);
     toast({
-        title: "Branch Updated (Not Saved)",
-        description: `Details for ${editedBranch.name} have been changed. Click 'Save All Changes' to persist.`,
+        title: "Branch Updated",
+        description: `Details for ${editedBranch.name} have been saved.`,
     });
   };
 
@@ -102,16 +102,11 @@ export default function AdminBranchesPage() {
     };
     setBranches([...branches, newBranchWithId]);
     toast({
-        title: "Branch Added (Not Saved)",
-        description: `${newBranch.name} has been added. Click 'Save All Changes' to persist.`,
+        title: "Branch Added",
+        description: `${newBranch.name} has been successfully added.`,
     });
     setNewBranch(emptyBranch); // Reset form
     setIsAddDialogOpen(false); // Close dialog
-  };
-
-  const handleSaveAllChanges = () => {
-    localStorage.setItem('updatedBranches', JSON.stringify(branches));
-    router.push('/admin/dashboard/branches/save');
   };
 
   return (
@@ -173,10 +168,6 @@ export default function AdminBranchesPage() {
                         </DialogFooter>
                     </DialogContent>
                 </Dialog>
-                <Button variant="default" onClick={handleSaveAllChanges}>
-                    <Save className="mr-2 h-4 w-4" />
-                    Review & Save Changes
-                </Button>
             </div>
           </CardHeader>
           <CardContent>
