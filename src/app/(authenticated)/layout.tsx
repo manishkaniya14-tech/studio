@@ -1,3 +1,4 @@
+
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { Header } from "@/components/layout/header";
 import { SidebarProvider } from "@/components/ui/sidebar";
@@ -23,7 +24,7 @@ export default function AuthenticatedLayout({
             {children}
           </main>
         </div>
-        <div className="fixed bottom-24 left-4 md:left-auto md:right-4">
+        <div className="fixed bottom-24 left-4">
             <Link href="/feedback">
                 <Button size="lg" className="shadow-lg">
                     <MessageSquarePlus className="mr-2"/>
