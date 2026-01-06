@@ -110,7 +110,7 @@ export default function AiChatbot() {
       setInput(transcript);
       processAndSend(transcript);
     };
-  }, [language, toast, translations]);
+  }, [language, toast, translations, recognitionRef.current]);
 
 
   const toggleListening = useCallback(() => {
@@ -124,7 +124,7 @@ export default function AiChatbot() {
     } else {
       recognition.start();
     }
-  }, [recognition, isListening, toast, translations]);
+  }, [isListening, toast, translations]);
   
   useEffect(() => {
     if (scrollAreaRef.current) {
