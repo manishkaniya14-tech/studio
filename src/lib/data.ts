@@ -73,6 +73,24 @@ export const schemes: Scheme[] = [
     benefits: 'Provides free legal aid, advice, and representation in courts and tribunals.',
     applicationProcess: 'Contact the District Legal Services Authority (DLSA) in your respective district.'
   },
+  {
+    id: 'indira-gandhi-national-old-age-pension-scheme',
+    title: 'Indira Gandhi National Old Age Pension Scheme (IGNOAPS)',
+    description: 'Provides financial assistance to senior citizens living below the poverty line.',
+    imageId: 'scheme-ignouaps',
+    eligibility: 'Indian citizens aged 60 or above and living below the poverty line, as per the criteria prescribed by the Government of India.',
+    benefits: 'Pension amount varies. For beneficiaries aged 60-79 years, the pension is ₹200 per month (central contribution) and for beneficiaries aged 80 years and above, it is ₹500 per month. State governments may add to this amount.',
+    applicationProcess: 'Application forms are available at the Social Welfare Department in their respective state. The form needs to be filled and submitted with required documents like proof of age, BPL card, etc.'
+  },
+  {
+    id: 'rashtriya-vayoshri-yojana',
+    title: 'Rashtriya Vayoshri Yojana (RVY)',
+    description: 'Provides physical aids and assisted-living devices to eligible senior citizens.',
+    imageId: 'scheme-rvy',
+    eligibility: 'Senior citizens, belonging to BPL category and suffering from any of the age-related disability/infirmity.',
+    benefits: 'Beneficiaries receive free-of-cost assisted living devices such as walking sticks, elbow crutches, walkers, hearing aids, wheelchairs, and artificial dentures.',
+    applicationProcess: 'The devices are distributed in camps organized in selected districts. Identification of beneficiaries is done by the State Governments/UT Administrations.'
+  }
 ];
 
 export type LoanType = {
