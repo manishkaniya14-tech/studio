@@ -32,7 +32,8 @@ export default function ServiceRequestsTable() {
   const [requests, setRequests] = React.useState<ServiceRequest[]>([]);
 
   React.useEffect(() => {
-    const sortedRequests = [...adminRequests].sort((a, b) => b.age - a.age);
+    const citizenRequests = adminRequests.filter(req => req.citizenName === 'Citizen');
+    const sortedRequests = [...citizenRequests].sort((a, b) => b.age - a.age);
     setRequests(sortedRequests);
   }, []);
 
