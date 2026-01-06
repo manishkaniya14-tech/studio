@@ -12,11 +12,29 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
 import { branches as initialBranches, type Branch } from "@/lib/data";
-import { Edit, Save, ArrowLeft, X } from "lucide-react";
+import { Edit, Save, ArrowLeft, X, PlusCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
+
+const emptyBranch: Omit<Branch, 'id' | 'busyHours'> = {
+  name: "",
+  address: "",
+  ifsc: "",
+  phone: "",
+};
 
 export default function AdminBranchesPage() {
   const router = useRouter();
@@ -24,6 +42,9 @@ export default function AdminBranchesPage() {
   const [branches, setBranches] = React.useState<Branch[]>(initialBranches);
   const [editingBranchId, setEditingBranchId] = React.useState<string | null>(null);
   const [editedBranch, setEditedBranch] = React.useState<Branch | null>(null);
+  const [newBranch, setNewBranch] = React.useState(emptyBranch);
+  const [isAddDialogOpen, setIsAddDialogOpen] = React.useState(false);
+
 
   const handleEdit = (branch: Branch) => {
     setEditingBranchId(branch.id);
@@ -54,6 +75,39 @@ export default function AdminBranchesPage() {
       [field]: e.target.value,
     });
   };
+  
+  const handleNewBranchInputChange = (e: React.ChangeEvent<HTMLInputElement>, field: keyof typeof newBranch) => {
+    setNewBranch({
+        ...newBranch,
+        [field]: e.target.value,
+    });
+  };
+
+  const handleAddNewBranch = () => {
+    const newId = `branch-${Date.now()}`;
+    const newBranchWithId: Branch = {
+        ...newBranch,
+        id: newId,
+        // Add default busy hours for the new branch
+        busyHours: [
+            { hour: '9 AM', level: 10 },
+            { hour: '10 AM', level: 20 },
+            { hour: '11 AM', level: 30 },
+            { hour: '12 PM', level: 40 },
+            { hour: '1 PM', level: 50 },
+            { hour: '2 PM', level: 40 },
+            { hour: '3 PM', level: 30 },
+            { hour: '4 PM', level: 20 },
+        ]
+    };
+    setBranches([...branches, newBranchWithId]);
+    toast({
+        title: "Branch Added",
+        description: `${newBranch.name} has been successfully added.`,
+    });
+    setNewBranch(emptyBranch); // Reset form
+    setIsAddDialogOpen(false); // Close dialog
+  };
 
   return (
     <div className="min-h-screen bg-secondary/50">
@@ -66,11 +120,53 @@ export default function AdminBranchesPage() {
       </header>
       <main className="p-4 sm:p-6">
         <Card>
-          <CardHeader>
-            <CardTitle>Branch Information</CardTitle>
-            <CardDescription>
-              Click "Edit" to modify branch details. Changes are not persisted in this demo.
-            </CardDescription>
+          <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+              <CardTitle>Branch Information</CardTitle>
+              <CardDescription>
+                Click "Edit" to modify branch details or add a new branch.
+              </CardDescription>
+            </div>
+             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+                <DialogTrigger asChild>
+                    <Button>
+                        <PlusCircle className="mr-2 h-4 w-4"/>
+                        Add New Branch
+                    </Button>
+                </DialogTrigger>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Add a New Branch</DialogTitle>
+                        <DialogDescription>
+                            Fill in the details below to add a new branch.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <div className="grid gap-4 py-4">
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="new-name" className="text-right">Name</Label>
+                            <Input id="new-name" value={newBranch.name} onChange={e => handleNewBranchInputChange(e, 'name')} className="col-span-3" />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="new-address" className="text-right">Address</Label>
+                            <Input id="new-address" value={newBranch.address} onChange={e => handleNewBranchInputChange(e, 'address')} className="col-span-3" />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="new-ifsc" className="text-right">IFSC</Label>
+                            <Input id="new-ifsc" value={newBranch.ifsc} onChange={e => handleNewBranchInputChange(e, 'ifsc')} className="col-span-3" />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="new-phone" className="text-right">Phone</Label>
+                            <Input id="new-phone" value={newBranch.phone} onChange={e => handleNewBranchInputChange(e, 'phone')} className="col-span-3" />
+                        </div>
+                    </div>
+                    <DialogFooter>
+                        <DialogClose asChild>
+                            <Button type="button" variant="secondary">Cancel</Button>
+                        </DialogClose>
+                        <Button type="button" onClick={handleAddNewBranch}>Save Branch</Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
           </CardHeader>
           <CardContent>
             <Table>
