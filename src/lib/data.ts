@@ -1,6 +1,6 @@
 
 import type { LucideIcon } from 'lucide-react';
-import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User, Briefcase, HelpCircle, Building, Calendar } from 'lucide-react';
+import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User, Briefcase, HelpCircle, Building, Calendar, Bot } from 'lucide-react';
 
 export type NavLink = {
   href: string;
@@ -43,6 +43,11 @@ export const navLinks: NavLink[] = [
     href: '/home/appointment-booking',
     labelKey: 'appointmentbooking',
     icon: Calendar,
+  },
+  {
+    href: '/home/ai-assistance',
+    labelKey: 'aiassistance',
+    icon: Bot,
   },
 ];
 
