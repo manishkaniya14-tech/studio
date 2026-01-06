@@ -11,11 +11,11 @@ interface VoiceContextType {
   isListening: boolean;
   recognition: SpeechRecognition | null;
   toggleListening: () => void;
+  stopListening: () => void;
 }
 
 const VoiceContext = createContext<VoiceContextType | undefined>(undefined);
 
-// A state to ensure we only try to restart listening when the user intended it to be on.
 let listeningShouldBeOn = false;
 
 export function VoiceProvider({ children }: { children: ReactNode }) {
@@ -30,7 +30,6 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognitionInstance = new SpeechRecognition();
-      // Keep listening even after a command is recognized
       recognitionInstance.continuous = true; 
       recognitionInstance.interimResults = false;
       setRecognition(recognitionInstance);
@@ -49,9 +48,14 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     };
 
     recognition.onend = () => {
-      // If the user intended to be listening, restart it.
       if (listeningShouldBeOn) {
-        recognition.start();
+        try {
+            recognition.start();
+        } catch(e) {
+            console.error("Recognition restart failed", e)
+            listeningShouldBeOn = false;
+            setIsListening(false);
+        }
       } else {
         setIsListening(false);
       }
@@ -59,9 +63,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
 
     recognition.onerror = (event) => {
       console.error("Speech recognition error", event.error);
-      // Avoid restarting on error
       listeningShouldBeOn = false; 
-      if (event.error !== 'no-speech') {
+      if (event.error !== 'no-speech' && event.error !== 'aborted') {
         toast({
             title: translations.voiceError,
             description: `${translations.voiceErrorDesc}: ${event.error}.`,
@@ -72,7 +75,6 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     };
 
     recognition.onresult = async (event) => {
-        // Process all results, not just the first one
         let finalTranscript = '';
         for (let i = event.resultIndex; i < event.results.length; ++i) {
             if (event.results[i].isFinal) {
@@ -112,6 +114,15 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       }
     };
   }, [recognition, language, router, toast, translations]);
+  
+  const stopListening = useCallback(() => {
+    if (recognition && isListening) {
+      listeningShouldBeOn = false;
+      recognition.stop();
+      setIsListening(false);
+    }
+  }, [recognition, isListening]);
+
 
   const toggleListening = useCallback(() => {
     if (!recognition) {
@@ -122,8 +133,13 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       listeningShouldBeOn = false;
       recognition.stop();
     } else {
-      listeningShouldBeOn = true;
-      recognition.start();
+      try {
+        listeningShouldBeOn = true;
+        recognition.start();
+      } catch(e) {
+          console.error("Could not start recognition", e);
+          listeningShouldBeOn = false;
+      }
     }
   }, [recognition, isListening, toast, translations]);
 
@@ -132,6 +148,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     isListening,
     recognition,
     toggleListening,
+    stopListening
   };
 
   return (

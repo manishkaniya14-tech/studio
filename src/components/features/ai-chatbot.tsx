@@ -12,6 +12,7 @@ import { textToSpeech } from "@/ai/flows/text-to-speech";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/language-context";
 import { useToast } from "@/hooks/use-toast";
+import { useVoice } from "@/context/voice-context";
 
 type Message = {
   role: "user" | "ai";
@@ -21,16 +22,26 @@ type Message = {
 
 export default function AiChatbot() {
   const { language, translations } = useLanguage();
+  const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     { role: "ai", content: translations.aichatbotwelcome },
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [isListening, setIsListening] = useState(false);
+  const [isChatbotListening, setIsChatbotListening] = useState(false);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
+
+  const { isListening: isGlobalListening, stopListening: stopGlobalListening } = useVoice();
+
+  useEffect(() => {
+    // When the chatbot is open, ensure the global listener is off.
+    if (isOpen && isGlobalListening) {
+      stopGlobalListening();
+    }
+  }, [isOpen, isGlobalListening, stopGlobalListening]);
 
   const processAndSend = useCallback(async (text: string) => {
     if (text.trim() === "") return;
@@ -69,12 +80,10 @@ export default function AiChatbot() {
   useEffect(() => {
     if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!recognitionRef.current) {
-        const recognitionInstance = new SpeechRecognition();
-        recognitionInstance.continuous = false;
-        recognitionInstance.interimResults = false;
-        recognitionRef.current = recognitionInstance;
-      }
+      const recognitionInstance = new SpeechRecognition();
+      recognitionInstance.continuous = false;
+      recognitionInstance.interimResults = false;
+      recognitionRef.current = recognitionInstance;
     }
   }, []);
 
@@ -91,17 +100,17 @@ export default function AiChatbot() {
     };
 
     recognition.onstart = () => {
-      setIsListening(true);
+      setIsChatbotListening(true);
       toast({ title: translations.listening, description: "Ask your question now..." });
     };
 
     recognition.onend = () => {
-        setIsListening(false);
+      setIsChatbotListening(false);
     };
 
     recognition.onerror = (event) => {
       console.error("Speech recognition error", event.error);
-      setIsListening(false);
+      setIsChatbotListening(false);
       if (event.error !== 'no-speech' && event.error !== 'aborted') {
         toast({
             title: "Voice Error",
@@ -120,10 +129,14 @@ export default function AiChatbot() {
         toast({ title: translations.notsupported, description: translations.voicenotsupported, variant: "destructive" });
         return;
     };
-    if (isListening) {
+    if (isChatbotListening) {
       recognition.stop();
     } else {
       try {
+        if (isGlobalListening) {
+            stopGlobalListening();
+            toast({title: "Voice Command Paused", description: "Global voice commands are paused while the chatbot is listening."})
+        }
         recognition.start();
       } catch (error) {
         console.error("Could not start recognition:", error);
@@ -136,7 +149,7 @@ export default function AiChatbot() {
         }
       }
     }
-  }, [isListening, toast, translations]);
+  }, [isChatbotListening, toast, translations, isGlobalListening, stopGlobalListening]);
   
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -148,7 +161,7 @@ export default function AiChatbot() {
   }, [messages]);
 
   return (
-    <Sheet>
+    <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
         <Button
           id="ai-chatbot-trigger"
@@ -212,8 +225,8 @@ export default function AiChatbot() {
           </div>
         </ScrollArea>
         <div className="flex items-center gap-2 border-t pt-4">
-          <Button onClick={toggleListening} disabled={isLoading} size="icon" variant={isListening ? "destructive" : "outline"}>
-            {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+          <Button onClick={toggleListening} disabled={isLoading} size="icon" variant={isChatbotListening ? "destructive" : "outline"}>
+            {isChatbotListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
           </Button>
           <Input
             value={input}
