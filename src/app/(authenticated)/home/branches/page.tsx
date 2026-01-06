@@ -5,6 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { branches, Branch } from "@/lib/data";
 import { Building, Phone, MapPin, Hash } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
+import BranchBusyChart from "@/components/features/branch-busy-chart";
+import { Separator } from "@/components/ui/separator";
 
 export default function BranchesPage() {
     const { translations } = useLanguage();
@@ -15,7 +17,7 @@ export default function BranchesPage() {
                 <h2 className="text-2xl font-bold font-headline">{translations.branches}</h2>
                 <p className="text-muted-foreground">{translations.branchesdescription}</p>
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
                 {branches.map((branch) => (
                     <Card key={branch.id}>
                         <CardHeader>
@@ -27,18 +29,27 @@ export default function BranchesPage() {
                                 </div>
                             </div>
                         </CardHeader>
-                        <CardContent className="space-y-3 text-sm">
-                            <div className="flex items-start gap-3">
-                                <MapPin className="w-4 h-4 mt-1 text-muted-foreground" />
-                                <span className="flex-1">{branch.address}</span>
+                        <CardContent className="space-y-4">
+                            <div className="space-y-3 text-sm">
+                                <div className="flex items-start gap-3">
+                                    <MapPin className="w-4 h-4 mt-1 text-muted-foreground" />
+                                    <span className="flex-1">{branch.address}</span>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                    <Hash className="w-4 h-4 text-muted-foreground" />
+                                    <span>{translations.ifsccode}: {branch.ifsc}</span>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                    <Phone className="w-4 h-4 text-muted-foreground" />
+                                    <span>{translations.phonenumber}: {branch.phone}</span>
+                                </div>
                             </div>
-                            <div className="flex items-center gap-3">
-                                <Hash className="w-4 h-4 text-muted-foreground" />
-                                <span>{translations.ifsccode}: {branch.ifsc}</span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <Phone className="w-4 h-4 text-muted-foreground" />
-                                <span>{translations.phonenumber}: {branch.phone}</span>
+                            <Separator />
+                            <div>
+                                <h4 className="font-semibold mb-2 text-sm">{translations.busytimes}</h4>
+                                <div className="h-40 w-full">
+                                    <BranchBusyChart data={branch.busyHours} />
+                                </div>
                             </div>
                         </CardContent>
                     </Card>

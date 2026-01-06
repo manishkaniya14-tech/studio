@@ -94,5 +94,6 @@
     "branchesdescription": "आस-पास की नम्मा सेवा बैंक शाखाएं खोजें।",
     "branchdetails": "शाखा विवरण",
     "ifsccode": "IFSC कोड",
-    "phonenumber": "फ़ोन नंबर"
+    "phonenumber": "फ़ोन नंबर",
+    "busytimes": "घंटे के अनुसार व्यस्त समय"
 }

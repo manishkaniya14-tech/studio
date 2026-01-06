@@ -94,5 +94,6 @@
     "branchesdescription": "Find nearby Namma Seva bank branches.",
     "branchdetails": "Branch Details",
     "ifsccode": "IFSC Code",
-    "phonenumber": "Phone Number"
+    "phonenumber": "Phone Number",
+    "busytimes": "Hourly Busy Times"
 }

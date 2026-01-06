@@ -182,6 +182,7 @@ export type Branch = {
   address: string;
   ifsc: string;
   phone: string;
+  busyHours: { hour: string; level: number }[];
 };
 
 export const branches: Branch[] = [
@@ -191,6 +192,16 @@ export const branches: Branch[] = [
     address: '123, 1st Main, 5th Block, Koramangala, Bengaluru, Karnataka 560095',
     ifsc: 'NAMM0000001',
     phone: '080-12345678',
+    busyHours: [
+        { hour: '9 AM', level: 20 },
+        { hour: '10 AM', level: 40 },
+        { hour: '11 AM', level: 70 },
+        { hour: '12 PM', level: 90 },
+        { hour: '1 PM', level: 60 },
+        { hour: '2 PM', level: 50 },
+        { hour: '3 PM', level: 40 },
+        { hour: '4 PM', level: 30 },
+    ],
   },
   {
     id: 'branch-2',
@@ -198,6 +209,16 @@ export const branches: Branch[] = [
     address: '456, 12th Main, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560038',
     ifsc: 'NAMM0000002',
     phone: '080-87654321',
+    busyHours: [
+        { hour: '9 AM', level: 25 },
+        { hour: '10 AM', level: 35 },
+        { hour: '11 AM', level: 60 },
+        { hour: '12 PM', level: 80 },
+        { hour: '1 PM', level: 75 },
+        { hour: '2 PM', level: 65 },
+        { hour: '3 PM', level: 50 },
+        { hour: '4 PM', level: 40 },
+    ],
   },
   {
     id: 'branch-3',
@@ -205,6 +226,16 @@ export const branches: Branch[] = [
     address: '789, 11th Main, 4th Block, Jayanagar, Bengaluru, Karnataka 560011',
     ifsc: 'NAMM0000003',
     phone: '080-11223344',
+    busyHours: [
+        { hour: '9 AM', level: 30 },
+        { hour: '10 AM', level: 50 },
+        { hour: '11 AM', level: 85 },
+        { hour: '12 PM', level: 95 },
+        { hour: '1 PM', level: 70 },
+        { hour: '2 PM', level: 60 },
+        { hour: '3 PM', level: 55 },
+        { hour: '4 PM', level: 45 },
+    ],
   },
     {
     id: 'branch-4',
@@ -212,5 +243,15 @@ export const branches: Branch[] = [
     address: '101, Sampige Road, Malleshwaram, Bengaluru, Karnataka 560003',
     ifsc: 'NAMM0000004',
     phone: '080-55667788',
+    busyHours: [
+        { hour: '9 AM', level: 15 },
+        { hour: '10 AM', level: 30 },
+        { hour: '11 AM', level: 65 },
+        { hour: '12 PM', level: 75 },
+        { hour: '1 PM', level: 55 },
+        { hour: '2 PM', level: 45 },
+        { hour: '3 PM', level: 35 },
+        { hour: '4 PM', level: 25 },
+    ],
   },
 ];
