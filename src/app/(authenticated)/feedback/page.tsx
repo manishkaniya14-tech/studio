@@ -20,6 +20,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Send } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { addFeedback } from "@/lib/data";
+import { useEffect, useState } from "react";
 
 const feedbackSchema = z.object({
   feedback: z.string().min(10, "Feedback must be at least 10 characters long."),
@@ -31,6 +32,14 @@ export default function FeedbackPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { translations } = useLanguage();
+  const [userEmail, setUserEmail] = useState("");
+
+  useEffect(() => {
+    const storedEmail = localStorage.getItem('userEmail');
+    if (storedEmail) {
+      setUserEmail(storedEmail);
+    }
+  }, []);
 
   const form = useForm<FeedbackFormValues>({
     resolver: zodResolver(feedbackSchema),
@@ -40,7 +49,8 @@ export default function FeedbackPage() {
   });
 
   const onSubmit = (data: FeedbackFormValues) => {
-    addFeedback(data);
+    const userName = userEmail.split('@')[0] || 'Citizen';
+    addFeedback({ ...data, citizenName: userName, email: userEmail });
     toast({
       title: "Feedback Submitted",
       description: "Thank you for your feedback! It has been sent to the admin.",

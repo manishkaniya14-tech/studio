@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLanguage } from "@/context/language-context";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
@@ -15,13 +15,19 @@ export default function ProfilePage() {
   const { translations } = useLanguage();
   const router = useRouter();
 
-  // This would typically come from a user context or API and be managed globally
   const [user, setUser] = useState({
     name: "Citizen",
-    email: "citizen@seva.gov",
+    email: "",
     age: 65,
     avatar: "https://picsum.photos/seed/avatar/100/100",
   });
+
+  useEffect(() => {
+    const storedEmail = localStorage.getItem('userEmail');
+    if (storedEmail) {
+      setUser(prevUser => ({ ...prevUser, email: storedEmail, name: storedEmail.split('@')[0] || "Citizen" }));
+    }
+  }, []);
 
 
   return (

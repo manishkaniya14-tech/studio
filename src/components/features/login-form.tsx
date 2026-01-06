@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -10,10 +11,15 @@ import { LoaderCircle } from 'lucide-react';
 export default function LoginForm() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [email, setEmail] = useState("citizen@seva.gov");
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsLoading(true);
+    
+    // In a real app, you'd validate credentials. Here, we just store the email.
+    localStorage.setItem('userEmail', email);
+
     // Simulate API call
     setTimeout(() => {
       setIsLoading(false);
@@ -25,7 +31,7 @@ export default function LoginForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="email">Email</Label>
-        <Input id="email" type="email" placeholder="name@example.com" required defaultValue="citizen@seva.gov" />
+        <Input id="email" type="email" placeholder="name@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <div className="space-y-2">
         <Label htmlFor="password">Password</Label>

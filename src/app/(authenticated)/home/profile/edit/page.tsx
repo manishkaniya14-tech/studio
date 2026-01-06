@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -24,33 +24,42 @@ const profileSchema = z.object({
 
 type ProfileFormValues = z.infer<typeof profileSchema>;
 
-// In a real app, this data would be fetched and managed globally
-const initialUser = {
-  name: "Citizen",
-  email: "citizen@seva.gov",
-  age: 65,
-  avatar: "https://picsum.photos/seed/avatar/100/100",
-};
-
 export default function ProfileEditPage() {
   const router = useRouter();
   const { translations } = useLanguage();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  
+  const [initialUser, setInitialUser] = useState({
+    name: "Citizen",
+    email: "",
+    age: 65,
+    avatar: "https://picsum.photos/seed/avatar/100/100",
+  });
   const [avatarPreview, setAvatarPreview] = useState(initialUser.avatar);
 
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
-    defaultValues: {
-        name: initialUser.name,
-        email: initialUser.email,
-        age: initialUser.age,
-    },
+    values: initialUser, // Use values to make the form reactive to state changes
   });
+  
+  useEffect(() => {
+    const storedEmail = localStorage.getItem('userEmail');
+    if (storedEmail) {
+      const name = storedEmail.split('@')[0] || "Citizen";
+      const user = { ...initialUser, email: storedEmail, name };
+      setInitialUser(user);
+      form.reset(user); // Reset the form with new default values
+    }
+  }, [form]);
+
 
   const onSubmit = (data: ProfileFormValues) => {
     // In a real app, you would send this data to your server
     console.log("Updated profile data:", data);
+    if(data.email) {
+        localStorage.setItem('userEmail', data.email);
+    }
     toast({
       title: "Profile Updated",
       description: "Your profile information has been saved.",

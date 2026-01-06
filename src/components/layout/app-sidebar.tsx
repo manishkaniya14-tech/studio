@@ -17,11 +17,27 @@ import { usePathname, useRouter } from "next/navigation"
 import { useLanguage } from "@/context/language-context"
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
 
 export function AppSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const { translations } = useLanguage();
+  const [userEmail, setUserEmail] = useState("");
+  const [userName, setUserName] = useState("Citizen");
+
+  useEffect(() => {
+    const storedEmail = localStorage.getItem('userEmail');
+    if (storedEmail) {
+      setUserEmail(storedEmail);
+      setUserName(storedEmail.split('@')[0] || "Citizen");
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('userEmail');
+    router.push('/');
+  }
 
   return (
     <Sidebar>
@@ -51,21 +67,21 @@ export function AppSidebar() {
           <Link href="/home/profile" passHref>
             <div className={cn(
                 "flex items-center gap-2 p-2 rounded-md hover:bg-sidebar-accent cursor-pointer",
-                pathname === "/home/profile" && "bg-sidebar-accent"
+                pathname.includes("/home/profile") && "bg-sidebar-accent"
                 )}>
                 <Avatar className="h-9 w-9">
                     <AvatarImage src="https://picsum.photos/seed/avatar/40/40" alt="User Avatar" />
-                    <AvatarFallback>U</AvatarFallback>
+                    <AvatarFallback>{userName.charAt(0).toUpperCase()}</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-                    <span className="text-sm font-medium">Citizen</span>
-                    <span className="text-xs text-sidebar-foreground/70">citizen@seva.gov</span>
+                    <span className="text-sm font-medium">{userName}</span>
+                    <span className="text-xs text-sidebar-foreground/70">{userEmail}</span>
                 </div>
             </div>
           </Link>
           <SidebarMenu>
               <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => router.push('/')} tooltip={{ children: "Logout"}}>
+              <SidebarMenuButton onClick={handleLogout} tooltip={{ children: "Logout"}}>
                   <LogOut />
                   <span>{translations.logout}</span>
               </SidebarMenuButton>

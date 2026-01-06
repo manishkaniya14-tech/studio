@@ -19,12 +19,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Send } from "lucide-react";
-
-// In a real app, this would come from user context
-const user = {
-    name: "Citizen",
-    email: "citizen@seva.gov",
-};
+import { useEffect, useState } from "react";
 
 const serviceRequestSchema = z.object({
   name: z.string(),
@@ -38,16 +33,28 @@ type ServiceRequestFormValues = z.infer<typeof serviceRequestSchema>;
 export default function ServiceRequestPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const [user, setUser] = useState({ name: "Citizen", email: ""});
+
+  useEffect(() => {
+    const storedEmail = localStorage.getItem('userEmail');
+    if (storedEmail) {
+      setUser({ name: storedEmail.split('@')[0] || "Citizen", email: storedEmail });
+    }
+  }, []);
 
   const form = useForm<ServiceRequestFormValues>({
     resolver: zodResolver(serviceRequestSchema),
-    defaultValues: {
+    values: {
       name: user.name,
       email: user.email,
       mobileNumber: "",
       description: "",
     },
   });
+
+  useEffect(() => {
+    form.reset(user);
+  }, [user, form]);
 
   const onSubmit = (data: ServiceRequestFormValues) => {
     // In a real app, you would send this data to your server

@@ -165,11 +165,11 @@ export const feedbackSubmissions: Feedback[] = [
     { id: 'FDBK002', citizenName: 'Another User', email: 'user@example.com', feedback: 'It would be great if there was a way to track the status of my loan application directly in the app.', date: new Date().toLocaleDateString() },
 ];
 
-export function addFeedback(feedback: { feedback: string }) {
+export function addFeedback(feedback: { feedback: string, citizenName: string, email: string }) {
     const newFeedback: Feedback = {
         id: `FDBK${(feedbackSubmissions.length + 1).toString().padStart(3, '0')}`,
-        citizenName: 'Citizen', // In a real app, this would come from the logged-in user
-        email: 'citizen@seva.gov',
+        citizenName: feedback.citizenName,
+        email: feedback.email,
         feedback: feedback.feedback,
         date: new Date().toLocaleDateString(),
     };
@@ -197,7 +197,7 @@ export let branches: Branch[] = [
         { hour: '10 AM', level: 40 },
         { hour: '11 AM', level: 70 },
         { hour: '12 PM', level: 90 },
-        { hour: '1 PM', level: 60 },
+        { hour: '1PM', level: 60 },
         { hour: '2 PM', level: 50 },
         { hour: '3 PM', level: 40 },
         { hour: '4 PM', level: 30 },
