@@ -1,7 +1,8 @@
+
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { Bot, Send, LoaderCircle, User } from "lucide-react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { Bot, Send, LoaderCircle, User, Mic, MicOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -10,6 +11,7 @@ import { answerFaq } from "@/ai/flows/answer-faqs-with-ai";
 import { textToSpeech } from "@/ai/flows/text-to-speech";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/language-context";
+import { useToast } from "@/hooks/use-toast";
 
 type Message = {
   role: "user" | "ai";
@@ -17,26 +19,31 @@ type Message = {
   audioUrl?: string;
 };
 
+let listeningShouldBeOn = false;
+
 export default function AiChatbot() {
-  const { translations } = useLanguage();
+  const { language, translations } = useLanguage();
   const [messages, setMessages] = useState<Message[]>([
     { role: "ai", content: translations.aichatbotwelcome },
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const recognitionRef = useRef<SpeechRecognition | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
 
-  const handleSend = async () => {
-    if (input.trim() === "") return;
+  const processAndSend = async (text: string) => {
+    if (text.trim() === "") return;
 
-    const userMessage: Message = { role: "user", content: input };
+    const userMessage: Message = { role: "user", content: text };
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setIsLoading(true);
 
     try {
-      const faqResponse = await answerFaq(input);
+      const faqResponse = await answerFaq(text);
       const aiText = faqResponse.answer;
       
       const ttsResponse = await textToSpeech(aiText);
@@ -58,6 +65,66 @@ export default function AiChatbot() {
       setIsLoading(false);
     }
   };
+
+  const handleSend = () => processAndSend(input);
+
+  useEffect(() => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognitionInstance = new SpeechRecognition();
+      recognitionInstance.continuous = false;
+      recognitionInstance.interimResults = false;
+      recognitionRef.current = recognitionInstance;
+    } else {
+      console.warn("Speech Recognition not supported by this browser.");
+    }
+  }, []);
+
+  useEffect(() => {
+    const recognition = recognitionRef.current;
+    if (!recognition) return;
+
+    recognition.lang = language;
+    recognition.onstart = () => {
+      setIsListening(true);
+      toast({ title: translations.listening, description: "Ask your question now..." });
+    };
+
+    recognition.onend = () => {
+        setIsListening(false);
+    };
+
+    recognition.onerror = (event) => {
+      console.error("Speech recognition error", event.error);
+      if (event.error !== 'no-speech') {
+        toast({
+            title: "Voice Error",
+            description: `Error: ${event.error}.`,
+            variant: "destructive",
+        });
+      }
+    };
+
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      setInput(transcript);
+      processAndSend(transcript);
+    };
+  }, [language, toast, translations]);
+
+
+  const toggleListening = useCallback(() => {
+    const recognition = recognitionRef.current;
+    if (!recognition) {
+        toast({ title: translations.notsupported, description: translations.voicenotsupported, variant: "destructive" });
+        return;
+    };
+    if (isListening) {
+      recognition.stop();
+    } else {
+      recognition.start();
+    }
+  }, [recognition, isListening, toast, translations]);
   
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -132,6 +199,9 @@ export default function AiChatbot() {
           </div>
         </ScrollArea>
         <div className="flex items-center gap-2 border-t pt-4">
+          <Button onClick={toggleListening} disabled={isLoading} size="icon" variant={isListening ? "destructive" : "outline"}>
+            {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+          </Button>
           <Input
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -139,7 +209,7 @@ export default function AiChatbot() {
             placeholder={translations.aichatbotplaceholder}
             disabled={isLoading}
           />
-          <Button onClick={handleSend} disabled={isLoading} size="icon">
+          <Button onClick={handleSend} disabled={isLoading || input.trim() === ""} size="icon">
             <Send className="h-4 w-4" />
           </Button>
         </div>
