@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -42,7 +43,7 @@ export default function SchemesPage() {
               <CardContent className="flex-1 flex flex-col">
                 <CardDescription className="flex-1">{scheme.description}</CardDescription>
                 <Link href={`/home/schemes/${scheme.id}`} passHref className="mt-4">
-                  <Button variant="secondary" className="w-full">
+                  <Button className="w-full">
                     {translations.learnmore} <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </Link>
