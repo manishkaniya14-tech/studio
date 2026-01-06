@@ -185,7 +185,7 @@ export type Branch = {
   busyHours: { hour: string; level: number }[];
 };
 
-export const branches: Branch[] = [
+export let branches: Branch[] = [
   {
     id: 'branch-1',
     name: 'Namma Seva - Koramangala',

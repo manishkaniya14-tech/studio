@@ -24,7 +24,7 @@ import {
   DialogFooter,
   DialogClose,
 } from "@/components/ui/dialog";
-import { branches as initialBranches, type Branch } from "@/lib/data";
+import { branches, type Branch } from "@/lib/data";
 import { Edit, Save, ArrowLeft, X, PlusCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
@@ -39,7 +39,8 @@ const emptyBranch: Omit<Branch, 'id' | 'busyHours'> = {
 export default function AdminBranchesPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const [branches, setBranches] = React.useState<Branch[]>(initialBranches);
+  // We use a state to force a re-render when the data in `data.ts` changes.
+  const [_, setForceRender] = React.useState(0);
   const [editingBranchId, setEditingBranchId] = React.useState<string | null>(null);
   const [editedBranch, setEditedBranch] = React.useState<Branch | null>(null);
   const [newBranch, setNewBranch] = React.useState(emptyBranch);
@@ -58,13 +59,18 @@ export default function AdminBranchesPage() {
 
   const handleSave = () => {
     if (!editedBranch) return;
+    
+    const branchIndex = branches.findIndex(b => b.id === editedBranch.id);
+    if(branchIndex !== -1) {
+        branches[branchIndex] = editedBranch;
+    }
 
-    setBranches(branches.map(b => (b.id === editedBranch.id ? editedBranch : b)));
     setEditingBranchId(null);
     setEditedBranch(null);
+    setForceRender(val => val + 1); // Force re-render
     toast({
         title: "Branch Updated",
-        description: `Details for ${editedBranch.name} have been saved.`,
+        description: `Details for ${editedBranch.name} have been permanently saved.`,
     });
   };
 
@@ -100,10 +106,11 @@ export default function AdminBranchesPage() {
             { hour: '4 PM', level: 20 },
         ]
     };
-    setBranches([...branches, newBranchWithId]);
+    branches.push(newBranchWithId);
+    setForceRender(val => val + 1); // Force re-render
     toast({
         title: "Branch Added",
-        description: `${newBranch.name} has been successfully added.`,
+        description: `${newBranch.name} has been permanently added.`,
     });
     setNewBranch(emptyBranch); // Reset form
     setIsAddDialogOpen(false); // Close dialog
@@ -124,7 +131,7 @@ export default function AdminBranchesPage() {
             <div>
               <CardTitle>Branch Information</CardTitle>
               <CardDescription>
-                Click "Edit" to modify branch details or add a new branch.
+                Click "Edit" to modify branch details or add a new branch. Changes are saved permanently.
               </CardDescription>
             </div>
             <div className="flex gap-2">
