@@ -67,8 +67,15 @@ export default function AppointmentBookingPage() {
   });
 
   useEffect(() => {
-    form.reset(user);
-  }, [user, form]);
+    form.reset({
+      name: user.name,
+      email: user.email,
+      mobileNumber: "",
+      branch: "",
+      date: new Date(),
+      reason: ""
+    });
+  }, [user, form.reset]);
 
   const onSubmit = (data: AppointmentFormValues) => {
     console.log("Appointment Booking data:", data);
