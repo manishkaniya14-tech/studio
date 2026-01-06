@@ -38,8 +38,8 @@ export default function AppointmentBookingPage() {
   const [userEmail, setUserEmail] = useState("");
 
   const appointmentSchema = z.object({
-    name: z.string(),
-    email: z.string(),
+    name: z.string().min(2, translations.fullnameerror),
+    email: z.string().email(translations.emailerror),
     mobileNumber: z.string().regex(/^\d{10}$/, translations.validmobilenumber),
     branch: z.string({ required_error: "Please select a branch." }),
     date: z.date({
@@ -112,7 +112,7 @@ export default function AppointmentBookingPage() {
                     <FormItem>
                       <FormLabel>{translations.fullname}</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled />
+                        <Input {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -125,7 +125,7 @@ export default function AppointmentBookingPage() {
                     <FormItem>
                       <FormLabel>Email Address</FormLabel>
                       <FormControl>
-                        <Input {...field} disabled />
+                        <Input {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
