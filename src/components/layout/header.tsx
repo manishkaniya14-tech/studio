@@ -34,7 +34,7 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
     if (pathname === '/home/profile') return translations.profile;
     const currentLink = navLinks.find(link => pathname.startsWith(link.href) && link.href !== '/home' && link.href !== '/');
     if (pathname === '/home' || pathname === '/') return translations.home;
-    if(currentLink) return translations[currentLink.label.toLowerCase().replace(/ /g, '') as keyof typeof translations];
+    if(currentLink) return translations[currentLink.labelKey];
     
     // Fallback for dynamic routes
     if (pathname.includes('/loans/')) return translations.loanapplication;

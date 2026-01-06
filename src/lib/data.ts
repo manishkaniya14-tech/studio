@@ -3,34 +3,34 @@ import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User, Brie
 
 export type NavLink = {
   href: string;
-  label: string;
+  labelKey: keyof import('./locales/en.json').default;
   icon: LucideIcon;
 };
 
 export const navLinks: NavLink[] = [
   {
     href: '/home',
-    label: 'Home',
+    labelKey: 'home',
     icon: HomeIcon,
   },
   {
     href: '/home/loans',
-    label: 'Apply for Loans',
+    labelKey: 'applyforloans',
     icon: HandCoins,
   },
   {
     href: '/home/payments',
-    label: 'Digital Payments',
+    labelKey: 'digitalpayments',
     icon: Landmark,
   },
   {
     href: '/home/schemes',
-    label: 'Government Schemes',
+    labelKey: 'governmentschemes',
     icon: Files,
   },
   {
     href: '/home/profile/service-request',
-    label: 'Service Request',
+    labelKey: 'servicerequest',
     icon: HelpCircle,
   },
 ];

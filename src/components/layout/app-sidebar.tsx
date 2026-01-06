@@ -37,10 +37,10 @@ export function AppSidebar() {
               <SidebarMenuButton
                 onClick={() => router.push(link.href)}
                 isActive={pathname === link.href || (link.href !== '/home' && link.href !== '/' && pathname.startsWith(link.href))}
-                tooltip={{ children: translations[link.label.toLowerCase().replace(/ /g, '') as keyof typeof translations] }}
+                tooltip={{ children: translations[link.labelKey] }}
               >
                 <link.icon />
-                <span>{translations[link.label.toLowerCase().replace(/ /g, '') as keyof typeof translations]}</span>
+                <span>{translations[link.labelKey]}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
