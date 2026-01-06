@@ -29,33 +29,22 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <header className="p-4 flex justify-between items-center">
+      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm p-4 flex justify-between items-center">
         <h1 className="text-2xl font-bold text-primary font-headline">Namma Seva</h1>
       </header>
       <main className="flex-1">
-        <section className="relative w-full py-20 md:py-32 lg:py-40 flex items-center justify-center text-center">
-          {heroImage && (
-             <Image
-              src={heroImage.imageUrl}
-              alt={heroImage.description}
-              fill
-              className="object-cover object-center z-0"
-              data-ai-hint={heroImage.imageHint}
-              priority
-            />
-          )}
-          <div className="absolute inset-0 bg-primary/70"></div>
-          <div className="container px-4 md:px-6 z-10">
-            <div className="max-w-3xl mx-auto">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-yellow-300 font-headline tracking-tight">
+        <section className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6 grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+            <div className="flex flex-col justify-center space-y-4">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary font-headline tracking-tight">
                 Namma Sahayak
               </h1>
-              <p className="mt-4 text-lg md:text-xl text-primary-foreground/90">
+              <p className="max-w-[600px] text-lg md:text-xl text-muted-foreground">
                 Namma Sahayak makes banking and government services accessible for everyone, especially our senior citizens.
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+              <div className="flex flex-col sm:flex-row gap-4">
                  <Link href="/login" passHref>
-                    <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground w-full sm:w-auto">
+                    <Button size="lg" className="w-full sm:w-auto">
                         <User className="mr-2"/>
                         Citizen Login
                     </Button>
@@ -68,14 +57,29 @@ export default function Home() {
                 </Link>
               </div>
             </div>
+            {heroImage && (
+              <Image
+                src={heroImage.imageUrl}
+                alt={heroImage.description}
+                width={550}
+                height={550}
+                className="mx-auto aspect-square overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
+                data-ai-hint={heroImage.imageHint}
+                priority
+              />
+            )}
           </div>
         </section>
         
-        <section className="py-16 md:py-24 bg-card">
+        <section className="py-16 md:py-24 bg-secondary/50">
           <div className="container px-4 md:px-6">
+             <div className="text-center mb-12">
+                <h2 className="text-3xl font-bold font-headline">Our Features</h2>
+                <p className="text-muted-foreground">Empowering you with accessible technology.</p>
+            </div>
             <div className="grid gap-8 md:grid-cols-3">
               {features.map((feature, index) => (
-                <Card key={index} className="text-center bg-background border-none shadow-lg">
+                <Card key={index} className="text-center bg-card border shadow-lg">
                   <CardHeader>
                     <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
                       {feature.icon}
