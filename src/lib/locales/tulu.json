@@ -29,7 +29,7 @@
     "applyfor": "ನೆಕ್ಕ್ ಅರ್ಜಿ ಪಾಡಿ",
     "loanformdescription": "ದುಂಬು ಪೋವರೆ ದಯಾದ್ ತಿರ್ತ್‍ದ ವಿವರೊಲೆನ್谦ಪುಲೆ.",
     "fullname": "ಪೂರ್ತಿ ಪುದರ್",
-    "enterfullname": "ನಿಕ್ಲೆನ ಪೂರ್ತಿ ಪುದರ್'ನ್謙ಪುಲೆ",
+    "enterfullname": "ನಿಕ್ಲೆನ ಪೂರ್ತಿ ಪುದರ್'ನ್谦ಪುಲೆ",
     "age": "ಪ್ರಾಯ",
     "enterage": "ನಿಕ್ಲೆನ ಪ್ರಾಯೊನು謙ಪುಲೆ",
     "loanamount": "ಸಾಲದ ಮೊತ್ತ (INR)",
@@ -252,5 +252,6 @@
     "businessname": "ವ್ಯವಹಾರದ ಪುದರ್",
     "enterbusinessname": "ನಿಕ್ಲೆನ ವ್ಯವಹಾರದ ಪುದರ್'ನ್ ನಮೂದಿಸಾಲೆ",
     "yearsinbusiness": "ವ್ಯವಹಾರೊಡು ವರ್ಷೊಲು",
-    "enteryearsinbusiness": "ಉದಾ., 5"
+    "enteryearsinbusiness": "ಉದಾ., 5",
+    "welcomevoice": "ನಮ ಎನ್ನ ವೆಬ್‌ಸೈಟ್‌ಗ್ ಸ್ವಾಗತ. ಯಾನ್ ನಿಕ್ಲೆಗ್ ಎಂಚ ಸಹಾಯ ಮಲ್ಪೊಲಿ?"
 }

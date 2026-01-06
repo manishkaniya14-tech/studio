@@ -39,7 +39,7 @@ export default function HomePage() {
     useEffect(() => {
         if ('speechSynthesis' in window) {
             const message = new SpeechSynthesisUtterance(translations.welcomevoice);
-            const langMap = {
+            const langMap: Record<string, string> = {
                 en: 'en-US',
                 hi: 'hi-IN',
                 kn: 'kn-IN',
