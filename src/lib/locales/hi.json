@@ -234,7 +234,23 @@
     "landarea": "भूमि क्षेत्र (एकड़ में)",
     "enterlandarea": "भूमि क्षेत्र दर्ज करें",
     "croptype": "फसल का प्रकार",
-    "entercroptype": "उदा., गेहूं, चावल"
+    "entercroptype": "उदा., गेहूं, चावल",
+    "personalloan": "व्यक्तिगत ऋण",
+    "personalloandesc": "चिकित्सा आपात स्थिति से लेकर यात्रा तक, आपकी व्यक्तिगत जरूरतों के लिए।",
+    "homeloan": "गृह ऋण",
+    "homeloandesc": "हमारी प्रतिस्पर्धी दरों के साथ अपने सपनों के घर की चाबियां प्राप्त करें।",
+    "vehicleloan": "वाहन ऋण",
+    "vehicleloandesc": "हमारे सरल वित्तपोषण विकल्पों के साथ अपनी नई कार जल्द ही चलाएं।",
+    "educationloan": "शिक्षा ऋण",
+    "educationloandesc": "हमारे लचीले शिक्षा ऋण विकल्पों के साथ अपने भविष्य में निवेश करें।",
+    "businessloan": "व्यापार ऋण",
+    "businessloandesc": "हमारे अनुकूलित वित्तपोषण समाधानों के साथ अपने व्यवसाय का विस्तार करें।",
+    "institutionname": "संस्थान का नाम",
+    "enterinstitutionname": "उदा., बैंगलोर विश्वविद्यालय",
+    "coursename": "पाठ्यक्रम का नाम",
+    "entercoursename": "उदा., विज्ञान स्नातक",
+    "businessname": "व्यवसाय का नाम",
+    "enterbusinessname": "अपना व्यवसाय का नाम दर्ज करें",
+    "yearsinbusiness": "व्यवसाय में वर्ष",
+    "enteryearsinbusiness": "उदा., 5"
 }
-
-    

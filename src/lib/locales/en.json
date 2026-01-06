@@ -234,7 +234,23 @@
     "landarea": "Land Area (in acres)",
     "enterlandarea": "Enter land area",
     "croptype": "Crop Type",
-    "entercroptype": "e.g., Wheat, Rice"
+    "entercroptype": "e.g., Wheat, Rice",
+    "personalloan": "Personal Loan",
+    "personalloandesc": "For your personal needs, from medical emergencies to travel.",
+    "homeloan": "Home Loan",
+    "homeloandesc": "Get the keys to your dream home with our competitive rates.",
+    "vehicleloan": "Vehicle Loan",
+    "vehicleloandesc": "Drive your new car sooner with our simple financing options.",
+    "educationloan": "Education Loan",
+    "educationloandesc": "Invest in your future with our flexible education loan options.",
+    "businessloan": "Business Loan",
+    "businessloandesc": "Expand your business with our customized financing solutions.",
+    "institutionname": "Institution Name",
+    "enterinstitutionname": "e.g., Bangalore University",
+    "coursename": "Course Name",
+    "entercoursename": "e.g., Bachelor of Science",
+    "businessname": "Business Name",
+    "enterbusinessname": "Enter your business name",
+    "yearsinbusiness": "Years in Business",
+    "enteryearsinbusiness": "e.g., 5"
 }
-
-    

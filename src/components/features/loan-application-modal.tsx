@@ -48,6 +48,10 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
     incomeProof: z.any().optional(),
     landArea: z.string().optional(),
     cropType: z.string().optional(),
+    institutionName: z.string().optional(),
+    courseName: z.string().optional(),
+    businessName: z.string().optional(),
+    yearsInBusiness: z.string().optional(),
   });
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -59,6 +63,10 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
       panNumber: "",
       landArea: "",
       cropType: "",
+      institutionName: "",
+      courseName: "",
+      businessName: "",
+      yearsInBusiness: "",
     },
   });
 
@@ -78,6 +86,8 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
   
   const currentLoanType = loanTypes.find(l => translations[l.id as keyof typeof translations] === loanType.title);
   const isAgricultureLoan = currentLoanType?.id === 'agriculture';
+  const isEducationLoan = currentLoanType?.id === 'education';
+  const isBusinessLoan = currentLoanType?.id === 'business';
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -176,6 +186,66 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
                   />
                 </>
               )}
+               {isEducationLoan && (
+                <>
+                  <FormField
+                    control={form.control}
+                    name="institutionName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{translations.institutionname}</FormLabel>
+                        <FormControl>
+                          <Input placeholder={translations.enterinstitutionname} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="courseName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{translations.coursename}</FormLabel>
+                        <FormControl>
+                          <Input placeholder={translations.entercoursename} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </>
+              )}
+              {isBusinessLoan && (
+                <>
+                  <FormField
+                    control={form.control}
+                    name="businessName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{translations.businessname}</FormLabel>
+                        <FormControl>
+                          <Input placeholder={translations.enterbusinessname} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="yearsInBusiness"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{translations.yearsinbusiness}</FormLabel>
+                        <FormControl>
+                          <Input placeholder={translations.enteryearsinbusiness} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </>
+              )}
             </div>
             <div className="space-y-6">
                  <FormField
@@ -196,7 +266,7 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
                 name="aadharCard"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{translations.aadharnumber}</FormLabel>
+                    <FormLabel>{translations.uploadaadhar}</FormLabel>
                     <FormControl>
                       <Input type="file" {...form.register('aadharCard')} />
                     </FormControl>

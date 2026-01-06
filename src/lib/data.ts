@@ -1,6 +1,6 @@
 
 import type { LucideIcon } from 'lucide-react';
-import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User, Briefcase, HelpCircle, Building, Calendar, Bot, MessageSquarePlus, Leaf } from 'lucide-react';
+import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User, Briefcase, HelpCircle, Building, Calendar, Bot, MessageSquarePlus, Leaf, GraduationCap } from 'lucide-react';
 
 export type NavLink = {
   href: string;
@@ -150,6 +150,20 @@ export const loanTypes: LoanType[] = [
     description: 'Support your farming needs, from equipment to crop financing.',
     icon: Leaf,
     imageId: 'agriculture-loan',
+  },
+  {
+    id: 'education',
+    title: 'Education Loan',
+    description: 'Invest in your future with our flexible education loan options.',
+    icon: GraduationCap,
+    imageId: 'education-loan',
+  },
+  {
+    id: 'business',
+    title: 'Business Loan',
+    description: 'Expand your business with our customized financing solutions.',
+    icon: Briefcase,
+    imageId: 'business-loan',
   }
 ]
 
