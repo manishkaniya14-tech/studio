@@ -15,7 +15,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, CalendarIcon, Send } from "lucide-react";
@@ -34,6 +33,15 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 
 
+const appointmentReasons = [
+  "New Account Opening",
+  "Loan Inquiry",
+  "Deposit/Withdrawal Issue",
+  "Update Personal Details",
+  "Card Services (Debit/Credit)",
+  "Other",
+];
+
 export default function AppointmentBookingPage() {
   const router = useRouter();
   const { toast } = useToast();
@@ -49,7 +57,7 @@ export default function AppointmentBookingPage() {
     date: z.date({
       required_error: "A date for the appointment is required.",
     }),
-    reason: z.string().min(10, translations.reasonminlength),
+    reason: z.string({ required_error: "Please select a reason for the appointment." }),
   });
 
   type AppointmentFormValues = z.infer<typeof appointmentSchema>;
@@ -223,13 +231,18 @@ export default function AppointmentBookingPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{translations.reasonforappointment}</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder={translations.reasonplaceholder}
-                        className="min-h-[120px]"
-                        {...field}
-                      />
-                    </FormControl>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder={translations.reasonplaceholder} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {appointmentReasons.map(reason => (
+                          <SelectItem key={reason} value={reason}>{reason}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
