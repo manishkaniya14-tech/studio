@@ -26,7 +26,7 @@ const recentActivities: Activity[] = [
 ];
 
 export default function HomePage() {
-    const { translations } = useLanguage();
+    const { translations, language } = useLanguage();
     const [userName, setUserName] = useState("Citizen");
 
     useEffect(() => {
@@ -35,6 +35,28 @@ export default function HomePage() {
             setUserName(storedEmail.split('@')[0] || "Citizen");
         }
     }, []);
+
+    useEffect(() => {
+        const welcomeMessagePlayed = sessionStorage.getItem('welcomeMessagePlayed');
+
+        if (!welcomeMessagePlayed && 'speechSynthesis' in window) {
+            const message = new SpeechSynthesisUtterance(translations.welcomevoice);
+            const langMap = {
+                en: 'en-US',
+                hi: 'hi-IN',
+                kn: 'kn-IN',
+                tulu: 'en-IN', // Tulu is not widely supported, fallback to Indian English
+            };
+            message.lang = langMap[language] || 'en-US';
+            
+            // A slight delay can help ensure the voice is ready
+            setTimeout(() => {
+                window.speechSynthesis.speak(message);
+            }, 100);
+
+            sessionStorage.setItem('welcomeMessagePlayed', 'true');
+        }
+    }, [language, translations.welcomevoice]);
     
     const getStatusVariant = (status: Activity['status']) => {
         switch (status) {

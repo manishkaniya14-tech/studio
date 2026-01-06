@@ -252,5 +252,6 @@
     "businessname": "Business Name",
     "enterbusinessname": "Enter your business name",
     "yearsinbusiness": "Years in Business",
-    "enteryearsinbusiness": "e.g., 5"
+    "enteryearsinbusiness": "e.g., 5",
+    "welcomevoice": "Welcome to our website. How can I help you?"
 }
