@@ -77,14 +77,17 @@
     @apply border-border;
   }
   body {
-    @apply text-foreground;
-    background-image: url('https://images.pexels.com/photos/268533/pexels-photo-268533.jpeg');
+    @apply text-foreground bg-background;
+  }
+
+  .authenticated-background {
+    background-image: url('https://images.pexels.com/photos/4253265/pexels-photo-4253265.jpeg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
   }
 
-  body::before {
+  .authenticated-background::before {
     content: '';
     position: fixed;
     top: 0;

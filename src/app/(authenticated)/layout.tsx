@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { MessageSquarePlus } from "lucide-react";
 import Link from "next/link";
 import { Toaster } from "@/components/ui/toaster";
+import { cn } from "@/lib/utils";
 
 export default function AuthenticatedLayout({
   children,
@@ -16,7 +17,7 @@ export default function AuthenticatedLayout({
 }) {
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full">
+      <div className={cn("flex min-h-screen w-full", "authenticated-background")}>
         <AppSidebar />
         <div className="flex flex-col w-full">
           <Header />
