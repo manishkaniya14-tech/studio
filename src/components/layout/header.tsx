@@ -14,6 +14,7 @@ import { Languages } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 import type { Language } from "@/context/language-context";
+import { ThemeToggle } from "@/components/features/theme-toggle";
 
 export function Header({ pageTitle }: { pageTitle?: string }) {
   const pathname = usePathname();
@@ -47,6 +48,7 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 sm:px-6">
       <SidebarTrigger className="md:hidden" />
       <h1 className="text-xl font-semibold font-headline flex-1">{getTitle()}</h1>
+      <ThemeToggle />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon">
