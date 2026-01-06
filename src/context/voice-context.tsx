@@ -63,8 +63,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       listeningShouldBeOn = false; 
       if (event.error !== 'no-speech') {
         toast({
-            title: "Voice Error",
-            description: `Error: ${event.error}. Please try again.`,
+            title: translations.voiceError,
+            description: `${translations.voiceErrorDesc}: ${event.error}.`,
             variant: "destructive",
         });
       }
@@ -108,7 +108,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
         }
       } catch (error) {
         console.error(translations.aiflowerror, error);
-        toast({ title: "AI Error", description: translations.couldnotprocess, variant: "destructive" });
+        toast({ title: translations.aiError, description: translations.couldnotprocess, variant: "destructive" });
       }
     };
   }, [recognition, language, router, toast, translations]);

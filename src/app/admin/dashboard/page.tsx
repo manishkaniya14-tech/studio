@@ -1,27 +1,31 @@
 
+"use client";
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import ServiceRequestsTable from "@/components/features/service-requests-table";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { LogOut, Building } from "lucide-react";
 import FeedbackTable from "@/components/features/feedback-table";
+import { useLanguage } from "@/context/language-context";
 
 export default function AdminDashboardPage() {
+  const { translations } = useLanguage();
   return (
     <div className="min-h-screen bg-transparent">
       <header className="bg-background border-b p-4 flex justify-between items-center">
-        <h1 className="text-xl font-bold font-headline">Admin Dashboard</h1>
+        <h1 className="text-xl font-bold font-headline">{translations.admindashboard}</h1>
         <div className="flex items-center gap-4">
           <Link href="/admin/dashboard/branches">
               <Button variant="outline">
                   <Building className="mr-2 h-4 w-4"/>
-                  Manage Branches
+                  {translations.managebranches}
               </Button>
           </Link>
           <Link href="/">
               <Button variant="ghost">
                   <LogOut className="mr-2 h-4 w-4"/>
-                  Logout
+                  {translations.logout_admin}
               </Button>
           </Link>
         </div>
@@ -29,9 +33,9 @@ export default function AdminDashboardPage() {
       <main className="p-4 sm:p-6 space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle>Service Requests</CardTitle>
+            <CardTitle>{translations.servicerequests}</CardTitle>
             <CardDescription>
-              Manage and review service requests. Requests from senior citizens are prioritized.
+              {translations.servicerequests_desc}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -40,9 +44,9 @@ export default function AdminDashboardPage() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>User Feedback</CardTitle>
+            <CardTitle>{translations.userfeedback}</CardTitle>
             <CardDescription>
-              Review feedback submitted by users.
+              {translations.userfeedback_desc}
             </CardDescription>
           </CardHeader>
           <CardContent>

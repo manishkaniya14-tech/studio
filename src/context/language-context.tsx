@@ -1,7 +1,7 @@
 
 "use client";
 
-import { createContext, useContext, useState, useMemo, ReactNode } from 'react';
+import { createContext, useContext, useState, useMemo, ReactNode, useEffect } from 'react';
 import en from '@/lib/locales/en.json';
 import hi from '@/lib/locales/hi.json';
 import kn from '@/lib/locales/kn.json';
@@ -30,7 +30,19 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguageState] = useState<Language>('en');
+
+  useEffect(() => {
+    const storedLanguage = localStorage.getItem('appLanguage') as Language;
+    if (storedLanguage && languageMap[storedLanguage]) {
+      setLanguageState(storedLanguage);
+    }
+  }, []);
+
+  const setLanguage = (lang: Language) => {
+    localStorage.setItem('appLanguage', lang);
+    setLanguageState(lang);
+  };
 
   const translations = useMemo(() => translationsData[language], [language]);
 

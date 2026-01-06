@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -24,8 +25,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { adminRequests, type ServiceRequest } from "@/lib/data";
 import { Trash2 } from "lucide-react";
+import { useLanguage } from "@/context/language-context";
 
 export default function ServiceRequestsTable() {
+  const { translations } = useLanguage();
   const [requests, setRequests] = React.useState<ServiceRequest[]>([]);
 
   React.useEffect(() => {
@@ -61,14 +64,14 @@ export default function ServiceRequestsTable() {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Request ID</TableHead>
-          <TableHead>Citizen Name</TableHead>
-          <TableHead>Age</TableHead>
-          <TableHead>Priority Rank</TableHead>
-          <TableHead>Service</TableHead>
-          <TableHead>Date</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>{translations.requestid}</TableHead>
+          <TableHead>{translations.citizenname}</TableHead>
+          <TableHead>{translations.age}</TableHead>
+          <TableHead>{translations.priorityrank}</TableHead>
+          <TableHead>{translations.service}</TableHead>
+          <TableHead>{translations.date}</TableHead>
+          <TableHead>{translations.status}</TableHead>
+          <TableHead className="text-right">{translations.actions}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -90,20 +93,20 @@ export default function ServiceRequestsTable() {
                     <AlertDialogTrigger asChild>
                         <Button variant="ghost" size="icon">
                             <Trash2 className="h-4 w-4 text-destructive"/>
-                            <span className="sr-only">Remove</span>
+                            <span className="sr-only">{translations.remove}</span>
                         </Button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                         <AlertDialogHeader>
-                        <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                        <AlertDialogTitle>{translations.areyousure}</AlertDialogTitle>
                         <AlertDialogDescription>
-                            This action cannot be undone. This will permanently remove the service request for {request.citizenName}.
+                            {translations.areyousure_desc.replace('{citizenName}', request.citizenName)}
                         </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogCancel>{translations.cancel}</AlertDialogCancel>
                         <AlertDialogAction onClick={() => handleRemove(request.id)} className="bg-destructive hover:bg-destructive/90">
-                            Remove
+                            {translations.remove}
                         </AlertDialogAction>
                         </AlertDialogFooter>
                     </AlertDialogContent>

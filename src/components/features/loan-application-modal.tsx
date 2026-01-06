@@ -39,10 +39,10 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
   const { translations } = useLanguage();
 
   const formSchema = z.object({
-    fullName: z.string().min(2, "Full name is required."),
-    age: z.coerce.number().min(18, "You must be at least 18 years old.").max(100),
-    loanAmount: z.coerce.number().min(1000, "Loan amount must be at least 1,000."),
-    panNumber: z.string().regex(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, "Invalid PAN number format."),
+    fullName: z.string().min(2, translations.fullnameerror),
+    age: z.coerce.number().min(18, translations.ageerror_min_18).max(120, translations.ageerror_max_120),
+    loanAmount: z.coerce.number().min(1000, translations.loanamounterror),
+    panNumber: z.string().regex(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, translations.panerror),
     panCard: z.any().optional(),
     aadharCard: z.any().optional(),
     incomeProof: z.any().optional(),

@@ -9,10 +9,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
 import { Camera, AlertCircle, ArrowLeft, LoaderCircle } from "lucide-react";
+import { useLanguage } from "@/context/language-context";
 
 export default function CameraLoginPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { translations } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -41,8 +43,8 @@ export default function CameraLoginPage() {
     setTimeout(() => {
       setIsLoading(false);
       toast({
-        title: "Login Successful",
-        description: "Face ID verified. Welcome back!",
+        title: translations.loginsuccess,
+        description: translations.loginsuccessdesc,
       });
       router.push('/home');
     }, 2000);
@@ -54,13 +56,13 @@ export default function CameraLoginPage() {
         <Link href="/login" passHref>
           <Button variant="ghost">
             <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Email Login
+            {translations.backtoemaillogin}
           </Button>
         </Link>
       </div>
       <Card className="w-full max-w-md mx-4 shadow-2xl">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-headline">Login with Face ID</CardTitle>
+          <CardTitle className="text-2xl font-headline">{translations.facelogin}</CardTitle>
           <CardDescription>Position your face in the center of the frame.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -71,9 +73,9 @@ export default function CameraLoginPage() {
           {hasCameraPermission === false && (
             <Alert variant="destructive">
               <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Camera Access Required</AlertTitle>
+              <AlertTitle>{translations.cameraaccessrequired}</AlertTitle>
               <AlertDescription>
-                Please allow camera access in your browser settings to use this feature.
+                {translations.cameraaccessrequired_desc}
               </AlertDescription>
             </Alert>
           )}
@@ -81,7 +83,7 @@ export default function CameraLoginPage() {
           <Button onClick={handleLogin} className="w-full" disabled={hasCameraPermission !== true || isLoading}>
             {isLoading && <LoaderCircle className="animate-spin mr-2" />}
             <Camera className="mr-2 h-4 w-4" />
-            {isLoading ? 'Verifying...' : 'Login with Face ID'}
+            {isLoading ? translations.verifying : translations.facelogin}
           </Button>
         </CardContent>
       </Card>

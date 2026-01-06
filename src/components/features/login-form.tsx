@@ -7,9 +7,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { LoaderCircle } from 'lucide-react';
+import { useLanguage } from '@/context/language-context';
 
 export default function LoginForm() {
   const router = useRouter();
+  const { translations } = useLanguage();
   const [isLoading, setIsLoading] = useState(false);
   const [email, setEmail] = useState("citizen@seva.gov");
 
@@ -30,7 +32,7 @@ export default function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
+        <Label htmlFor="email">{translations.email}</Label>
         <Input id="email" type="email" placeholder="name@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <div className="space-y-2">
@@ -39,7 +41,7 @@ export default function LoginForm() {
       </div>
       <Button type="submit" className="w-full" disabled={isLoading}>
         {isLoading && <LoaderCircle className="animate-spin mr-2" />}
-        {isLoading ? 'Logging In...' : 'Login'}
+        {isLoading ? translations.loggingin : translations.login}
       </Button>
     </form>
   );

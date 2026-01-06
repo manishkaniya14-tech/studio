@@ -28,6 +28,7 @@ import { branches, type Branch } from "@/lib/data";
 import { Edit, Save, ArrowLeft, X, PlusCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/context/language-context";
 
 const emptyBranch: Omit<Branch, 'id' | 'busyHours'> = {
   name: "",
@@ -39,6 +40,7 @@ const emptyBranch: Omit<Branch, 'id' | 'busyHours'> = {
 export default function AdminBranchesPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { translations } = useLanguage();
   // We use a state to force a re-render when the data in `data.ts` changes.
   const [_, setForceRender] = React.useState(0);
   const [editingBranchId, setEditingBranchId] = React.useState<string | null>(null);
@@ -69,8 +71,8 @@ export default function AdminBranchesPage() {
     setEditedBranch(null);
     setForceRender(val => val + 1); // Force re-render
     toast({
-        title: "Branch Updated",
-        description: `Details for ${editedBranch.name} have been permanently saved.`,
+        title: translations.branchupdated,
+        description: translations.branchupdated_desc.replace('{branchName}', editedBranch.name),
     });
   };
 
@@ -109,8 +111,8 @@ export default function AdminBranchesPage() {
     branches.push(newBranchWithId);
     setForceRender(val => val + 1); // Force re-render
     toast({
-        title: "Branch Added",
-        description: `${newBranch.name} has been permanently added.`,
+        title: translations.branchadded,
+        description: translations.branchadded_desc.replace('{branchName}', newBranch.name),
     });
     setNewBranch(emptyBranch); // Reset form
     setIsAddDialogOpen(false); // Close dialog
@@ -119,19 +121,19 @@ export default function AdminBranchesPage() {
   return (
     <div className="min-h-screen bg-transparent">
       <header className="bg-background border-b p-4 flex justify-between items-center">
-        <h1 className="text-xl font-bold font-headline">Manage Branches</h1>
+        <h1 className="text-xl font-bold font-headline">{translations.managebranches}</h1>
         <Button variant="ghost" onClick={() => router.push('/admin/dashboard')}>
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Dashboard
+          {translations.backtodashboard}
         </Button>
       </header>
       <main className="p-4 sm:p-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
-              <CardTitle>Branch Information</CardTitle>
+              <CardTitle>{translations.branchinfo}</CardTitle>
               <CardDescription>
-                Click "Edit" to modify branch details or add a new branch. Changes are saved permanently.
+                {translations.branchinfo_desc}
               </CardDescription>
             </div>
             <div className="flex gap-2">
@@ -139,39 +141,39 @@ export default function AdminBranchesPage() {
                     <DialogTrigger asChild>
                         <Button>
                             <PlusCircle className="mr-2 h-4 w-4"/>
-                            Add New Branch
+                            {translations.addnewbranch}
                         </Button>
                     </DialogTrigger>
                     <DialogContent>
                         <DialogHeader>
-                            <DialogTitle>Add a New Branch</DialogTitle>
+                            <DialogTitle>{translations.addnewbranch}</DialogTitle>
                             <DialogDescription>
-                                Fill in the details below to add a new branch.
+                                {translations.addnewbranch_desc}
                             </DialogDescription>
                         </DialogHeader>
                         <div className="grid gap-4 py-4">
                             <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="new-name" className="text-right">Name</Label>
+                                <Label htmlFor="new-name" className="text-right">{translations.name}</Label>
                                 <Input id="new-name" value={newBranch.name} onChange={e => handleNewBranchInputChange(e, 'name')} className="col-span-3" />
                             </div>
                             <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="new-address" className="text-right">Address</Label>
+                                <Label htmlFor="new-address" className="text-right">{translations.address}</Label>
                                 <Input id="new-address" value={newBranch.address} onChange={e => handleNewBranchInputChange(e, 'address')} className="col-span-3" />
                             </div>
                             <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="new-ifsc" className="text-right">IFSC</Label>
+                                <Label htmlFor="new-ifsc" className="text-right">{translations.ifsc}</Label>
                                 <Input id="new-ifsc" value={newBranch.ifsc} onChange={e => handleNewBranchInputChange(e, 'ifsc')} className="col-span-3" />
                             </div>
                             <div className="grid grid-cols-4 items-center gap-4">
-                                <Label htmlFor="new-phone" className="text-right">Phone</Label>
+                                <Label htmlFor="new-phone" className="text-right">{translations.phone}</Label>
                                 <Input id="new-phone" value={newBranch.phone} onChange={e => handleNewBranchInputChange(e, 'phone')} className="col-span-3" />
                             </div>
                         </div>
                         <DialogFooter>
                             <DialogClose asChild>
-                                <Button type="button" variant="secondary">Cancel</Button>
+                                <Button type="button" variant="secondary">{translations.cancel}</Button>
                             </DialogClose>
-                            <Button type="button" onClick={handleAddNewBranch}>Add Branch</Button>
+                            <Button type="button" onClick={handleAddNewBranch}>{translations.addbranch}</Button>
                         </DialogFooter>
                     </DialogContent>
                 </Dialog>
@@ -181,11 +183,11 @@ export default function AdminBranchesPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[20%]">Name</TableHead>
-                  <TableHead className="w-[30%]">Address</TableHead>
-                  <TableHead>IFSC</TableHead>
-                  <TableHead>Phone</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
+                  <TableHead className="w-[20%]">{translations.name}</TableHead>
+                  <TableHead className="w-[30%]">{translations.address}</TableHead>
+                  <TableHead>{translations.ifsc}</TableHead>
+                  <TableHead>{translations.phone}</TableHead>
+                  <TableHead className="text-right">{translations.actions}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

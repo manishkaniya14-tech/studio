@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -20,16 +21,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 
-const paymentFormSchema = z.object({
-  payee: z.string().min(2, "Payee name is required."),
-  amount: z.coerce.number().positive("Amount must be positive."),
-  category: z.string({ required_error: "Please select a payment category." }),
-  notes: z.string().optional(),
-});
-
 export default function PaymentsPage() {
   const { toast } = useToast();
   const { translations } = useLanguage();
+
+  const paymentFormSchema = z.object({
+    payee: z.string().min(2, translations.payeeerror),
+    amount: z.coerce.number().positive(translations.amounterror),
+    category: z.string({ required_error: translations.categoryerror }),
+    notes: z.string().optional(),
+  });
+
   const form = useForm<z.infer<typeof paymentFormSchema>>({
     resolver: zodResolver(paymentFormSchema),
     defaultValues: {
@@ -41,8 +43,8 @@ export default function PaymentsPage() {
   function onSubmit(values: z.infer<typeof paymentFormSchema>) {
     console.log(values);
     toast({
-      title: "Payment Successful!",
-      description: `₹${values.amount} has been sent to ${values.payee}.`,
+      title: translations.paymentsuccess,
+      description: translations.paymentsuccess_desc.replace('{amount}', values.amount.toString()).replace('{payee}', values.payee),
     });
     form.reset();
   }

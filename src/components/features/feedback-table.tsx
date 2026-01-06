@@ -11,8 +11,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { feedbackSubmissions, type Feedback } from "@/lib/data";
+import { useLanguage } from "@/context/language-context";
 
 export default function FeedbackTable() {
+  const { translations } = useLanguage();
   const [feedback, setFeedback] = React.useState<Feedback[]>([]);
 
   React.useEffect(() => {
@@ -25,10 +27,10 @@ export default function FeedbackTable() {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Date</TableHead>
-          <TableHead>Citizen Name</TableHead>
-          <TableHead>Email</TableHead>
-          <TableHead className="w-[50%]">Feedback</TableHead>
+          <TableHead>{translations.date_feedback}</TableHead>
+          <TableHead>{translations.citizenname}</TableHead>
+          <TableHead>{translations.email}</TableHead>
+          <TableHead className="w-[50%]">{translations.feedback_table}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

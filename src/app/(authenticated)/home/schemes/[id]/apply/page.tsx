@@ -30,8 +30,8 @@ export default function SchemeApplicationPage() {
   const scheme = schemes.find(s => s.id === params.id);
 
   const formSchema = z.object({
-    fullName: z.string().min(2, "Full name is required."),
-    age: z.coerce.number().min(18, "You must be at least 18 years old.").max(120),
+    fullName: z.string().min(2, translations.fullnameerror),
+    age: z.coerce.number().min(18, translations.ageerror_min_18).max(120, translations.ageerror_max_120),
     aadharNumber: z.string().regex(/^\d{12}$/, translations.validaadhar),
     aadharCard: z.any().optional(),
     residenceProof: z.any().optional(),
