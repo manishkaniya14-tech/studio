@@ -34,7 +34,8 @@ export default function AppointmentBookingPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { translations } = useLanguage();
-  const [user, setUser] = useState({ name: "Citizen", email: ""});
+  const [userName, setUserName] = useState("Citizen");
+  const [userEmail, setUserEmail] = useState("");
 
   const appointmentSchema = z.object({
     name: z.string(),
@@ -53,15 +54,17 @@ export default function AppointmentBookingPage() {
   useEffect(() => {
     const storedEmail = localStorage.getItem('userEmail');
     if (storedEmail) {
-      setUser({ name: storedEmail.split('@')[0] || "Citizen", email: storedEmail });
+      const name = storedEmail.split('@')[0] || "Citizen";
+      setUserName(name);
+      setUserEmail(storedEmail);
     }
   }, []);
 
   const form = useForm<AppointmentFormValues>({
     resolver: zodResolver(appointmentSchema),
-    values: {
-      name: user.name,
-      email: user.email,
+    defaultValues: {
+      name: "",
+      email: "",
       mobileNumber: "",
       branch: "",
       date: new Date(),
@@ -70,15 +73,12 @@ export default function AppointmentBookingPage() {
   });
 
   useEffect(() => {
-    form.reset({
-      name: user.name,
-      email: user.email,
-      mobileNumber: "",
-      branch: "",
-      date: new Date(),
-      reason: ""
-    });
-  }, [user, form.reset]);
+    if (userName && userEmail) {
+      form.setValue('name', userName);
+      form.setValue('email', userEmail);
+    }
+  }, [userName, userEmail, form.setValue]);
+
 
   const onSubmit = (data: AppointmentFormValues) => {
     console.log("Appointment Booking data:", data);
