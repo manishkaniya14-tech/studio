@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -35,6 +36,9 @@ export default function LoansPage() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {loanTypes.map((loan) => {
             const image = PlaceHolderImages.find(img => img.id === loan.imageId);
+            const translatedTitle = translations[loan.id as keyof typeof translations] || loan.title;
+            const translatedDescription = translations[(loan.id + 'desc') as keyof typeof translations] || loan.description;
+            
             return (
               <Card key={loan.id} className="overflow-hidden">
                 {image && (
@@ -51,12 +55,12 @@ export default function LoansPage() {
                 <CardHeader>
                   <div className="flex items-center gap-4">
                     <loan.icon className="w-8 h-8 text-primary" />
-                    <CardTitle className="font-headline">{loan.title}</CardTitle>
+                    <CardTitle className="font-headline">{translatedTitle}</CardTitle>
                   </div>
-                  <CardDescription className="pt-2">{loan.description}</CardDescription>
+                  <CardDescription className="pt-2">{translatedDescription}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Button className="w-full" onClick={() => handleApplyClick(loan)}>
+                  <Button className="w-full" onClick={() => handleApplyClick({ ...loan, title: translatedTitle })}>
                     {translations.applynow} <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </CardContent>
@@ -73,3 +77,5 @@ export default function LoansPage() {
     </>
   );
 }
+
+    

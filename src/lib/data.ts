@@ -1,6 +1,6 @@
 
 import type { LucideIcon } from 'lucide-react';
-import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User, Briefcase, HelpCircle, Building, Calendar, Bot, MessageSquarePlus } from 'lucide-react';
+import { Home as HomeIcon, HandCoins, Landmark, Files, LifeBuoy, Car, User, Briefcase, HelpCircle, Building, Calendar, Bot, MessageSquarePlus, Leaf } from 'lucide-react';
 
 export type NavLink = {
   href: string;
@@ -144,6 +144,13 @@ export const loanTypes: LoanType[] = [
     icon: Car,
     imageId: 'vehicle-loan',
   },
+  {
+    id: 'agriculture',
+    title: 'Agriculture Loan',
+    description: 'Support your farming needs, from equipment to crop financing.',
+    icon: Leaf,
+    imageId: 'agriculture-loan',
+  }
 ]
 
 export type ServiceRequest = {
@@ -270,3 +277,5 @@ export let branches: Branch[] = [
     ],
   },
 ];
+
+    

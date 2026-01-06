@@ -46,6 +46,8 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
     panCard: z.any().optional(),
     aadharCard: z.any().optional(),
     incomeProof: z.any().optional(),
+    landArea: z.string().optional(),
+    cropType: z.string().optional(),
   });
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -55,6 +57,8 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
       age: 60,
       loanAmount: 50000,
       panNumber: "",
+      landArea: "",
+      cropType: "",
     },
   });
 
@@ -71,6 +75,9 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
   if (!loanType) {
     return null;
   }
+  
+  const currentLoanType = loanTypes.find(l => translations[l.id as keyof typeof translations] === loanType.title);
+  const isAgricultureLoan = currentLoanType?.id === 'agriculture';
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -139,6 +146,36 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
                   </FormItem>
                 )}
               />
+              {isAgricultureLoan && (
+                <>
+                   <FormField
+                    control={form.control}
+                    name="landArea"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{translations.landarea}</FormLabel>
+                        <FormControl>
+                          <Input placeholder={translations.enterlandarea} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="cropType"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{translations.croptype}</FormLabel>
+                        <FormControl>
+                          <Input placeholder={translations.entercroptype} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </>
+              )}
             </div>
             <div className="space-y-6">
                  <FormField
@@ -193,3 +230,5 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
     </Dialog>
   );
 }
+
+    

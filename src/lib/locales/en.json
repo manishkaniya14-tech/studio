@@ -228,5 +228,13 @@
     "or": "OR",
     "voiceError": "Voice Error",
     "voiceErrorDesc": "Error",
-    "aiError": "AI Error"
+    "aiError": "AI Error",
+    "agricultureloan": "Agriculture Loan",
+    "agricultureloandesc": "Support your farming needs, from equipment to crop financing.",
+    "landarea": "Land Area (in acres)",
+    "enterlandarea": "Enter land area",
+    "croptype": "Crop Type",
+    "entercroptype": "e.g., Wheat, Rice"
 }
+
+    
