@@ -4,15 +4,15 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { FileText, Banknote, Landmark, Building, HelpCircle, User, Mic, MicOff } from "lucide-react";
 import { navLinks, adminRequests, type ServiceRequest } from "@/lib/data";
 import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
 import { Table, TableBody, TableCell, TableHeader, TableHead, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Tooltip, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { useVoice } from "@/context/voice-context";
 import { cn } from "@/lib/utils";
+import { Mic, MicOff } from "lucide-react";
 
 
 export default function HomePage() {
