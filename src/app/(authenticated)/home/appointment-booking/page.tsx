@@ -106,7 +106,7 @@ export default function AppointmentBookingPage() {
     addServiceRequest({
         citizenName: data.name,
         age: user.age, // Assuming a fixed age for now
-        service: `Appointment: ${finalReason?.substring(0, 20)}...`,
+        service: `Appointment: ${finalReason}`,
     });
     console.log("Appointment Booking data:", { ...data, reason: finalReason });
     toast({

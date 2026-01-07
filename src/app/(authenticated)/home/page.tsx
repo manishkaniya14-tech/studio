@@ -29,7 +29,7 @@ export default function HomePage() {
             setUserName(name);
             
             const userActivities = adminRequests
-                .filter(req => req.citizenName === name)
+                .filter(req => req.citizenName.toLowerCase() === name.toLowerCase())
                 .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                 .slice(0, 3);
             setRecentActivities(userActivities);
