@@ -87,7 +87,7 @@ export default function HomePage() {
             </div>
 
             <div className="space-y-4">
-                <h2 className="text-2xl font-bold font-headline">{translations.quickactions}</h2>
+                <h2 className="text-2xl font-bold font-headline text-foreground">{translations.quickactions}</h2>
                 <p className="text-muted-foreground">{translations.quickactionsdesc}</p>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                     {quickActions.map((action) => (
