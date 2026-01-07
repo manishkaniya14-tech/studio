@@ -8,7 +8,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
 import { answerFaq } from "@/ai/flows/answer-faqs-with-ai";
-import { textToSpeech } from "@/ai/flows/text-to-speech";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/language-context";
 import { useToast } from "@/hooks/use-toast";
@@ -35,10 +34,10 @@ export default function AiChatbot() {
   const { isListening: isGlobalListening, stopListening: stopGlobalListening } = useVoice();
   
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && messages.length === 0) {
       setMessages([{ role: "ai", content: translations.aichatbotwelcome }]);
     }
-  }, [isOpen, translations.aichatbotwelcome]);
+  }, [isOpen, translations.aichatbotwelcome, messages.length]);
 
 
   useEffect(() => {
@@ -60,16 +59,8 @@ export default function AiChatbot() {
       const faqResponse = await answerFaq(text);
       const aiText = faqResponse.answer;
       
-      const ttsResponse = await textToSpeech(aiText);
-      const audioUrl = ttsResponse.audio;
-
-      const aiMessage: Message = { role: "ai", content: aiText, audioUrl };
+      const aiMessage: Message = { role: "ai", content: aiText };
       setMessages((prev) => [...prev, aiMessage]);
-
-      if (audioRef.current && audioUrl) {
-          audioRef.current.src = audioUrl;
-          audioRef.current.play().catch(e => console.error("Audio playback failed:", e));
-      }
 
     } catch (error) {
       console.error("Error with AI Assistant:", error);
