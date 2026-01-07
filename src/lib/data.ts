@@ -243,8 +243,8 @@ export type Branch = {
 export let branches: Branch[] = [
   {
     id: 'branch-1',
-    name: 'Namma Seva - Putturu',
-    address: 'Putturu, Karnataka',
+    name: 'Namma Seva - Putturu Main',
+    address: 'Main Road, Putturu, Karnataka 574201',
     ifsc: 'NAMM0000001',
     phone: '080-12345678',
     busyHours: [
@@ -260,8 +260,8 @@ export let branches: Branch[] = [
   },
   {
     id: 'branch-2',
-    name: 'Namma Seva - Putturu',
-    address: 'Putturu, Karnataka',
+    name: 'Namma Seva - Putturu Town',
+    address: 'KSRTC Bus Stand Road, Putturu, Karnataka 574201',
     ifsc: 'NAMM0000002',
     phone: '080-87654321',
     busyHours: [
@@ -277,8 +277,8 @@ export let branches: Branch[] = [
   },
   {
     id: 'branch-3',
-    name: 'Namma Seva - Putturu',
-    address: 'Putturu, Karnataka',
+    name: 'Namma Seva - Darbe',
+    address: 'Darbe, Putturu, Karnataka 574202',
     ifsc: 'NAMM0000003',
     phone: '080-11223344',
     busyHours: [
@@ -294,8 +294,8 @@ export let branches: Branch[] = [
   },
     {
     id: 'branch-4',
-    name: 'Namma Seva - Putturu',
-    address: 'Putturu, Karnataka',
+    name: 'Namma Seva - Bolwar',
+    address: 'Bolwar, Putturu, Karnataka 574201',
     ifsc: 'NAMM0000004',
     phone: '080-55667788',
     busyHours: [
