@@ -7,13 +7,10 @@ import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 import { navigateAndInput } from "@/ai/flows/voice-navigation-and-input";
 import { textToSpeech } from "@/ai/flows/text-to-speech";
-import { speechToText } from '@/ai/flows/speech-to-text';
-import { convertWebmToDataURI } from '@/lib/audio-utils';
-
 
 interface VoiceContextType {
   isListening: boolean;
-  recognition: unknown; // In this version, we don't expose the recognition object directly
+  recognition: SpeechRecognition | null;
   toggleListening: () => void;
   stopListening: () => void;
 }
@@ -21,21 +18,27 @@ interface VoiceContextType {
 const VoiceContext = createContext<VoiceContextType | undefined>(undefined);
 
 let audio: HTMLAudioElement | null = null;
-let mediaRecorder: MediaRecorder | null = null;
-let audioChunks: Blob[] = [];
-
 
 export function VoiceProvider({ children }: { children: ReactNode }) {
   const [isListening, setIsListening] = useState(false);
+  const recognitionRef = useRef<SpeechRecognition | null>(null);
   const { language, translations } = useLanguage();
   const router = useRouter();
   const { toast } = useToast();
   
-  const streamRef = useRef<MediaStream | null>(null);
-
   useEffect(() => {
     if (typeof window !== 'undefined' && !audio) {
         audio = new Audio();
+    }
+
+    if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recognitionInstance = new SpeechRecognition();
+      recognitionInstance.continuous = false;
+      recognitionInstance.interimResults = false;
+      recognitionRef.current = recognitionInstance;
+    } else {
+        console.warn("Speech recognition not supported in this browser.");
     }
   }, []);
 
@@ -62,7 +65,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
         await speak(result.confirmationPrompt);
 
         if (result.action === 'navigate') {
-            const path = `/home/${result.target}`;
+            const path = result.target === 'home' ? '/home' : `/home/${result.target}`;
             router.push(path);
         } else if (result.action === 'unknown') {
             // The AI couldn't understand, the confirmation prompt will ask for clarification.
@@ -77,85 +80,75 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     }
   }, [language, router, speak, toast, translations]);
 
+  useEffect(() => {
+    const recognition = recognitionRef.current;
+    if (!recognition) return;
+
+    recognition.lang = language;
+    
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      processVoiceCommand(transcript);
+    };
+
+    recognition.onstart = () => {
+      setIsListening(true);
+      toast({ title: translations.listening, description: translations.speakcommand });
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
+    recognition.onerror = (event) => {
+      console.error("Speech recognition error", event.error);
+      setIsListening(false);
+      if (event.error !== 'no-speech' && event.error !== 'aborted') {
+        toast({
+            title: translations.voiceError,
+            description: `${translations.voiceErrorDesc}: ${event.error}.`,
+            variant: "destructive",
+        });
+      }
+    };
+  }, [language, toast, translations, processVoiceCommand]);
 
   const stopListening = useCallback(() => {
-    if (mediaRecorder && mediaRecorder.state === "recording") {
-      mediaRecorder.stop();
-    }
-    if(streamRef.current) {
-        streamRef.current.getTracks().forEach(track => track.stop());
-        streamRef.current = null;
+    const recognition = recognitionRef.current;
+    if (recognition) {
+        recognition.stop();
     }
     setIsListening(false);
   }, []);
 
-  const startListening = useCallback(async () => {
-    try {
-      if (streamRef.current) {
-        stopListening();
-      }
-
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      streamRef.current = stream;
-      mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
-      audioChunks = [];
-
-      mediaRecorder.ondataavailable = event => {
-        audioChunks.push(event.data);
-      };
-
-      mediaRecorder.onstart = () => {
-        setIsListening(true);
-        toast({ title: translations.listening, description: translations.speakcommand });
-      };
-
-      mediaRecorder.onstop = async () => {
-        setIsListening(false);
-        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
-        
-        if (audioBlob.size === 0) return;
-
-        const audioDataUri = await convertWebmToDataURI(audioBlob);
-
-        try {
-            const transcript = await speechToText({ audio: audioDataUri });
-            if (transcript) {
-                await processVoiceCommand(transcript);
-            }
-        } catch (error) {
-            console.error("Speech-to-text flow error:", error);
-            toast({ title: "Error", description: "Could not transcribe audio.", variant: "destructive" });
-        }
-      };
-
-      mediaRecorder.start();
-
-      // Stop listening after a timeout of inactivity
-      setTimeout(() => {
-        if (mediaRecorder?.state === "recording") {
-            mediaRecorder.stop();
-        }
-      }, 5000); // Stop after 5 seconds
-
-    } catch (error) {
-      console.error("Error starting listener:", error);
-      toast({ title: "Error", description: "Could not start microphone. Please check permissions.", variant: "destructive" });
-      setIsListening(false);
-    }
-  }, [stopListening, toast, translations, processVoiceCommand]);
-
   const toggleListening = useCallback(() => {
+    const recognition = recognitionRef.current;
+    if (!recognition) {
+        toast({ title: translations.notsupported, description: translations.voicenotsupported, variant: "destructive" });
+        return;
+    };
     if (isListening) {
-      stopListening();
+      recognition.stop();
     } else {
-      startListening();
+       try {
+        recognition.start();
+      } catch (error) {
+        console.error("Could not start recognition:", error);
+         if (error instanceof DOMException && error.name === 'NotAllowedError') {
+          toast({
+            title: "Microphone Access Denied",
+            description: "Please allow microphone access in your browser settings.",
+            variant: "destructive"
+          });
+        }
+      }
     }
-  }, [isListening, startListening, stopListening]);
+  }, [isListening, toast, translations]);
 
 
   const value = {
     isListening,
-    recognition: null, // We no longer expose the recognition object
+    recognition: recognitionRef.current,
     toggleListening,
     stopListening
   };
