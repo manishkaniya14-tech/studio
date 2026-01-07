@@ -26,7 +26,8 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
-import { loanTypes, LoanType } from "@/lib/data";
+import { loanTypes, LoanType, addServiceRequest } from "@/lib/data";
+import { useEffect } from "react";
 
 interface LoanApplicationModalProps {
   loanTypeId: string | undefined;
@@ -71,11 +72,28 @@ export default function LoanApplicationModal({ loanTypeId, isOpen, onClose }: Lo
     },
   });
 
+  useEffect(() => {
+    const storedEmail = localStorage.getItem('userEmail');
+    if (storedEmail) {
+      const name = storedEmail.split('@')[0] || "Citizen";
+      form.setValue('fullName', name);
+    }
+  }, [isOpen, form.setValue]);
+
+
   function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!loanType) return;
+    
+    addServiceRequest({
+        citizenName: values.fullName,
+        age: values.age,
+        service: `Loan Application: ${loanType.title}`,
+    });
+
     console.log(values);
     toast({
       title: translations.applicationsubmitted,
-      description: translations.applicationsubmitteddesc.replace('{schemeTitle}', loanType?.title || ''),
+      description: translations.applicationsubmitteddesc.replace('{schemeTitle}', loanType.title),
     });
     form.reset();
     onClose();

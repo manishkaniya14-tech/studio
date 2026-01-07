@@ -17,11 +17,12 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { schemes } from "@/lib/data";
+import { schemes, addServiceRequest } from "@/lib/data";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function SchemeApplicationPage() {
   const router = useRouter();
@@ -29,6 +30,14 @@ export default function SchemeApplicationPage() {
   const { toast } = useToast();
   const { translations } = useLanguage();
   const scheme = schemes.find(s => s.id === params.id);
+  const [userName, setUserName] = useState("Citizen");
+
+  useEffect(() => {
+    const storedEmail = localStorage.getItem('userEmail');
+    if (storedEmail) {
+      setUserName(storedEmail.split('@')[0] || "Citizen");
+    }
+  }, []);
 
   const formSchema = z.object({
     fullName: z.string().min(2, translations.fullnameerror),
@@ -47,13 +56,25 @@ export default function SchemeApplicationPage() {
     },
   });
 
+   useEffect(() => {
+    if (userName && userName !== "Citizen") {
+      form.setValue('fullName', userName);
+    }
+  }, [userName, form.setValue]);
+
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    if (!scheme) return;
+    addServiceRequest({
+      citizenName: values.fullName,
+      age: values.age,
+      service: `Scheme Application: ${scheme.title}`,
+    });
+
     toast({
       title: translations.applicationsubmitted,
-      description: translations.applicationsubmitteddesc.replace('{schemeTitle}', scheme?.title || ''),
+      description: translations.applicationsubmitteddesc.replace('{schemeTitle}', scheme.title),
     });
-    router.push("/home/schemes");
+    router.push("/home");
   }
 
   if (!scheme) {
@@ -63,9 +84,9 @@ export default function SchemeApplicationPage() {
   return (
     <Card>
       <CardHeader>
-        <Link href={`/home/schemes/${params.id}`} passHref>
+        <Link href={`/home/schemes`} passHref>
             <Button variant="ghost" size="sm" className="w-fit mb-4">
-                <ArrowLeft className="mr-2 h-4 w-4"/> {translations.backtoschemedetails}
+                <ArrowLeft className="mr-2 h-4 w-4"/> {translations.backtoschemes}
             </Button>
         </Link>
         <div>

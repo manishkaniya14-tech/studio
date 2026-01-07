@@ -5,44 +5,46 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { FileText, Banknote, Landmark, Building, HelpCircle, User, Mic, MicOff } from "lucide-react";
-import { navLinks } from "@/lib/data";
+import { navLinks, adminRequests, type ServiceRequest } from "@/lib/data";
 import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
 import { Table, TableBody, TableCell, TableHeader, TableHead, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useVoice } from "@/context/voice-context";
 import { cn } from "@/lib/utils";
 
-type Activity = {
-  id: string;
-  description: string;
-  date: string;
-  status: 'Completed' | 'Pending' | 'Rejected';
-};
-
-const recentActivities: Activity[] = [
-    { id: '1', description: 'Personal Loan Application', date: '2 days ago', status: 'Pending' },
-    { id: '2', description: 'Service Request: New Passbook', date: '5 days ago', status: 'Completed' },
-    { id: '3', description: 'Scheme Application: PMVVY', date: '1 week ago', status: 'Completed' },
-];
 
 export default function HomePage() {
     const { translations, language } = useLanguage();
     const [userName, setUserName] = useState("Citizen");
+    const [recentActivities, setRecentActivities] = useState<ServiceRequest[]>([]);
     const { isListening, toggleListening, recognition } = useVoice();
 
 
     useEffect(() => {
         const storedEmail = localStorage.getItem('userEmail');
         if (storedEmail) {
-            setUserName(storedEmail.split('@')[0] || "Citizen");
+            const name = storedEmail.split('@')[0] || "Citizen";
+            setUserName(name);
+            
+            const userActivities = adminRequests
+                .filter(req => req.citizenName === name)
+                .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+                .slice(0, 3);
+            setRecentActivities(userActivities);
+        } else {
+            // Default view if no user is logged in or name not found
+             const genericActivities = adminRequests
+                .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+                .slice(0, 3);
+            setRecentActivities(genericActivities);
         }
     }, []);
 
-    const getStatusVariant = (status: Activity['status']) => {
+    const getStatusVariant = (status: ServiceRequest['status']) => {
         switch (status) {
-            case 'Completed': return 'default';
+            case 'Approved': return 'default';
             case 'Pending': return 'secondary';
             case 'Rejected': return 'destructive';
             default: return 'outline';
@@ -55,14 +57,14 @@ export default function HomePage() {
 
     return (
         <div className="container mx-auto p-0 space-y-8">
-            <div className="flex justify-between items-center">
-                <div>
+            <div className="flex justify-between items-start md:items-center gap-4">
+                <div className="flex-1">
                     <h1 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
                         {translations.welcomecitizen.replace('Citizen', userName)}
                     </h1>
                     <p className="text-lg text-muted-foreground">{translations.howcanweassist}</p>
                 </div>
-                <TooltipProvider>
+                 <TooltipProvider>
                     <Tooltip>
                         <TooltipTrigger asChild>
                             <Button
@@ -103,7 +105,7 @@ export default function HomePage() {
 
              <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline">{translations.recentactivity}</CardTitle>
+                    <CardTitle className="font-headline text-foreground">{translations.recentactivity}</CardTitle>
                     <CardDescription>{translations.recentactivitydesc}</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -116,16 +118,23 @@ export default function HomePage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {recentActivities.map((activity) => (
-                                <TableRow key={activity.id}>
-                                    <TableCell className="font-medium">{activity.description}</TableCell>
-
-                                    <TableCell>{activity.date}</TableCell>
-                                    <TableCell className="text-right">
-                                        <Badge variant={getStatusVariant(activity.status)}>{activity.status}</Badge>
+                             {recentActivities.length > 0 ? (
+                                recentActivities.map((activity) => (
+                                    <TableRow key={activity.id}>
+                                        <TableCell className="font-medium">{activity.service}</TableCell>
+                                        <TableCell>{new Date(activity.date).toLocaleDateString()}</TableCell>
+                                        <TableCell className="text-right">
+                                            <Badge variant={getStatusVariant(activity.status)}>{activity.status}</Badge>
+                                        </TableCell>
+                                    </TableRow>
+                                ))
+                            ) : (
+                                <TableRow>
+                                    <TableCell colSpan={3} className="text-center text-muted-foreground">
+                                        No recent activity to display.
                                     </TableCell>
                                 </TableRow>
-                            ))}
+                            )}
                         </TableBody>
                     </Table>
                 </CardContent>
