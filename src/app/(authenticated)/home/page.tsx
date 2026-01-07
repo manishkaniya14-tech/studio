@@ -40,24 +40,6 @@ export default function HomePage() {
         }
     }, []);
 
-    useEffect(() => {
-        if ('speechSynthesis' in window) {
-            const message = new SpeechSynthesisUtterance(translations.welcomevoice);
-            const langMap: Record<string, string> = {
-                en: 'en-US',
-                hi: 'hi-IN',
-                kn: 'kn-IN',
-                tulu: 'en-IN', // Tulu is not widely supported, fallback to Indian English
-            };
-            message.lang = langMap[language] || 'en-US';
-            
-            // A slight delay can help ensure the voice is ready
-            setTimeout(() => {
-                window.speechSynthesis.speak(message);
-            }, 100);
-        }
-    }, [language, translations.welcomevoice]);
-    
     const getStatusVariant = (status: Activity['status']) => {
         switch (status) {
             case 'Completed': return 'default';

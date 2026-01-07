@@ -1,7 +1,7 @@
 
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode, useCallback, useRef } from 'react';
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
@@ -26,17 +26,17 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { toast } = useToast();
   
-  const [recognition, setRecognition] = useState<SpeechRecognition | null>(null);
+  const recognitionRef = useRef<SpeechRecognition | null>(null);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && !recognitionRef.current) {
         audio = new Audio();
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (SpeechRecognition) {
             const recognitionInstance = new SpeechRecognition();
             recognitionInstance.continuous = true; 
             recognitionInstance.interimResults = false;
-            setRecognition(recognitionInstance);
+            recognitionRef.current = recognitionInstance;
         } else {
             console.warn("Speech Recognition not supported by this browser.");
         }
@@ -56,6 +56,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    const recognition = recognitionRef.current;
     if (!recognition) return;
 
     recognition.lang = language;
@@ -127,17 +128,19 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
             toast({ title: translations.aiError, description: errorMessage, variant: "destructive" });
         }
     };
-  }, [recognition, language, router, toast, translations, speak]);
+  }, [language, router, toast, translations, speak]);
   
   const stopListening = useCallback(() => {
+    const recognition = recognitionRef.current;
     if (recognition) {
       listeningShouldBeOn = false;
       recognition.stop();
     }
-  }, [recognition]);
+  }, []);
 
 
   const toggleListening = useCallback(() => {
+    const recognition = recognitionRef.current;
     if (!recognition) {
         toast({ title: translations.notsupported, description: translations.voicenotsupported, variant: "destructive" });
         return;
@@ -154,12 +157,12 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
           listeningShouldBeOn = false;
       }
     }
-  }, [recognition, isListening, toast, translations, stopListening]);
+  }, [isListening, toast, translations, stopListening]);
 
 
   const value = {
     isListening,
-    recognition,
+    recognition: recognitionRef.current,
     toggleListening,
     stopListening
   };
