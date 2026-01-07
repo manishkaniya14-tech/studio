@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 import { navigateAndInput } from "@/ai/flows/voice-navigation-and-input";
+import { textToSpeech } from "@/ai/flows/text-to-speech";
 
 interface VoiceContextType {
   isListening: boolean;
@@ -17,6 +18,7 @@ interface VoiceContextType {
 const VoiceContext = createContext<VoiceContextType | undefined>(undefined);
 
 let listeningShouldBeOn = false;
+let audio: HTMLAudioElement | null = null;
 
 export function VoiceProvider({ children }: { children: ReactNode }) {
   const [isListening, setIsListening] = useState(false);
@@ -27,14 +29,29 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const [recognition, setRecognition] = useState<SpeechRecognition | null>(null);
 
   useEffect(() => {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRecognition) {
-      const recognitionInstance = new SpeechRecognition();
-      recognitionInstance.continuous = true; 
-      recognitionInstance.interimResults = false;
-      setRecognition(recognitionInstance);
-    } else {
-      console.warn("Speech Recognition not supported by this browser.");
+    if (typeof window !== 'undefined') {
+        audio = new Audio();
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+            const recognitionInstance = new SpeechRecognition();
+            recognitionInstance.continuous = true; 
+            recognitionInstance.interimResults = false;
+            setRecognition(recognitionInstance);
+        } else {
+            console.warn("Speech Recognition not supported by this browser.");
+        }
+    }
+  }, []);
+
+  const speak = useCallback(async (text: string) => {
+    try {
+      const { audio: audioDataUri } = await textToSpeech(text);
+      if (audio && audioDataUri) {
+        audio.src = audioDataUri;
+        audio.play().catch(e => console.error("Audio playback failed:", e));
+      }
+    } catch (error) {
+      console.error("TTS flow error:", error);
     }
   }, []);
 
@@ -42,6 +59,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     if (!recognition) return;
 
     recognition.lang = language;
+
     recognition.onstart = () => {
       setIsListening(true);
       toast({ title: translations.listening, description: translations.speakcommand });
@@ -82,46 +100,41 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
             }
         }
         
-        if (finalTranscript.trim() === '') return;
+        const voiceCommand = finalTranscript.trim();
+        if (voiceCommand === '') return;
         
-      const voiceCommand = finalTranscript.trim();
-      toast({ title: translations.processing, description: `${translations.heard}: "${voiceCommand}"` });
+        toast({ title: translations.processing, description: `${translations.heard}: "${voiceCommand}"` });
       
-      try {
-        const result = await navigateAndInput({ voiceCommand, language });
-        toast({ title: translations.actionconfirmed, description: result.confirmationPrompt });
+        try {
+            const result = await navigateAndInput({ voiceCommand, language });
+            
+            // Speak the confirmation prompt first
+            await speak(result.confirmationPrompt);
 
-        if (result.action === 'navigate') {
-          const targetMap: { [key: string]: string } = {
-            'home': '/home',
-            'loans': '/home/loans',
-            'payments': '/home/payments',
-            'schemes': '/home/schemes',
-            'support': '/home/support',
-          };
-          const path = targetMap[result.target.toLowerCase()];
-          if (path) {
-            router.push(path);
-          } else {
-             toast({ title: translations.navigationfailed, description: `${translations.couldnotfindpage}: ${result.target}`, variant: "destructive" });
-          }
-        } else if (result.action === 'input') {
-           toast({ title: translations.inputreceived, description: `${translations.target}: ${result.target}, ${translations.data}: ${result.data}` });
+            if (result.action === 'navigate') {
+                const path = `/home/${result.target}`;
+                router.push(path);
+            } else if (result.action === 'unknown') {
+                // The AI couldn't understand, the confirmation prompt will ask for clarification.
+            } else if (result.action === 'input') {
+                // This can be expanded later
+                toast({ title: translations.inputreceived, description: `${translations.target}: ${result.target}, ${translations.data}: ${result.data}` });
+            }
+        } catch (error) {
+            console.error(translations.aiflowerror, error);
+            const errorMessage = translations.couldnotprocess;
+            await speak(errorMessage);
+            toast({ title: translations.aiError, description: errorMessage, variant: "destructive" });
         }
-      } catch (error) {
-        console.error(translations.aiflowerror, error);
-        toast({ title: translations.aiError, description: translations.couldnotprocess, variant: "destructive" });
-      }
     };
-  }, [recognition, language, router, toast, translations]);
+  }, [recognition, language, router, toast, translations, speak]);
   
   const stopListening = useCallback(() => {
-    if (recognition && isListening) {
+    if (recognition) {
       listeningShouldBeOn = false;
       recognition.stop();
-      setIsListening(false);
     }
-  }, [recognition, isListening]);
+  }, [recognition]);
 
 
   const toggleListening = useCallback(() => {
@@ -129,9 +142,9 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
         toast({ title: translations.notsupported, description: translations.voicenotsupported, variant: "destructive" });
         return;
     };
+
     if (isListening) {
-      listeningShouldBeOn = false;
-      recognition.stop();
+      stopListening();
     } else {
       try {
         listeningShouldBeOn = true;
@@ -141,7 +154,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
           listeningShouldBeOn = false;
       }
     }
-  }, [recognition, isListening, toast, translations]);
+  }, [recognition, isListening, toast, translations, stopListening]);
 
 
   const value = {

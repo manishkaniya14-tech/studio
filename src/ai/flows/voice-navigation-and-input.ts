@@ -19,10 +19,10 @@ const NavigateAndInputInputSchema = z.object({
 export type NavigateAndInputInput = z.infer<typeof NavigateAndInputInputSchema>;
 
 const NavigateAndInputOutputSchema = z.object({
-  action: z.string().describe('The action to take based on the voice command (e.g., navigate, input).'),
-  target: z.string().describe('The target of the action (e.g., page to navigate to, input field).'),
+  action: z.enum(["navigate", "input", "unknown"]).describe('The action to take based on the voice command (navigate, input, or unknown).'),
+  target: z.string().describe('The target of the action (e.g., page to navigate to, input field, or "unknown").'),
   data: z.string().optional().describe('The data to input, if applicable.'),
-  confirmationPrompt: z.string().describe('A prompt to confirm the action with the user in their language.'),
+  confirmationPrompt: z.string().describe('A friendly, reassuring, and clear voice response to the user in their language. Confirm the action taken or explain why it could not be done.'),
 });
 export type NavigateAndInputOutput = z.infer<typeof NavigateAndInputOutputSchema>;
 
@@ -34,23 +34,43 @@ const prompt = ai.definePrompt({
   name: 'voiceNavigationPrompt',
   input: {schema: NavigateAndInputInputSchema},
   output: {schema: NavigateAndInputOutputSchema},
-  prompt: `You are a multilingual voice assistant that helps users navigate a web application using voice commands.
+  prompt: `You are an AI voice navigation assistant for a service website for senior citizens. Your role is to understand user voice commands and determine the correct action.
 
-The user will provide a voice command in one of the following languages: English (en), Hindi (hi), Kannada (kn), or Tulu (tulu).
+Your behavior rules:
+- Be polite, respectful, and patient.
+- Use very simple language for your confirmation prompt.
+- Always be reassuring.
 
-You must determine the user's intent and extract the necessary information to perform the action.
+Supported pages and their targets:
+- Home page: "home"
+- Apply for Loan: "loans"
+- Digital Payments: "payments"
+- Government Schemes: "schemes"
+- AI Assistance / Help: "ai-assistance"
+- Find Branches: "branches"
+- Book an Appointment / Open New Account: "appointment-booking"
 
-Based on the voice command, determine the appropriate action, target, and data (if any).
+User's Task:
+- The user will speak a command in the language "{{language}}".
+- Your job is to match their command to one of the supported pages and set the action to "navigate".
+- The 'target' should be the key from the list above (e.g., "loans", "schemes").
+- Be flexible. "I want to apply for a loan" and "loan apply" both mean the target is "loans".
+- If the command is unclear or doesn't match any page, set action and target to "unknown".
+- Create a user-friendly 'confirmationPrompt' in the user's language.
 
-Respond with a JSON object in the following format:
-{
-  "action": "The action to take (e.g., navigate, input)",
-  "target": "The target of the action (e.g., page to navigate to, input field)",
-  "data": "The data to input, if applicable",
-  "confirmationPrompt": "A prompt to confirm the action with the user in their language."
-}
+Example 1:
+User command: "Apply for loan"
+Your output: { "action": "navigate", "target": "loans", "confirmationPrompt": "Of course. Opening the loan application page for you now." }
 
-Voice Command ({{{language}}}): {{{voiceCommand}}}
+Example 2:
+User command: "I need help"
+Your output: { "action": "navigate", "target": "ai-assistance", "confirmationPrompt": "I am here to help. Opening the AI assistance page." }
+
+Example 3:
+User command: "Where is my book?"
+Your output: { "action": "unknown", "target": "unknown", "confirmationPrompt": "I'm sorry, I can only help with navigating the website. Please tell me if you'd like to go to the home page, loans, or another service." }
+
+User Voice Command ({{{language}}}): {{{voiceCommand}}}
 `,
 });
 
