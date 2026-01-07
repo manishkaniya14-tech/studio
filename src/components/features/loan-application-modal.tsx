@@ -29,14 +29,15 @@ import { useLanguage } from "@/context/language-context";
 import { loanTypes, LoanType } from "@/lib/data";
 
 interface LoanApplicationModalProps {
-  loanType: LoanType | undefined;
+  loanTypeId: string | undefined;
   isOpen: boolean;
   onClose: () => void;
 }
 
-export default function LoanApplicationModal({ loanType, isOpen, onClose }: LoanApplicationModalProps) {
+export default function LoanApplicationModal({ loanTypeId, isOpen, onClose }: LoanApplicationModalProps) {
   const { toast } = useToast();
   const { translations } = useLanguage();
+  const loanType = loanTypes.find(lt => lt.id === loanTypeId);
 
   const formSchema = z.object({
     fullName: z.string().min(2, translations.fullnameerror),
@@ -88,13 +89,15 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
   const isEducationLoan = loanType?.id === 'education';
   const isBusinessLoan = loanType?.id === 'business';
   const translatedTitle = translations[loanType.id as keyof typeof translations] || loanType.title;
+  const LoanIcon = loanType.icon;
+
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[625px]">
         <DialogHeader>
           <div className="flex items-center gap-4">
-              <loanType.icon className="w-8 h-8 text-primary"/>
+              <LoanIcon className="w-8 h-8 text-primary"/>
               <div>
                   <DialogTitle className="text-2xl font-headline">{translations.applyfor} {translatedTitle}</DialogTitle>
                   <DialogDescription>{translations.loanformdescription}</DialogDescription>
@@ -300,5 +303,3 @@ export default function LoanApplicationModal({ loanType, isOpen, onClose }: Loan
     </Dialog>
   );
 }
-
-    

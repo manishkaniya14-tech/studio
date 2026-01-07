@@ -16,17 +16,17 @@ import Link from "next/link";
 export default function LoansPage() {
   const router = useRouter();
   const { translations } = useLanguage();
-  const [selectedLoan, setSelectedLoan] = useState<LoanType | undefined>(undefined);
+  const [selectedLoanId, setSelectedLoanId] = useState<string | undefined>(undefined);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleApplyClick = (loan: LoanType) => {
-    setSelectedLoan(loan);
+    setSelectedLoanId(loan.id);
     setIsModalOpen(true);
   };
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
-    setSelectedLoan(undefined);
+    setSelectedLoanId(undefined);
   };
 
   return (
@@ -78,7 +78,7 @@ export default function LoansPage() {
         </div>
       </div>
       <LoanApplicationModal
-        loanType={selectedLoan}
+        loanTypeId={selectedLoanId}
         isOpen={isModalOpen}
         onClose={handleCloseModal}
       />
