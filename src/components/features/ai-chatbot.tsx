@@ -23,9 +23,7 @@ type Message = {
 export default function AiChatbot() {
   const { language, translations } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    { role: "ai", content: translations.aichatbotwelcome },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isChatbotListening, setIsChatbotListening] = useState(false);
@@ -35,6 +33,13 @@ export default function AiChatbot() {
   const { toast } = useToast();
 
   const { isListening: isGlobalListening, stopListening: stopGlobalListening } = useVoice();
+  
+  useEffect(() => {
+    if (isOpen) {
+      setMessages([{ role: "ai", content: translations.aichatbotwelcome }]);
+    }
+  }, [isOpen, translations.aichatbotwelcome]);
+
 
   useEffect(() => {
     // When the chatbot is open, ensure the global listener is off.
