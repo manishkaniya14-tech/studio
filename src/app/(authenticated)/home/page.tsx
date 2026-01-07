@@ -4,13 +4,15 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ArrowRight, FileText, Banknote, Landmark, Building, HelpCircle, User } from "lucide-react";
+import { ArrowRight, FileText, Banknote, Landmark, Building, HelpCircle, User, Mic, MicOff } from "lucide-react";
 import { navLinks } from "@/lib/data";
 import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
 import { Table, TableBody, TableCell, TableHeader, TableHead, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { useVoice } from "@/context/voice-context";
+import { cn } from "@/lib/utils";
 
 type Activity = {
   id: string;
@@ -28,6 +30,8 @@ const recentActivities: Activity[] = [
 export default function HomePage() {
     const { translations, language } = useLanguage();
     const [userName, setUserName] = useState("Citizen");
+    const { isListening, toggleListening, recognition } = useVoice();
+
 
     useEffect(() => {
         const storedEmail = localStorage.getItem('userEmail');
@@ -69,11 +73,33 @@ export default function HomePage() {
 
     return (
         <div className="container mx-auto p-0 space-y-8">
-            <div>
-                <h1 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
-                    {translations.welcomecitizen.replace('Citizen', userName)}
-                </h1>
-                <p className="text-lg text-muted-foreground">{translations.howcanweassist}</p>
+            <div className="flex justify-between items-start">
+                <div>
+                    <h1 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
+                        {translations.welcomecitizen.replace('Citizen', userName)}
+                    </h1>
+                    <p className="text-lg text-muted-foreground">{translations.howcanweassist}</p>
+                </div>
+                 <Card className="w-auto">
+                    <CardContent className="p-4 flex flex-col items-center gap-2">
+                        <Button
+                            onClick={toggleListening}
+                            size="icon"
+                            variant="outline"
+                            className={cn(
+                            "h-14 w-14 rounded-full transition-colors duration-300",
+                            isListening ? "bg-destructive/20 text-destructive hover:bg-destructive/30 border-destructive" : "text-primary hover:bg-primary/10",
+                            !recognition && "cursor-not-allowed opacity-50"
+                            )}
+                            disabled={!recognition}
+                        >
+                            {isListening ? <MicOff className="h-7 w-7" /> : <Mic className="h-7 w-7" />}
+                        </Button>
+                        <p className="text-sm text-muted-foreground text-center">
+                            {isListening ? translations.listening : translations.clickmic}
+                        </p>
+                    </CardContent>
+                </Card>
             </div>
 
             <div className="space-y-4">

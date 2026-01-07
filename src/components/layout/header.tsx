@@ -11,21 +11,16 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Languages, Mic, MicOff } from "lucide-react";
+import { Languages } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 import type { Language } from "@/context/language-context";
 import { ThemeToggle } from "@/components/features/theme-toggle";
-import { useVoice } from "@/context/voice-context";
-import { cn } from "@/lib/utils";
-
 
 export function Header({ pageTitle }: { pageTitle?: string }) {
   const pathname = usePathname();
   const { setLanguage, translations, languageMap } = useLanguage();
   const { toast } = useToast();
-  const { isListening, toggleListening, recognition } = useVoice();
-
 
   const handleLanguageChange = (lang: Language) => {
     setLanguage(lang);
@@ -70,20 +65,6 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
-
-       <Button
-        onClick={toggleListening}
-        size="icon"
-        variant="ghost"
-        className={cn(
-          "h-10 w-10 transition-colors duration-300",
-          isListening ? "bg-destructive/20 text-destructive hover:bg-destructive/30" : "text-muted-foreground hover:text-foreground"
-        )}
-        disabled={!recognition}
-      >
-        {isListening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
-        <span className="sr-only">{isListening ? translations.stoplistening : translations.startvoicecommand}</span>
-      </Button>
 
     </header>
   );
