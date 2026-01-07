@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/header";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
+import AiChatbot from "@/components/features/ai-chatbot";
 
 export default function AuthenticatedLayout({
   children,
@@ -21,6 +22,7 @@ export default function AuthenticatedLayout({
           </main>
         </div>
         <Toaster />
+        <AiChatbot />
       </div>
     </SidebarProvider>
   );
