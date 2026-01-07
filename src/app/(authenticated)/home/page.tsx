@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ArrowRight, FileText, Banknote, Landmark, Building, HelpCircle, User, Mic, MicOff } from "lucide-react";
+import { FileText, Banknote, Landmark, Building, HelpCircle, User, Mic, MicOff } from "lucide-react";
 import { navLinks } from "@/lib/data";
 import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
@@ -73,33 +73,35 @@ export default function HomePage() {
 
     return (
         <div className="container mx-auto p-0 space-y-8">
-            <div className="flex justify-between items-start">
+            <div className="flex justify-between items-center">
                 <div>
                     <h1 className="text-3xl md:text-4xl font-bold font-headline text-foreground">
                         {translations.welcomecitizen.replace('Citizen', userName)}
                     </h1>
                     <p className="text-lg text-muted-foreground">{translations.howcanweassist}</p>
                 </div>
-                 <Card className="w-auto">
-                    <CardContent className="p-4 flex flex-col items-center gap-2">
-                        <Button
-                            onClick={toggleListening}
-                            size="icon"
-                            variant="outline"
-                            className={cn(
-                            "h-14 w-14 rounded-full transition-colors duration-300",
-                            isListening ? "bg-destructive/20 text-destructive hover:bg-destructive/30 border-destructive" : "text-primary hover:bg-primary/10",
-                            !recognition && "cursor-not-allowed opacity-50"
-                            )}
-                            disabled={!recognition}
-                        >
-                            {isListening ? <MicOff className="h-7 w-7" /> : <Mic className="h-7 w-7" />}
-                        </Button>
-                        <p className="text-sm text-muted-foreground text-center">
-                            {isListening ? translations.listening : translations.clickmic}
-                        </p>
-                    </CardContent>
-                </Card>
+                <TooltipProvider>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <Button
+                                onClick={toggleListening}
+                                size="icon"
+                                variant={isListening ? "destructive" : "default"}
+                                className={cn(
+                                "h-16 w-16 rounded-full transition-colors duration-300 shadow-lg",
+                                !recognition && "cursor-not-allowed opacity-50"
+                                )}
+                                disabled={!recognition}
+                                aria-label={isListening ? "Stop listening" : "Start voice command"}
+                            >
+                                {isListening ? <MicOff className="h-8 w-8" /> : <Mic className="h-8 w-8" />}
+                            </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>{isListening ? translations.listening : translations.clickmic}</p>
+                        </TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
             </div>
 
             <div className="space-y-4">
