@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import ServiceRequestsTable from "@/components/features/service-requests-table";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { LogOut, Building, ArrowLeft } from "lucide-react";
+import { LogOut, Building, ArrowLeft, Files } from "lucide-react";
 import FeedbackTable from "@/components/features/feedback-table";
 import { useLanguage } from "@/context/language-context";
 
@@ -22,6 +22,12 @@ export default function AdminDashboardPage() {
               {translations.backtohome_admin}
             </Button>
           </Link>
+          <Link href="/admin/dashboard/applications">
+              <Button variant="outline">
+                  <Files className="mr-2 h-4 w-4"/>
+                  View Applications
+              </Button>
+          </Link>
           <Link href="/admin/dashboard/branches">
               <Button variant="outline">
                   <Building className="mr-2 h-4 w-4"/>
@@ -37,6 +43,19 @@ export default function AdminDashboardPage() {
         </div>
       </header>
       <main className="p-4 sm:p-6 space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Application Management</CardTitle>
+             <CardDescription>
+              Review and manage loan and scheme applications.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/admin/dashboard/applications">
+                <Button>View All Applications</Button>
+            </Link>
+          </CardContent>
+        </Card>
         <Card>
           <CardHeader>
             <CardTitle>{translations.servicerequests}</CardTitle>

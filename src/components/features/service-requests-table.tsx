@@ -32,9 +32,8 @@ export default function ServiceRequestsTable() {
   const [requests, setRequests] = React.useState<ServiceRequest[]>([]);
 
   React.useEffect(() => {
-    // Filter for appointments or general service requests, then sort by age.
     const filteredAndSortedRequests = [...adminRequests]
-        .filter(request => request.service.startsWith('Appointment:') || request.service.length > 20) // Heuristic to identify service requests vs loan/scheme applications
+        .filter(request => request.service.startsWith('Appointment:') || request.service.length > 20 && (!request.service.startsWith("Loan Application:") && !request.service.startsWith("Scheme Application:"))) 
         .sort((a, b) => b.age - a.age);
     setRequests(filteredAndSortedRequests);
   }, []);
