@@ -243,8 +243,8 @@ export type Branch = {
 export let branches: Branch[] = [
   {
     id: 'branch-1',
-    name: 'Namma Seva - Koramangala',
-    address: '123, 1st Main, 5th Block, Koramangala, Bengaluru, Karnataka 560095',
+    name: 'Namma Seva - Putturu',
+    address: 'Putturu, Karnataka',
     ifsc: 'NAMM0000001',
     phone: '080-12345678',
     busyHours: [
@@ -260,8 +260,8 @@ export let branches: Branch[] = [
   },
   {
     id: 'branch-2',
-    name: 'Namma Seva - Indiranagar',
-    address: '456, 12th Main, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560038',
+    name: 'Namma Seva - Putturu',
+    address: 'Putturu, Karnataka',
     ifsc: 'NAMM0000002',
     phone: '080-87654321',
     busyHours: [
@@ -277,8 +277,8 @@ export let branches: Branch[] = [
   },
   {
     id: 'branch-3',
-    name: 'Namma Seva - Jayanagar',
-    address: '789, 11th Main, 4th Block, Jayanagar, Bengaluru, Karnataka 560011',
+    name: 'Namma Seva - Putturu',
+    address: 'Putturu, Karnataka',
     ifsc: 'NAMM0000003',
     phone: '080-11223344',
     busyHours: [
@@ -294,8 +294,8 @@ export let branches: Branch[] = [
   },
     {
     id: 'branch-4',
-    name: 'Namma Seva - Malleshwaram',
-    address: '101, Sampige Road, Malleshwaram, Bengaluru, Karnataka 560003',
+    name: 'Namma Seva - Putturu',
+    address: 'Putturu, Karnataka',
     ifsc: 'NAMM0000004',
     phone: '080-55667788',
     busyHours: [
@@ -312,4 +312,6 @@ export let branches: Branch[] = [
 ];
 
     
+    
+
     
