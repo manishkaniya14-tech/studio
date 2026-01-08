@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { navLinks, adminRequests, type ServiceRequest } from "@/lib/data";
@@ -13,6 +13,7 @@ import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@/comp
 import { useVoice } from "@/context/voice-context";
 import { cn } from "@/lib/utils";
 import { Mic, MicOff } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 
 export default function HomePage() {
@@ -20,27 +21,24 @@ export default function HomePage() {
     const [userName, setUserName] = useState("Citizen");
     const [recentActivities, setRecentActivities] = useState<ServiceRequest[]>([]);
     const { isListening, toggleListening, recognition } = useVoice();
+    const pathname = usePathname();
 
+
+    const fetchActivities = useCallback(() => {
+        const storedEmail = localStorage.getItem('userEmail');
+        const name = storedEmail ? storedEmail.split('@')[0] || "Citizen" : "Citizen";
+        setUserName(name);
+
+        const userActivities = adminRequests
+            .filter(req => req.citizenName.toLowerCase() === name.toLowerCase())
+            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+            .slice(0, 3);
+        setRecentActivities(userActivities);
+    }, []);
 
     useEffect(() => {
-        const storedEmail = localStorage.getItem('userEmail');
-        if (storedEmail) {
-            const name = storedEmail.split('@')[0] || "Citizen";
-            setUserName(name);
-            
-            const userActivities = adminRequests
-                .filter(req => req.citizenName.toLowerCase() === name.toLowerCase())
-                .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-                .slice(0, 3);
-            setRecentActivities(userActivities);
-        } else {
-            // Default view if no user is logged in or name not found
-             const genericActivities = adminRequests
-                .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-                .slice(0, 3);
-            setRecentActivities(genericActivities);
-        }
-    }, []);
+        fetchActivities();
+    }, [pathname, fetchActivities]);
 
     const getStatusVariant = (status: ServiceRequest['status']) => {
         switch (status) {
