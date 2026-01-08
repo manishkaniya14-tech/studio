@@ -24,12 +24,15 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { adminRequests, type ServiceRequest } from "@/lib/data";
-import { Trash2 } from "lucide-react";
+import { Trash2, Check, X, Clock } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export default function ServiceRequestsTable() {
   const { translations } = useLanguage();
   const [requests, setRequests] = React.useState<ServiceRequest[]>([]);
+  const [_, setForceRender] = React.useState(0);
+
 
   React.useEffect(() => {
     const filteredAndSortedRequests = [...adminRequests]
@@ -39,9 +42,21 @@ export default function ServiceRequestsTable() {
   }, []);
 
   const handleRemove = (requestId: string) => {
+    const requestIndex = adminRequests.findIndex(req => req.id === requestId);
+    if (requestIndex > -1) {
+        adminRequests.splice(requestIndex, 1);
+    }
     setRequests(requests.filter((request) => request.id !== requestId));
   };
   
+  const handleStatusChange = (requestId: string, newStatus: ServiceRequest['status']) => {
+    const appIndex = adminRequests.findIndex(app => app.id === requestId);
+    if(appIndex !== -1) {
+        adminRequests[appIndex].status = newStatus;
+    }
+    setForceRender(v => v + 1); // Force re-render
+  };
+
   const getStatusVariant = (status: ServiceRequest['status']) => {
     switch (status) {
       case 'Approved':
@@ -88,7 +103,24 @@ export default function ServiceRequestsTable() {
             <TableCell>{request.service}</TableCell>
             <TableCell>{request.date}</TableCell>
             <TableCell>
-              <Badge variant={getStatusVariant(request.status)}>{request.status}</Badge>
+                 <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button variant="outline" size="sm" className="w-28 justify-between">
+                            <Badge variant={getStatusVariant(request.status)} className="w-full justify-center">{request.status}</Badge>
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => handleStatusChange(request.id, 'Approved')} disabled={request.status === 'Approved'}>
+                            <Check className="mr-2 h-4 w-4"/> Approve
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleStatusChange(request.id, 'Pending')} disabled={request.status === 'Pending'}>
+                            <Clock className="mr-2 h-4 w-4"/> Mark as Pending
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleStatusChange(request.id, 'Rejected')} disabled={request.status === 'Rejected'}>
+                            <X className="mr-2 h-4 w-4"/> Reject
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
             </TableCell>
             <TableCell className="text-right">
                 <AlertDialog>
