@@ -176,16 +176,7 @@ export type ServiceRequest = {
   status: 'Pending' | 'Approved' | 'Rejected';
 };
 
-export let adminRequests: ServiceRequest[] = [
-  { id: 'REQ001', citizenName: 'Aarav Sharma', age: 72, service: 'Home Loan', date: '2024-07-20', status: 'Pending' },
-  { id: 'REQ002', citizenName: 'Priya Patel', age: 34, service: 'Personal Loan', date: '2024-07-19', status: 'Approved' },
-  { id: 'REQ003', citizenName: 'Suresh Kumar', age: 81, service: 'Pension Scheme Application', date: '2024-07-21', status: 'Pending' },
-  { id: 'REQ004', citizenName: 'Anika Singh', age: 28, service: 'Vehicle Loan', date: '2024-07-18', status: 'Rejected' },
-  { id: 'REQ005', citizenName: 'Ramesh Gupta', age: 68, service: 'Health Insurance Claim', date: '2024-07-22', status: 'Pending' },
-  { id: 'REQ006', citizenName: 'Meera Desai', age: 45, service: 'Personal Loan', date: '2024-07-20', status: 'Approved' },
-  { id: 'REQ007', citizenName: 'Lakshmi Rao', age: 75, service: 'Home Loan', date: '2024-07-22', status: 'Pending' },
-  { id: 'REQ008', citizenName: 'Citizen', age: 65, service: 'General Inquiry', date: '2024-07-23', status: 'Pending' },
-];
+export let adminRequests: ServiceRequest[] = [];
 
 export type AddServiceRequest = {
     citizenName: string;
@@ -215,10 +206,7 @@ export type Feedback = {
 };
 
 // In a real app, this would be a database table.
-export const feedbackSubmissions: Feedback[] = [
-    { id: 'FDBK001', citizenName: 'Citizen', email: 'citizen@seva.gov', feedback: 'The app is very user-friendly! I especially like the simple navigation and large fonts.', date: new Date().toLocaleDateString() },
-    { id: 'FDBK002', citizenName: 'Another User', email: 'user@example.com', feedback: 'It would be great if there was a way to track the status of my loan application directly in the app.', date: new Date().toLocaleDateString() },
-];
+export const feedbackSubmissions: Feedback[] = [];
 
 export function addFeedback(feedback: { feedback: string, citizenName: string, email: string }) {
     const newFeedback: Feedback = {
