@@ -6,12 +6,12 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-transparent">
+    <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm p-4 flex justify-between items-center">
         <h1 className="text-2xl font-bold text-primary font-headline">Namma Seva</h1>
       </header>
-      <main className="flex-1 flex items-center justify-center">
-        <Card className="w-full max-w-md mx-4 shadow-2xl">
+      <main className="flex-1 flex items-center justify-center p-4">
+        <Card className="w-full max-w-md shadow-2xl">
           <CardHeader className="text-center">
             <CardTitle className="text-3xl font-bold text-primary font-headline tracking-tight">Namma Sahayak</CardTitle>
             <CardDescription className="text-lg text-muted-foreground pt-2">
