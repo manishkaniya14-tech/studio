@@ -2,7 +2,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback, useRef } from 'react';
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 import { navigateAndInput } from "@/ai/flows/voice-navigation-and-input";
@@ -13,17 +13,25 @@ interface VoiceContextType {
   recognition: SpeechRecognition | null;
   toggleListening: () => void;
   stopListening: () => void;
+  speakPageTitle: (text: string) => void;
+  hasWelcomed: boolean;
+  setHasWelcomed: (value: boolean) => void;
 }
 
 const VoiceContext = createContext<VoiceContextType | undefined>(undefined);
 
 let audio: HTMLAudioElement | null = null;
+let lastSpokenPath: string | null = null;
+let spokenTextsThisSession: Set<string> = new Set();
+
 
 export function VoiceProvider({ children }: { children: ReactNode }) {
   const [isListening, setIsListening] = useState(false);
+  const [hasWelcomed, setHasWelcomed] = useState(false);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const { language, translations } = useLanguage();
   const router = useRouter();
+  const pathname = usePathname();
   const { toast } = useToast();
   
   useEffect(() => {
@@ -43,16 +51,34 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const speak = useCallback(async (text: string) => {
+    // Prevent speaking if audio is already playing
+    if (audio && !audio.paused) {
+      return;
+    }
+
     try {
       const { audio: audioDataUri } = await textToSpeech(text);
       if (audio && audioDataUri) {
         audio.src = audioDataUri;
         await audio.play();
+        spokenTextsThisSession.add(text);
       }
     } catch (error) {
       console.error("TTS flow error:", error);
     }
   }, []);
+  
+  const speakPageTitle = useCallback((text: string) => {
+    // Only speak if the path has changed and the text hasn't been spoken this session for this path
+    if (pathname !== lastSpokenPath) {
+        lastSpokenPath = pathname;
+        spokenTextsThisSession.clear();
+    }
+
+    if (text && !spokenTextsThisSession.has(text)) {
+      speak(text);
+    }
+  }, [pathname, speak]);
 
   const processVoiceCommand = useCallback(async (voiceCommand: string) => {
     if (voiceCommand.trim() === '') return;
@@ -131,6 +157,9 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       recognition.stop();
     } else {
        try {
+        if (audio && !audio.paused) {
+            audio.pause();
+        }
         recognition.start();
       } catch (error) {
         console.error("Could not start recognition:", error);
@@ -150,7 +179,10 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     isListening,
     recognition: recognitionRef.current,
     toggleListening,
-    stopListening
+    stopListening,
+    speakPageTitle,
+    hasWelcomed,
+    setHasWelcomed,
   };
 
   return (

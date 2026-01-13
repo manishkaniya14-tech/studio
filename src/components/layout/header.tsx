@@ -16,19 +16,14 @@ import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 import type { Language } from "@/context/language-context";
 import { ThemeToggle } from "@/components/features/theme-toggle";
+import { useVoice } from "@/context/voice-context";
+import { useEffect } from "react";
 
 export function Header({ pageTitle }: { pageTitle?: string }) {
   const pathname = usePathname();
   const { setLanguage, translations, languageMap } = useLanguage();
   const { toast } = useToast();
-
-  const handleLanguageChange = (lang: Language) => {
-    setLanguage(lang);
-    toast({
-      title: "Language Changed",
-      description: `Language set to ${languageMap[lang]}.`,
-    });
-  };
+  const { speakPageTitle, hasWelcomed, setHasWelcomed } = useVoice();
 
 
   const getTitle = () => {
@@ -44,6 +39,32 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
 
     return 'Namma Seva';
   };
+
+  useEffect(() => {
+    const title = getTitle();
+    
+    // Welcome message on first load of home page
+    if (pathname === '/home' && !hasWelcomed) {
+      speakPageTitle(translations.welcomevoice);
+      setHasWelcomed(true);
+      return;
+    }
+    
+    // Read page title on navigation
+    if (title) {
+        speakPageTitle(title);
+    }
+  }, [pathname, hasWelcomed, speakPageTitle, setHasWelcomed, translations.welcomevoice]);
+
+
+  const handleLanguageChange = (lang: Language) => {
+    setLanguage(lang);
+    toast({
+      title: "Language Changed",
+      description: `Language set to ${languageMap[lang]}.`,
+    });
+  };
+
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 sm:px-6">
