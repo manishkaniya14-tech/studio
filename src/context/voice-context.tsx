@@ -13,7 +13,7 @@ interface VoiceContextType {
   recognition: SpeechRecognition | null;
   toggleListening: () => void;
   stopListening: () => void;
-  speak: (text: string) => void;
+  speak: (text: string, isPageTitle?: boolean) => void;
   speakPageTitle: (text: string) => void;
   hasWelcomed: boolean;
   setHasWelcomed: (value: boolean) => void;
@@ -51,7 +51,11 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const speak = useCallback(async (text: string) => {
+  const speak = useCallback(async (text: string, isPageTitle = false) => {
+    if (audio && !audio.paused && isPageTitle) {
+      // Don't interrupt ongoing speech for a page title
+      return;
+    }
     if (audio && !audio.paused) {
       audio.pause();
     }
@@ -74,7 +78,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     }
 
     if (text && !spokenTextsThisSession.has(text)) {
-      speak(text);
+      speak(text, true);
       spokenTextsThisSession.add(text);
     }
   }, [pathname, speak]);
