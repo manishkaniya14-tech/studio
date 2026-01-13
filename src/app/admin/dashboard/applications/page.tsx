@@ -19,17 +19,24 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { adminRequests, type ServiceRequest, loanTypes, schemes } from "@/lib/data";
-import { ArrowLeft, Check, X, Clock, Download } from "lucide-react";
+import { ArrowLeft, Check, X, Clock, Download, Volume2, LoaderCircle } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { useToast } from "@/hooks/use-toast";
+import { extractTextFromImage } from "@/ai/flows/extract-text-from-image";
+import { useVoice } from "@/context/voice-context";
+
 
 export default function AdminApplicationsPage() {
   const router = useRouter();
   const { translations } = useLanguage();
+  const { toast } = useToast();
+  const { speakPageTitle } = useVoice();
   const [applications, setApplications] = React.useState<ServiceRequest[]>([]);
   const [_, setForceRender] = React.useState(0);
+  const [readingDoc, setReadingDoc] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     const filteredAndSortedApps = [...adminRequests]
@@ -48,6 +55,38 @@ export default function AdminApplicationsPage() {
         adminRequests[appIndex].status = newStatus;
     }
     setForceRender(v => v + 1); // Force re-render
+  };
+
+  const handleReadDocument = async (docTitle: string, imageUrl: string) => {
+    setReadingDoc(docTitle);
+    try {
+        const response = await fetch(imageUrl);
+        const blob = await response.blob();
+        const reader = new FileReader();
+        reader.readAsDataURL(blob);
+        reader.onloadend = async () => {
+            const base64data = reader.result as string;
+            
+            toast({ title: "Extracting text from document...", description: "Please wait while we process the image."});
+            const { text } = await extractTextFromImage({ imageDataUri: base64data });
+
+            if (text) {
+                toast({ title: "Reading document aloud.", description: docTitle });
+                speakPageTitle(text);
+            } else {
+                toast({ title: "No text found", description: "Could not find any text to read in the document.", variant: "destructive" });
+            }
+        };
+    } catch (error) {
+        console.error("Error reading document:", error);
+        toast({
+            title: "Error Reading Document",
+            description: "Could not process the document image for reading.",
+            variant: "destructive",
+        });
+    } finally {
+        setReadingDoc(null);
+    }
   };
 
   const getStatusVariant = (status: ServiceRequest["status"]) => {
@@ -72,6 +111,27 @@ export default function AdminApplicationsPage() {
     }
     return undefined;
   }
+  
+  const DocumentCard = ({ title, imageUrl }: { title: string, imageUrl: string }) => {
+    const isReading = readingDoc === title;
+    return (
+        <Card>
+            <CardHeader className="p-2">
+                <Image src={imageUrl} alt={title} width={600} height={400} className="rounded-md" />
+            </CardHeader>
+            <CardContent className="p-2 pt-0 flex justify-between items-center">
+                <p className="text-sm font-medium">{title}</p>
+                <div className="flex items-center gap-1">
+                    <Button size="sm" variant="ghost" onClick={() => handleReadDocument(title, imageUrl)} disabled={!!readingDoc}>
+                        {isReading ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin"/> : <Volume2 className="mr-2 h-4 w-4"/>}
+                        {isReading ? "Reading..." : "Read"}
+                    </Button>
+                    <Button size="sm" variant="ghost"><Download className="mr-2 h-4 w-4"/> Download</Button>
+                </div>
+            </CardContent>
+        </Card>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-transparent">
@@ -118,33 +178,9 @@ export default function AdminApplicationsPage() {
                       
                       <h5 className="font-semibold text-md mb-2">Uploaded Documents</h5>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <Card>
-                          <CardHeader className="p-2">
-                             <Image src="https://placehold.co/600x400/EEE/31343C?text=PAN+Card" alt="PAN Card" width={600} height={400} className="rounded-md" />
-                          </CardHeader>
-                          <CardContent className="p-2 pt-0 flex justify-between items-center">
-                            <p className="text-sm font-medium">PAN Card</p>
-                            <Button size="sm" variant="ghost"><Download className="mr-2 h-4 w-4"/> Download</Button>
-                          </CardContent>
-                        </Card>
-                         <Card>
-                          <CardHeader className="p-2">
-                             <Image src="https://placehold.co/600x400/EEE/31343C?text=Aadhar+Card" alt="Aadhar Card" width={600} height={400} className="rounded-md" />
-                          </CardHeader>
-                          <CardContent className="p-2 pt-0 flex justify-between items-center">
-                            <p className="text-sm font-medium">Aadhar Card</p>
-                            <Button size="sm" variant="ghost"><Download className="mr-2 h-4 w-4"/> Download</Button>
-                          </CardContent>
-                        </Card>
-                        <Card>
-                          <CardHeader className="p-2">
-                             <Image src="https://placehold.co/600x400/EEE/31343C?text=Income+Proof" alt="Income Proof" width={600} height={400} className="rounded-md" />
-                          </CardHeader>
-                          <CardContent className="p-2 pt-0 flex justify-between items-center">
-                            <p className="text-sm font-medium">Income Proof</p>
-                            <Button size="sm" variant="ghost"><Download className="mr-2 h-4 w-4"/> Download</Button>
-                          </CardContent>
-                        </Card>
+                        <DocumentCard title="PAN Card" imageUrl="https://placehold.co/600x400/EEE/31343C?text=PAN+Card" />
+                        <DocumentCard title="Aadhar Card" imageUrl="https://placehold.co/600x400/EEE/31343C?text=Aadhar+Card" />
+                        <DocumentCard title="Income Proof" imageUrl="https://placehold.co/600x400/EEE/31343C?text=Income+Proof" />
                       </div>
 
                        <div className="mt-6 flex justify-end gap-2">
