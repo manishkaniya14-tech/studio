@@ -27,7 +27,9 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
 import { loanTypes, LoanType, addServiceRequest } from "@/lib/data";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import DocumentScanner from "./document-scanner";
+import { ScanLine } from "lucide-react";
 
 interface LoanApplicationModalProps {
   loanTypeId: string | undefined;
@@ -39,15 +41,18 @@ export default function LoanApplicationModal({ loanTypeId, isOpen, onClose }: Lo
   const { toast } = useToast();
   const { translations } = useLanguage();
   const loanType = loanTypes.find(lt => lt.id === loanTypeId);
+  
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
+  const [scannerTarget, setScannerTarget] = useState<{field: any, title: string} | null>(null);
 
   const formSchema = z.object({
     fullName: z.string().min(2, translations.fullnameerror),
     age: z.coerce.number().min(18, translations.ageerror_min_18).max(120, translations.ageerror_max_120),
     loanAmount: z.coerce.number().min(1000, translations.loanamounterror),
     panNumber: z.string().regex(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, translations.panerror),
-    panCard: z.any().optional(),
-    aadharCard: z.any().optional(),
-    incomeProof: z.any().optional(),
+    panCard: z.any().refine(file => file?.length > 0, "PAN Card is required."),
+    aadharCard: z.any().refine(file => file?.length > 0, "Aadhar Card is required."),
+    incomeProof: z.any().refine(file => file?.length > 0, "Income Proof is required."),
     landArea: z.string().optional(),
     cropType: z.string().optional(),
     institutionName: z.string().optional(),
@@ -99,6 +104,22 @@ export default function LoanApplicationModal({ loanTypeId, isOpen, onClose }: Lo
     onClose();
   }
 
+  const openScanner = (field: any, title: string) => {
+    setScannerTarget({ field, title });
+    setIsScannerOpen(true);
+  };
+  
+  const handleCapture = (file: File) => {
+    if (scannerTarget) {
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(file);
+      const fileList = dataTransfer.files;
+      form.setValue(scannerTarget.field, fileList, { shouldValidate: true });
+    }
+    setIsScannerOpen(false);
+    setScannerTarget(null);
+  };
+
   if (!loanType) {
     return null;
   }
@@ -111,6 +132,7 @@ export default function LoanApplicationModal({ loanTypeId, isOpen, onClose }: Lo
 
 
   return (
+    <>
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[625px]">
         <DialogHeader>
@@ -270,44 +292,59 @@ export default function LoanApplicationModal({ loanTypeId, isOpen, onClose }: Lo
             </div>
             <div className="space-y-6">
                  <FormField
-                control={form.control}
-                name="panCard"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{translations.pancard}</FormLabel>
-                    <FormControl>
-                      <Input type="file" {...form.register('panCard')} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                  control={form.control}
+                  name="panCard"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{translations.pancard}</FormLabel>
+                      <div className="flex gap-2">
+                        <FormControl>
+                          <Input type="file" accept="image/*,application/pdf" {...form.register('panCard')} />
+                        </FormControl>
+                        <Button type="button" variant="outline" onClick={() => openScanner('panCard', 'PAN Card')}>
+                          <ScanLine className="mr-2 h-4 w-4" /> Scan
+                        </Button>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                  <FormField
-                control={form.control}
-                name="aadharCard"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{translations.uploadaadhar}</FormLabel>
-                    <FormControl>
-                      <Input type="file" {...form.register('aadharCard')} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                  control={form.control}
+                  name="aadharCard"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{translations.uploadaadhar}</FormLabel>
+                       <div className="flex gap-2">
+                        <FormControl>
+                          <Input type="file" accept="image/*,application/pdf" {...form.register('aadharCard')} />
+                        </FormControl>
+                        <Button type="button" variant="outline" onClick={() => openScanner('aadharCard', 'Aadhar Card')}>
+                          <ScanLine className="mr-2 h-4 w-4" /> Scan
+                        </Button>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                  <FormField
-                control={form.control}
-                name="incomeProof"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{translations.incomeproof}</FormLabel>
-                    <FormControl>
-                      <Input type="file" {...form.register('incomeProof')} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                  control={form.control}
+                  name="incomeProof"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{translations.incomeproof}</FormLabel>
+                      <div className="flex gap-2">
+                        <FormControl>
+                          <Input type="file" accept="image/*,application/pdf" {...form.register('incomeProof')} />
+                        </FormControl>
+                        <Button type="button" variant="outline" onClick={() => openScanner('incomeProof', 'Income Proof')}>
+                          <ScanLine className="mr-2 h-4 w-4" /> Scan
+                        </Button>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
             </div>
             <DialogFooter>
                 <DialogClose asChild>
@@ -319,5 +356,14 @@ export default function LoanApplicationModal({ loanTypeId, isOpen, onClose }: Lo
         </Form>
       </DialogContent>
     </Dialog>
+     {isScannerOpen && scannerTarget && (
+        <DocumentScanner
+          isOpen={isScannerOpen}
+          onClose={() => setIsScannerOpen(false)}
+          onCapture={handleCapture}
+          title={scannerTarget.title}
+        />
+      )}
+    </>
   );
 }
