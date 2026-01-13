@@ -4,16 +4,30 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import LoginForm from "@/components/features/login-form";
 import Link from "next/link";
-import { ArrowLeft, Camera } from "lucide-react";
+import { Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useLanguage } from "@/context/language-context";
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function LoginPage() {
   const { translations } = useLanguage();
+  const backgroundImage = PlaceHolderImages.find(img => img.id === 'landing-hero');
+
   return (
-    <main className="flex items-center justify-center min-h-screen bg-transparent">
-      <Card className="w-full max-w-md mx-4 shadow-2xl">
+    <div className="relative flex min-h-screen w-full items-center justify-center">
+        {backgroundImage && (
+            <Image
+                src={backgroundImage.imageUrl}
+                alt={backgroundImage.description}
+                fill
+                className="object-cover -z-10"
+                data-ai-hint={backgroundImage.imageHint}
+            />
+        )}
+        <div className="absolute inset-0 bg-black/50 -z-10" />
+      <Card className="w-full max-w-md mx-4 shadow-2xl bg-background/90 backdrop-blur-sm">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-headline">{translations.welcomeback}</CardTitle>
           <CardDescription>{translations.welcomeback_desc}</CardDescription>
@@ -35,6 +49,6 @@ export default function LoginPage() {
             </Link>
         </CardFooter>
       </Card>
-    </main>
+    </div>
   );
 }
