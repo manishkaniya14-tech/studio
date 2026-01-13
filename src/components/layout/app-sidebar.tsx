@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/sidebar"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { navLinks } from "@/lib/data"
-import { LogOut } from "lucide-react"
+import { Handshake, LogOut } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
 import { useLanguage } from "@/context/language-context"
 import Link from "next/link";
@@ -49,7 +49,7 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-           <div className="w-8 h-8 bg-primary rounded-full" />
+           <Handshake className="w-8 h-8 text-primary" />
           <span className="text-lg font-semibold font-headline">Namma Seva</span>
         </div>
       </SidebarHeader>
