@@ -13,6 +13,7 @@ interface VoiceContextType {
   recognition: SpeechRecognition | null;
   toggleListening: () => void;
   stopListening: () => void;
+  speak: (text: string) => void;
   speakPageTitle: (text: string) => void;
   hasWelcomed: boolean;
   setHasWelcomed: (value: boolean) => void;
@@ -51,9 +52,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const speak = useCallback(async (text: string) => {
-    // Prevent speaking if audio is already playing
     if (audio && !audio.paused) {
-      return;
+      audio.pause();
     }
 
     try {
@@ -61,7 +61,6 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       if (audio && audioDataUri) {
         audio.src = audioDataUri;
         await audio.play();
-        spokenTextsThisSession.add(text);
       }
     } catch (error) {
       console.error("TTS flow error:", error);
@@ -69,7 +68,6 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   }, []);
   
   const speakPageTitle = useCallback((text: string) => {
-    // Only speak if the path has changed and the text hasn't been spoken this session for this path
     if (pathname !== lastSpokenPath) {
         lastSpokenPath = pathname;
         spokenTextsThisSession.clear();
@@ -77,6 +75,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
 
     if (text && !spokenTextsThisSession.has(text)) {
       speak(text);
+      spokenTextsThisSession.add(text);
     }
   }, [pathname, speak]);
 
@@ -180,6 +179,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     recognition: recognitionRef.current,
     toggleListening,
     stopListening,
+    speak,
     speakPageTitle,
     hasWelcomed,
     setHasWelcomed,

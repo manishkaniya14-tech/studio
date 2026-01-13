@@ -33,7 +33,7 @@ export default function AdminApplicationsPage() {
   const router = useRouter();
   const { translations } = useLanguage();
   const { toast } = useToast();
-  const { speakPageTitle } = useVoice();
+  const { speak } = useVoice();
   const [applications, setApplications] = React.useState<ServiceRequest[]>([]);
   const [_, setForceRender] = React.useState(0);
   const [readingDoc, setReadingDoc] = React.useState<string | null>(null);
@@ -72,7 +72,7 @@ export default function AdminApplicationsPage() {
 
             if (text) {
                 toast({ title: "Reading document aloud.", description: docTitle });
-                speakPageTitle(text);
+                speak(text);
             } else {
                 toast({ title: "No text found", description: "Could not find any text to read in the document.", variant: "destructive" });
             }

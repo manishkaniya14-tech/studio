@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { Bot, Send, LoaderCircle, User, Mic, MicOff } from "lucide-react";
+import { Bot, Send, LoaderCircle, User, Mic, MicOff, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -16,7 +16,6 @@ import { useVoice } from "@/context/voice-context";
 type Message = {
   role: "user" | "ai";
   content: string;
-  audioUrl?: string;
 };
 
 export default function AiChatbot() {
@@ -27,17 +26,18 @@ export default function AiChatbot() {
   const [isLoading, setIsLoading] = useState(false);
   const [isChatbotListening, setIsChatbotListening] = useState(false);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
-  const audioRef = useRef<HTMLAudioElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
-  const { isListening: isGlobalListening, stopListening: stopGlobalListening } = useVoice();
+  const { isListening: isGlobalListening, stopListening: stopGlobalListening, speak } = useVoice();
   
   useEffect(() => {
     if (isOpen && messages.length === 0) {
-      setMessages([{ role: "ai", content: translations.aichatbotwelcome }]);
+      const welcomeMsg = { role: "ai" as const, content: translations.aichatbotwelcome };
+      setMessages([welcomeMsg]);
+      speak(translations.aichatbotwelcome);
     }
-  }, [isOpen, translations.aichatbotwelcome, messages.length]);
+  }, [isOpen, translations.aichatbotwelcome, messages.length, speak]);
 
 
   useEffect(() => {
@@ -61,15 +61,18 @@ export default function AiChatbot() {
       
       const aiMessage: Message = { role: "ai", content: aiText };
       setMessages((prev) => [...prev, aiMessage]);
+      speak(aiText);
 
     } catch (error) {
       console.error("Error with AI Assistant:", error);
-      const errorMessage: Message = { role: "ai", content: translations.aichatboterror };
+      const errorMessageContent = translations.aichatboterror;
+      const errorMessage: Message = { role: "ai", content: errorMessageContent };
       setMessages((prev) => [...prev, errorMessage]);
+      speak(errorMessageContent);
     } finally {
       setIsLoading(false);
     }
-  }, [translations.aichatboterror]);
+  }, [translations.aichatboterror, speak]);
 
   const handleSend = () => processAndSend(input);
 
@@ -193,13 +196,23 @@ export default function AiChatbot() {
                 )}
                 <div
                   className={cn(
-                    "rounded-lg px-4 py-2 max-w-[80%]",
+                    "rounded-lg px-4 py-2 max-w-[80%] relative group",
                     message.role === "user"
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted"
                   )}
                 >
                   <p className="text-sm">{message.content}</p>
+                   {message.role === "ai" && (
+                     <Button
+                        size="icon"
+                        variant="ghost"
+                        className="h-6 w-6 absolute -bottom-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                        onClick={() => speak(message.content)}
+                      >
+                       <Volume2 className="h-4 w-4 text-muted-foreground" />
+                     </Button>
+                   )}
                 </div>
                 {message.role === "user" && (
                   <AvatarIcon>
@@ -235,7 +248,6 @@ export default function AiChatbot() {
             <Send className="h-4 w-4" />
           </Button>
         </div>
-        <audio ref={audioRef} className="hidden" />
       </SheetContent>
     </Sheet>
   );
