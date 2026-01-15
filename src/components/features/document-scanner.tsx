@@ -38,26 +38,29 @@ export default function DocumentScanner({ isOpen, onClose, onCapture, title }: D
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [isCapturing, setIsCapturing] = useState(false);
-  const [stream, setStream] = useState<MediaStream | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
 
   const stopCamera = useCallback(() => {
-    if (stream) {
-      stream.getTracks().forEach(track => track.stop());
-      setStream(null);
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => track.stop());
+      streamRef.current = null;
       if (videoRef.current) {
         videoRef.current.srcObject = null;
       }
     }
-  }, [stream]);
+  }, []);
 
   useEffect(() => {
     const getCameraPermission = async () => {
       if (isOpen) {
         try {
           const mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-          setStream(mediaStream);
+          streamRef.current = mediaStream;
+          if (videoRef.current) {
+            videoRef.current.srcObject = mediaStream;
+          }
           setHasCameraPermission(true);
-        } catch (error) {
+        } catch (error) => {
           console.error('Error accessing camera:', error);
           setHasCameraPermission(false);
         }
@@ -65,6 +68,7 @@ export default function DocumentScanner({ isOpen, onClose, onCapture, title }: D
         stopCamera();
       }
     };
+    
     getCameraPermission();
     
     return () => {
@@ -72,11 +76,6 @@ export default function DocumentScanner({ isOpen, onClose, onCapture, title }: D
     };
   }, [isOpen, stopCamera]);
 
-  useEffect(() => {
-    if (stream && videoRef.current) {
-        videoRef.current.srcObject = stream;
-    }
-  }, [stream]);
 
   const handleCapture = () => {
     if (!videoRef.current || !canvasRef.current) return;
@@ -103,24 +102,30 @@ export default function DocumentScanner({ isOpen, onClose, onCapture, title }: D
   };
   
   const handleClose = () => {
-    stopCamera();
     onClose();
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
+    <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>Scan {title}</DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
           <div className="rounded-lg overflow-hidden border aspect-video bg-muted flex items-center justify-center">
-            {hasCameraPermission ? (
-                <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
-            ) : (
+            {hasCameraPermission === null && (
                 <div className="text-muted-foreground flex flex-col items-center">
-                    <Camera className="w-12 h-12 mb-2"/>
+                    <LoaderCircle className="w-12 h-12 mb-2 animate-spin"/>
                     <p>Waiting for camera...</p>
+                </div>
+            )}
+             {hasCameraPermission === true && (
+                <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
+            )}
+             {hasCameraPermission === false && (
+                <div className="text-muted-foreground flex flex-col items-center p-4 text-center">
+                    <Camera className="w-12 h-12 mb-2"/>
+                    <p>Camera not available or permission denied.</p>
                 </div>
             )}
           </div>
