@@ -51,21 +51,22 @@ export default function DocumentScanner({ isOpen, onClose, onCapture, title }: D
   }, []);
 
   useEffect(() => {
+    if (!isOpen) {
+      stopCamera();
+      return;
+    }
+
     const getCameraPermission = async () => {
-      if (isOpen) {
-        try {
-          const mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-          streamRef.current = mediaStream;
-          if (videoRef.current) {
-            videoRef.current.srcObject = mediaStream;
-          }
-          setHasCameraPermission(true);
-        } catch (error) => {
-          console.error('Error accessing camera:', error);
-          setHasCameraPermission(false);
+      try {
+        const mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        streamRef.current = mediaStream;
+        if (videoRef.current) {
+          videoRef.current.srcObject = mediaStream;
         }
-      } else {
-        stopCamera();
+        setHasCameraPermission(true);
+      } catch (error) {
+        console.error('Error accessing camera:', error);
+        setHasCameraPermission(false);
       }
     };
     
