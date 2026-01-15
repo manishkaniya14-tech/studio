@@ -54,7 +54,7 @@ User's Task:
 - The user will speak a command in the language "{{language}}".
 - Your job is to match their command to one of the supported pages and set the action to "navigate".
 - The 'target' should be the key from the list above (e.g., "loans", "schemes").
-- Be flexible. "I want to apply for a loan" and "loan apply" both mean the target is "loans".
+- Be flexible. "I want to apply for a loan" and "loan apply" both mean the target is "loans". "Go to home" and "home page" both mean "home".
 - If the command is unclear or doesn't match any page, set action and target to "unknown".
 - Create a user-friendly 'confirmationPrompt' in the user's language.
 
@@ -69,6 +69,10 @@ Your output: { "action": "navigate", "target": "ai-assistance", "confirmationPro
 Example 3:
 User command: "Where is my book?"
 Your output: { "action": "unknown", "target": "unknown", "confirmationPrompt": "I'm sorry, I can only help with navigating the website. Please tell me if you'd like to go to the home page, loans, or another service." }
+  
+Example 4:
+User command: "Take me home"
+Your output: { "action": "navigate", "target": "home", "confirmationPrompt": "Taking you to the home page." }
 
 User Voice Command ({{{language}}}): {{{voiceCommand}}}
 `,

@@ -6,22 +6,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { loanTypes, type LoanType } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { ArrowRight, ArrowLeft, Mic, MicOff } from "lucide-react";
+import { ArrowRight, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/context/language-context";
 import LoanApplicationModal from "@/components/features/loan-application-modal";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useVoice } from "@/context/voice-context";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
 
 export default function LoansPage() {
   const router = useRouter();
   const { translations } = useLanguage();
   const [selectedLoanId, setSelectedLoanId] = useState<string | undefined>(undefined);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { isListening, toggleListening, recognition } = useVoice();
 
 
   const handleApplyClick = (loan: LoanType) => {
@@ -47,28 +43,6 @@ export default function LoansPage() {
             <h2 className="text-2xl font-bold font-headline">{translations.loanportal}</h2>
             <p className="text-muted-foreground">{translations.loanportaldescription}</p>
           </div>
-           <TooltipProvider>
-              <Tooltip>
-                  <TooltipTrigger asChild>
-                      <Button
-                          onClick={toggleListening}
-                          size="icon"
-                          variant={isListening ? "destructive" : "default"}
-                          className={cn(
-                          "h-12 w-12 rounded-full transition-colors duration-300 shadow-lg",
-                          !recognition && "cursor-not-allowed opacity-50"
-                          )}
-                          disabled={!recognition}
-                          aria-label={isListening ? "Stop listening" : "Start voice command"}
-                      >
-                          {isListening ? <MicOff className="h-6 w-6" /> : <Mic className="h-6 w-6" />}
-                      </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                      <p>{isListening ? translations.listening : translations.clickmic}</p>
-                  </TooltipContent>
-              </Tooltip>
-          </TooltipProvider>
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {loanTypes.map((loan) => {
