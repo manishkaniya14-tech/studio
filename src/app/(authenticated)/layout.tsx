@@ -5,6 +5,7 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 import AiChatbot from "@/components/features/ai-chatbot";
+import VoiceCommand from "@/components/features/voice-command";
 
 export default function AuthenticatedLayout({
   children,
@@ -17,12 +18,13 @@ export default function AuthenticatedLayout({
         <AppSidebar />
         <div className="flex flex-col w-full">
           <Header />
-          <main className="flex-1 p-4 sm:p-6">
+          <main className="flex-1 p-4 sm:p-6 bg-secondary/50">
             {children}
           </main>
         </div>
         <Toaster />
         <AiChatbot />
+        <VoiceCommand />
       </div>
     </SidebarProvider>
   );

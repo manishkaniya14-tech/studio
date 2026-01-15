@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import ServiceRequestsTable from "@/components/features/service-requests-table";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { LogOut, Building, ArrowLeft, Files } from "lucide-react";
+import { ArrowLeft, Files, Building } from "lucide-react";
 import FeedbackTable from "@/components/features/feedback-table";
 import { useLanguage } from "@/context/language-context";
 
@@ -32,12 +32,6 @@ export default function AdminDashboardPage() {
               <Button variant="outline">
                   <Building className="mr-2 h-4 w-4"/>
                   {translations.managebranches}
-              </Button>
-          </Link>
-          <Link href="/">
-              <Button variant="ghost">
-                  <LogOut className="mr-2 h-4 w-4"/>
-                  {translations.logout_admin}
               </Button>
           </Link>
         </div>

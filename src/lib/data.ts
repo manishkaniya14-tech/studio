@@ -176,6 +176,8 @@ export type ServiceRequest = {
   status: 'Pending' | 'Approved' | 'Rejected';
 };
 
+// In a real app, this would be a database table.
+// For this prototype, data is stored in-memory and will be reset on server restarts.
 export let adminRequests: ServiceRequest[] = [];
 
 export type AddServiceRequest = {
@@ -206,6 +208,7 @@ export type Feedback = {
 };
 
 // In a real app, this would be a database table.
+// For this prototype, data is stored in-memory and will be reset on server restarts.
 export const feedbackSubmissions: Feedback[] = [];
 
 export function addFeedback(feedback: { feedback: string, citizenName: string, email: string }) {
@@ -303,3 +306,4 @@ export let branches: Branch[] = [
     
 
     
+
