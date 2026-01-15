@@ -13,8 +13,7 @@ interface VoiceContextType {
   recognition: SpeechRecognition | null;
   toggleListening: () => void;
   stopListening: () => void;
-  speak: (text: string, isPageTitle?: boolean) => void;
-  speakPageTitle: (text: string) => void;
+  speak: (text: string) => void;
   hasWelcomed: boolean;
   setHasWelcomed: (value: boolean) => void;
 }
@@ -22,9 +21,6 @@ interface VoiceContextType {
 const VoiceContext = createContext<VoiceContextType | undefined>(undefined);
 
 let audio: HTMLAudioElement | null = null;
-let lastSpokenPath: string | null = null;
-let spokenTextsThisSession: Set<string> = new Set();
-
 
 export function VoiceProvider({ children }: { children: ReactNode }) {
   const [isListening, setIsListening] = useState(false);
@@ -32,7 +28,6 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const { language, translations } = useLanguage();
   const router = useRouter();
-  const pathname = usePathname();
   const { toast } = useToast();
   
   useEffect(() => {
@@ -51,11 +46,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const speak = useCallback(async (text: string, isPageTitle = false) => {
-    if (audio && !audio.paused && isPageTitle) {
-      // Don't interrupt ongoing speech for a page title
-      return;
-    }
+  const speak = useCallback(async (text: string) => {
     if (audio && !audio.paused) {
       audio.pause();
     }
@@ -68,20 +59,19 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       }
     } catch (error) {
       console.error("TTS flow error:", error);
+       if (error instanceof Error && error.message.includes('429')) {
+        // Don't show a toast for rate limit errors, just log them.
+        console.warn("TTS rate limit exceeded.");
+      } else {
+        toast({
+          title: "Voice Error",
+          description: "Could not play audio.",
+          variant: "destructive",
+        });
+      }
     }
-  }, []);
+  }, [toast]);
   
-  const speakPageTitle = useCallback((text: string) => {
-    if (pathname !== lastSpokenPath) {
-        lastSpokenPath = pathname;
-        spokenTextsThisSession.clear();
-    }
-
-    if (text && !spokenTextsThisSession.has(text)) {
-      speak(text, true);
-      spokenTextsThisSession.add(text);
-    }
-  }, [pathname, speak]);
 
   const processVoiceCommand = useCallback(async (voiceCommand: string) => {
     if (voiceCommand.trim() === '') return;
@@ -184,7 +174,6 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     toggleListening,
     stopListening,
     speak,
-    speakPageTitle,
     hasWelcomed,
     setHasWelcomed,
   };

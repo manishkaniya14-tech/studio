@@ -23,7 +23,7 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
   const pathname = usePathname();
   const { setLanguage, translations, languageMap } = useLanguage();
   const { toast } = useToast();
-  const { speak, speakPageTitle, hasWelcomed, setHasWelcomed } = useVoice();
+  const { speak, hasWelcomed, setHasWelcomed } = useVoice();
 
 
   const getTitle = () => {
@@ -41,8 +41,6 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
   };
 
   useEffect(() => {
-    const title = getTitle();
-    
     // Welcome message on first load of home page
     if (pathname === '/home' && !hasWelcomed) {
       // Use a timeout to ensure it plays after the page is fully interactive
@@ -52,12 +50,7 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
       }, 500);
       return () => clearTimeout(welcomeTimeout);
     }
-    
-    // Read page title on navigation, but not for the home page itself
-    if (title && pathname !== '/home') {
-        speakPageTitle(title);
-    }
-  }, [pathname, hasWelcomed, speak, speakPageTitle, setHasWelcomed, translations.welcomevoice, getTitle]);
+  }, [pathname, hasWelcomed, speak, setHasWelcomed, translations.welcomevoice]);
 
 
   const handleLanguageChange = (lang: Language) => {
