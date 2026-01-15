@@ -45,12 +45,12 @@ export function Header({ pageTitle }: { pageTitle?: string }) {
     if (pathname === '/home' && !hasWelcomed) {
       // Use a timeout to ensure it plays after the page is fully interactive
       const welcomeTimeout = setTimeout(() => {
-        speak(translations.welcomevoice);
+        // speak(translations.welcomevoice); // This is disabled to prevent rate limiting
         setHasWelcomed(true);
       }, 500);
       return () => clearTimeout(welcomeTimeout);
     }
-  }, [pathname, hasWelcomed, speak, setHasWelcomed, translations.welcomevoice]);
+  }, [pathname, hasWelcomed, setHasWelcomed]);
 
 
   const handleLanguageChange = (lang: Language) => {

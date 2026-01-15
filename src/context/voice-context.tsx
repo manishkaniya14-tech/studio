@@ -61,7 +61,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       console.error("TTS flow error:", error);
        if (error instanceof Error && error.message.includes('429')) {
         // Don't show a toast for rate limit errors, just log them.
-        console.warn("TTS rate limit exceeded.");
+        console.warn("TTS rate limit exceeded. Could not play audio.");
       } else {
         toast({
           title: "Voice Error",

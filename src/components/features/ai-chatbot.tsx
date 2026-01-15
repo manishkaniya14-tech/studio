@@ -35,9 +35,9 @@ export default function AiChatbot() {
     if (isOpen && messages.length === 0) {
       const welcomeMsg = { role: "ai" as const, content: translations.aichatbotwelcome };
       setMessages([welcomeMsg]);
-      speak(translations.aichatbotwelcome);
+      // speak(translations.aichatbotwelcome); // Disabled to prevent rate-limiting
     }
-  }, [isOpen, translations.aichatbotwelcome, messages.length, speak]);
+  }, [isOpen, translations.aichatbotwelcome, messages.length]);
 
 
   useEffect(() => {
@@ -61,7 +61,7 @@ export default function AiChatbot() {
       
       const aiMessage: Message = { role: "ai", content: aiText };
       setMessages((prev) => [...prev, aiMessage]);
-      speak(aiText);
+      // speak(aiText); // Disabled to prevent rate-limiting
 
     } catch (error) {
       console.error("Error with AI Assistant:", error);
@@ -72,7 +72,7 @@ export default function AiChatbot() {
     } finally {
       setIsLoading(false);
     }
-  }, [translations.aichatboterror, speak]);
+  }, [translations.aichatboterror, speak, answerFaq]);
 
   const handleSend = () => processAndSend(input);
 
