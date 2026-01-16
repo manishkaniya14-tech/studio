@@ -47,8 +47,8 @@ export default function LoansPage() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {loanTypes.map((loan) => {
             const image = PlaceHolderImages.find(img => img.id === loan.imageId);
-            const translatedTitle = translations[loan.id as keyof typeof translations] || loan.title;
-            const translatedDescription = translations[(loan.id + 'desc') as keyof typeof translations] || loan.description;
+            const translatedTitle = translations[(loan.id + 'loan') as keyof typeof translations] || loan.title;
+            const translatedDescription = translations[(loan.id + 'loandesc') as keyof typeof translations] || loan.description;
             
             return (
               <Card key={loan.id} className="overflow-hidden">
