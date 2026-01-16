@@ -178,9 +178,9 @@ export default function AdminApplicationsPage() {
                       
                       <h5 className="font-semibold text-md mb-2">Uploaded Documents</h5>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <DocumentCard title="PAN Card" imageUrl="https://placehold.co/600x400/EEE/31343C?text=PAN+Card" />
-                        <DocumentCard title="Aadhar Card" imageUrl="https://placehold.co/600x400/EEE/31343C?text=Aadhar+Card" />
-                        <DocumentCard title="Income Proof" imageUrl="https://placehold.co/600x400/EEE/31343C?text=Income+Proof" />
+                        <DocumentCard title="PAN Card" imageUrl="https://placehold.co/600x400/EEE/31343C.png?text=PAN+Card" />
+                        <DocumentCard title="Aadhar Card" imageUrl="https://placehold.co/600x400/EEE/31343C.png?text=Aadhar+Card" />
+                        <DocumentCard title="Income Proof" imageUrl="https://placehold.co/600x400/EEE/31343C.png?text=Income+Proof" />
                       </div>
 
                        <div className="mt-6 flex justify-end gap-2">
