@@ -32,9 +32,9 @@
     },
     {
       "id": "education-loan",
-      "description": "Image for education loan with graduation cap and money",
-      "imageUrl": "https://images.unsplash.com/photo-1622911993952-a059b3c95a28?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNDE5ODJ8MHwxfHNlYXJjaHwzfHxncmFkdWF0aW9uJTIwbW9uZXl8ZW58MHx8fHwxNjI0ODk0NjU5&ixlib=rb-1.2.1&q=80&w=1080",
-      "imageHint": "education money"
+      "description": "A graduation cap on a stack of books, symbolizing educational achievement.",
+      "imageUrl": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmFkdWF0aW9uJTIwY2FwfGVufDB8fHx8MTc2NzE3Mzk4Mnww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "graduation cap"
     },
     {
       "id": "business-loan",
@@ -45,7 +45,7 @@
     {
       "id": "scheme-pension",
       "description": "Image for a pension scheme",
-      "imageUrl": "https://images.unsplash.com/photo-1514415008039-efa173293080?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbGRlcmx5JTIwY291cGxlfGVufDB8fHx8MTc2Njk3Nzk1NHww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1514415008039-efa173293080?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbGRlcmx5JTIwY291cGxlfGVufDB8fHx8MTc2Njk3Nzk1NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "elderly couple"
     },
     {
@@ -62,9 +62,9 @@
     },
     {
       "id": "scheme-ignouaps",
-      "description": "Image for Indira Gandhi National Old Age Pension Scheme",
-      "imageUrl": "https://images.unsplash.com/photo-1628891890377-573741d8b36a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBydXBlZXN8ZW58MHx8fHwxNzY3MTczMjc4fDA&ixlib-rb-4.1.0&q=80&w=1080",
-      "imageHint": "indian rupees"
+      "description": "A smiling senior citizen holding a check",
+      "imageUrl": "https://aapkisarkariyojna.in/wp-content/uploads/2024/03/a-smiling-senior-citizen-holding-a-check-labeled-3-1024x585.jpg",
+      "imageHint": "senior citizen"
     },
     {
       "id": "scheme-rvy",
