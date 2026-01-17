@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -38,6 +38,7 @@ interface LoanApplicationModalProps {
 }
 
 export default function LoanApplicationModal({ loanTypeId, isOpen, onClose }: LoanApplicationModalProps) {
+  const router = useRouter();
   const { toast } = useToast();
   const { translations } = useLanguage();
   const loanType = loanTypes.find(lt => lt.id === loanTypeId);
@@ -102,6 +103,7 @@ export default function LoanApplicationModal({ loanTypeId, isOpen, onClose }: Lo
     });
     form.reset();
     onClose();
+    router.push('/home');
   }
 
   const openScanner = (field: any, title: string) => {
@@ -127,7 +129,7 @@ export default function LoanApplicationModal({ loanTypeId, isOpen, onClose }: Lo
   const isAgricultureLoan = loanType?.id === 'agriculture';
   const isEducationLoan = loanType?.id === 'education';
   const isBusinessLoan = loanType?.id === 'business';
-  const translatedTitle = translations[loanType.id as keyof typeof translations] || loanType.title;
+  const translatedTitle = translations[(loanType.id + 'loan') as keyof typeof translations] || loanType.title;
   const LoanIcon = loanType.icon;
 
 

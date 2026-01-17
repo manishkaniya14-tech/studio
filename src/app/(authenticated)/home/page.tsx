@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { navLinks, adminRequests, type ServiceRequest } from "@/lib/data";
@@ -24,7 +23,7 @@ export default function HomePage() {
     const pathname = usePathname();
 
 
-    const fetchActivities = useCallback(() => {
+    useEffect(() => {
         const storedEmail = localStorage.getItem('userEmail');
         const name = storedEmail ? storedEmail.split('@')[0] || "Citizen" : "Citizen";
         setUserName(name);
@@ -34,11 +33,7 @@ export default function HomePage() {
             .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
             .slice(0, 3);
         setRecentActivities(userActivities);
-    }, []);
-
-    useEffect(() => {
-        fetchActivities();
-    }, [pathname, fetchActivities]);
+    }, [pathname]);
 
     const getStatusVariant = (status: ServiceRequest['status']) => {
         switch (status) {
