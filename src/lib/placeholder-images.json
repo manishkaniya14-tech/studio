@@ -50,9 +50,9 @@
     },
     {
       "id": "scheme-health",
-      "description": "Image for a health insurance scheme",
-      "imageUrl": "https://www.pnbmetlife.com/content/dam/pnb-metlife/images/articles/health/health_insurance_for_senior_citizens.jpg",
-      "imageHint": "health document"
+      "description": "A doctor consulting with a senior citizen, representing health insurance.",
+      "imageUrl": "https://strapi.covrzy.com/uploads/Senior_Citizen_health_insurance_blog_featured_image_2c70e6ebe0.png",
+      "imageHint": "health insurance"
     },
     {
       "id": "scheme-legal",
