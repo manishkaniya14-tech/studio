@@ -61,7 +61,7 @@ export default function SchemeApplicationPage() {
   });
 
    useEffect(() => {
-    if (userName && userName !== "Citizen") {
+    if (userName) {
       form.setValue('fullName', userName);
     }
   }, [userName, form.setValue]);
