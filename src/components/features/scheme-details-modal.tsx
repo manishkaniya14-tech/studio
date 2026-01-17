@@ -13,10 +13,13 @@ import { schemes, Scheme } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Bot, LoaderCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/language-context";
+import { useState } from "react";
+import { summarizeGovernmentScheme } from "@/ai/flows/summarize-government-scheme";
+import { useToast } from "@/hooks/use-toast";
 
 interface SchemeDetailsModalProps {
   schemeId: string | undefined;
@@ -30,13 +33,43 @@ export default function SchemeDetailsModal({
   onClose,
 }: SchemeDetailsModalProps) {
   const { translations } = useLanguage();
+  const { toast } = useToast();
   const scheme = schemes.find((s) => s.id === schemeId);
+  const [isSummarizing, setIsSummarizing] = useState(false);
 
   if (!scheme) {
     return null;
   }
 
   const image = PlaceHolderImages.find((img) => img.id === scheme.imageId);
+
+  const handleSummarize = async () => {
+    if (!scheme) return;
+    setIsSummarizing(true);
+    try {
+      const schemeDetails = `
+        Title: ${scheme.title}
+        Description: ${scheme.description}
+        Eligibility: ${scheme.eligibility}
+        Benefits: ${scheme.benefits}
+        Application Process: ${scheme.applicationProcess}
+      `;
+      const result = await summarizeGovernmentScheme({ schemeDetails });
+      toast({
+        title: "AI Summary",
+        description: result.summary,
+      });
+    } catch (error) {
+      console.error("Error summarizing scheme:", error);
+      toast({
+        title: "Error",
+        description: "Could not generate summary.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSummarizing(false);
+    }
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -73,7 +106,11 @@ export default function SchemeDetailsModal({
             <p className="text-sm text-foreground/90">{scheme.applicationProcess}</p>
           </div>
         </div>
-        <DialogFooter>
+        <DialogFooter className="sm:justify-between">
+          <Button variant="outline" onClick={handleSummarize} disabled={isSummarizing}>
+            {isSummarizing ? <LoaderCircle className="mr-2 animate-spin" /> : <Bot className="mr-2" />}
+            {isSummarizing ? "Summarizing..." : "Summarize with AI"}
+          </Button>
           <Link href={`/home/schemes/${scheme.id}/apply`} passHref>
             <Button size="lg" onClick={onClose}>
               {translations.applynow} <ArrowRight className="ml-2 h-4 w-4" />
