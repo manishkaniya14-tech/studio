@@ -4,6 +4,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +21,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
+import { addServiceRequest } from "@/lib/data";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -28,6 +30,14 @@ export default function PaymentsPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { translations } = useLanguage();
+  const [user, setUser] = useState({ name: "Citizen", age: 65 });
+
+  useEffect(() => {
+    const storedEmail = localStorage.getItem('userEmail');
+    if (storedEmail) {
+      setUser({ name: storedEmail.split('@')[0] || "Citizen", age: 65 });
+    }
+  }, []);
 
   const paymentFormSchema = z.object({
     payee: z.string().min(2, translations.payeeerror),
@@ -45,12 +55,17 @@ export default function PaymentsPage() {
   });
 
   function onSubmit(values: z.infer<typeof paymentFormSchema>) {
-    console.log(values);
+    addServiceRequest({
+        citizenName: user.name,
+        age: user.age,
+        service: `Digital Payment: ₹${values.amount} to ${values.payee}`,
+    });
     toast({
       title: translations.paymentsuccess,
       description: translations.paymentsuccess_desc.replace('{amount}', values.amount.toString()).replace('{payee}', values.payee),
     });
     form.reset();
+    router.push('/home');
   }
 
   return (
