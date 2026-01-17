@@ -21,7 +21,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/context/language-context";
-import { addServiceRequest } from "@/lib/data";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -55,11 +54,6 @@ export default function PaymentsPage() {
   });
 
   function onSubmit(values: z.infer<typeof paymentFormSchema>) {
-    addServiceRequest({
-        citizenName: user.name,
-        age: user.age,
-        service: `Digital Payment: ₹${values.amount} to ${values.payee}`,
-    });
     toast({
       title: translations.paymentsuccess,
       description: translations.paymentsuccess_desc.replace('{amount}', values.amount.toString()).replace('{payee}', values.payee),
